@@ -28,9 +28,10 @@ features:
 ---
 
 ## 最近追加した項目-2（2026）
+- [磁気トルク測定による磁気異方性定数の決定](exp/magnetic-torque)
 - [破壊力学](data/fracture-mechanics)
 - [機械学習ポテンシャルの数理と汎用モデル](data/ml-potential-basis)
-- [カルマンフィルタ](data/kalman-filter)
+- [カルマンフィルター](data/kalman-filter)
 - [マテリアルズ・インフォマティクス](data/materials-informatics)
 - [解析学](data/analysis)
 
@@ -281,6 +282,7 @@ features:
 - [軟磁性体の高周波特性評価](exp/softmag-rf)
 - [振動試料型磁力計（VSM）による磁化測定の基礎](exp/vsm)
 - [磁気特性測定システム（MPMS）とSQUID磁力計の基礎](exp/mpms)
+- [磁気トルク測定による磁気異方性定数の決定](exp/magnetic-torque)
 - [磁気光学カー効果顕微鏡（MOKE）による磁区構造・磁化ダイナミクス観察入門](exp/moke)
 - [オシロスコープと電流プローブを用いた損失評価法](exp/osciloscope-measurement)
 - [BHアナライザによる損失評価法](exp/b-h-analyzer)
@@ -363,6 +365,7 @@ features:
 
 ### 特徴量エンジニアリング
 - [時系列解析](data/temporal)
+- [カルマンフィルター](data/kalman-filter)
 - [スペクトル解析](data/spectral)
 - [直積・アダマール積](data/product)
 - [パーシステントホモロジーと位相的データ解析](data/persistent)

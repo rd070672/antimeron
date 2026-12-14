@@ -252,6 +252,7 @@ export default defineConfig({
           { text: 'プリアンプの物理と基礎', link: '/exp/pre-amp' },
           { text: '振動試料型磁力計（VSM）による磁化測定の基礎', link: '/exp/vsm' },
           { text: '磁気特性測定システム（MPMS）とSQUID磁力計の基礎', link: '/exp/mpms' },
+          { text: '磁気トルク測定による磁気異方性定数の決定', link: '/exp/magnetic-torque' },
           { text: '磁気光学カー効果顕微鏡（MOKE）による磁区構造・磁化ダイナミクス観察入門', link: '/exp/moke' },
           { text: 'パワーエレクトロニクス用受動素子', link: '/exp/power-electronics-mag' },
           { text: 'パワーエレクトロニクス用半導体デバイス', link: '/exp/power-electronics-semicon' },
@@ -319,6 +320,7 @@ export default defineConfig({
 
         { text: '特徴量エンジニアリング', collapsed: true, items: [
           { text: '時系列解析', link: '/data/temporal' },
+          { text: 'カルマンフィルター', link: '/data/kalman-filter' },
           { text: 'スペクトル解析', link: '/data/spectral' },
           { text: '直積・アダマール積', link: '/data/product' },
           { text: 'パーシステントホモロジーと位相的データ解析', link: '/data/persistent' },
