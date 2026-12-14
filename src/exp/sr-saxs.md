@@ -5,8 +5,8 @@
 ## 参考ドキュメント
 1. 竹中幹人, SAXSで何がわかるか？（SPring-8 小角散乱ワークショップ資料, 日本語）  
    https://www.spring8.or.jp/pdf/ja/meeting/2009/sp8_ws_saxs/takenaka.pdf
-2. P. V. Konarev et al., ATSAS 2.1, a program package for small-angle scattering data analysis (J. Appl. Cryst., 2006)  
-   https://www.embl-hamburg.de/biosaxs/reprints/atsas_jac_2006.pdf
+2. [BioXTAS RAW の Guinier 解析と適用範囲](https://bioxtas-raw.readthedocs.io/en/v2.3.1/saxs/saxs_guinier.html)
+
 3. NIST SRM 3600, Absolute Intensity Calibration Standard for Small-Angle X-Ray Scattering（証明書PDF）  
    https://tsapps.nist.gov/srmext/certificates/3600.pdf
 
@@ -60,13 +60,13 @@ $$
 
 ## 3. 強度：形状因子 $P(q)$ と構造因子 $S(q)$
 
-多くの系で、散乱強度は
+同じ形状・寸法の粒子が球対称である場合や、粒子の配向と位置の相関を無視する近似のもとでは、散乱強度を次の形で扱える。
 
 $$
 I(q)=\text{scale}\cdot P(q)S(q)+\text{background}
 $$
 
-と表現される。
+と表す。ここで $P(0)=1$ と規格化したとき、希薄な単分散系のスケールには粒子の数密度と散乱振幅の二乗が含まれる。粒径と粒子間距離が相関した多分散系では、平均の形状因子と構造因子の積では表せないことがある。
 
 - $P(q)$：単一散乱体（粒子、空孔、ドメイン）の形状・内部密度分布を反映する
 - $S(q)$：散乱体同士の相互配置（秩序、相互作用、並び）を反映する
@@ -81,7 +81,7 @@ $$
 I(0) \propto n(\Delta\rho\,V)^2
 $$
 
-と表せる（比例係数は規格化や単位系に依存する）。この関係は、体積や体積分率に関する定量の出発点となる。
+と表せる。絶対強度を単位試料体積当たりの微分散乱断面積で表す場合、$\Delta\rho$ は X 線散乱長密度差であり、非共鳴近似では電子数密度差に古典電子半径を掛けた量である。以降の Porod 則と不変量でもこの規約を使う。
 
 ## 4. 低 $q$：Guinier解析（サイズ指標 $R_{g}$ と $I(0)$）
 
@@ -97,13 +97,13 @@ $$
 \ln I(q)\approx \ln I(0)-\frac{R_{g}^{2}}{3}q^{2}
 $$
 
-となり、$\ln I$ vs. $q^{2}$ の直線領域の傾きから $R_{g}$ を求める形式となる。
+となる。自然対数を縦軸、$q^2$ を横軸とし、直線の傾きを $b$ とすると $R_g=\sqrt{-3b}$ である。例えば $q$ を $\mathrm{nm}^{-1}$ で表して $b=-12\ \mathrm{nm}^2$ なら $R_g=6\ \mathrm{nm}$ になる。均一な球に限れば半径は $\sqrt{5/3}\,R_g$ である。
 
 - $R_{g}$ は「代表サイズ」であるが、形状情報そのものではない
 - 形状が異なる系でも同じ $R_{g}$ をとり得る
 - ただし、成長・凝集・溶解などの追跡においては、$R_{g}$ の時間変化が非常に有効な要約量となる
 
-Guinier近似が成立する範囲は一般に $qR_{g}\lesssim 1$ 程度が目安である。
+粒子間相互作用を無視できる場合でも、Guinier 近似の範囲は形状で変わる。球状に近い粒子では $q_{\max}R_g\lesssim1.3$、細長い粒子では 1 程度以下を出発点にする。低角側の凝集や反発の影響を調べ、フィット範囲を変えても傾きが安定し、残差に系統的な曲がりがないかを確認する。
 
 ## 5. 中間 $q$：Kratky表現と鎖・凝集の情報
 
@@ -125,7 +125,7 @@ $$
 
 が現れる（Porod則）。さらに、絶対強度に正規化された散乱であれば、高 $q$ 極限の係数から界面の比表面積 $S/V$ を評価できる。
 
-代表的には
+鋭く滑らかな界面をもつ等方的な二相系で、絶対強度を使うと次式になる。ここで $S/V$ は試料の単位体積当たりの界面面積である。
 
 $$
 I(q)\approx 2\pi(\Delta\rho)^2\frac{S}{V}q^{-4}
@@ -147,11 +147,9 @@ $$
 Q_{P}=2\pi^{2}(\Delta\rho)^{2}\phi(1-\phi)
 $$
 
-に等しい。実測では有限の $q$ 範囲しかないため、低 $q$ と高 $q$ の外挿・補外が入るが、$Q_{P}$ を用いると
-- 体積分率の整合
-- 背景や正規化の整合
-- 二相モデル自体の妥当性
-を検証する方向に働く。
+に等しい。$\phi$ と $1-\phi$ は同じ不変量を与える。例えば $Q_P/[2\pi^2(\Delta\rho)^2]=0.16$ なら、$\phi=0.20$ と $0.80$ がともに解となる。どちらが目的の相かは組成や密度などで確かめる。
+
+実測では低角と高角の未測定域を外挿する。一定の背景が残ると $q^2$ の重みで高角側の誤差が増幅される。[SasView の不変量の解説](https://www.sasview.org/docs/user/qtgui/Perspectives/Invariant/invariant_help.html)のように、測定範囲内と外挿部の積分への寄与を分けて示すと、結果が仮定にどれだけ依存するかを判断できる。
 
 ## 8. 相関長モデル：ランダム二相・密度ゆらぎ
 
@@ -177,13 +175,13 @@ SAXSの逆問題は一意でないため、何を仮定するかが解の性質�
 | コア-シェル | コア半径、殻厚、各密度 | 酸化膜、被覆粒子、界面層 |
 | ラメラ（1次元周期） | 周期 $d$、層厚、乱れ | 層状相、スメクチック、積層欠陥の揺らぎ |
 
-SAXSは「小角」であっても、秩序をもつ系ではピークが現れ、周期 $d$ は
+散乱ピークの起源を確かめたうえで、一次の周期構造ピークに対しては、対応する面間隔 $d$ を
 
 $$
 d=\frac{2\pi}{q^{*}}
 $$
 
-で与えられる（$q^{*}$ はピーク位置）。この情報は回折ピーク（原子周期）とは別の、メソスケールの周期である点が重要である。
+から求められる。高次反射であれば次数を考慮する。幅広い相関ピークから得た長さは粒子間の相関の目安であり、粒子径と一致するとは限らない。
 
 ## 10. 実空間表現：距離分布関数 $p(r)$
 
@@ -271,9 +269,6 @@ SAXSは、電子密度コントラストの空間相関を $q$ 空間で測定�
 
 - APS USAXS/SAXS/WAXS facility, Glassy carbon standard（NIST SRM 3600の実用含意）  
   https://usaxs.xray.aps.anl.gov/documentation/glassy-carbon-standard
-
-- SPring-8 利用報告：X線小角散乱法による溶接熱影響部の微視組織解析（日本語, PDF）  
-  https://support.spring8.or.jp/report/Report_JSR/PDF_JSR_2019B/furoku/2015B1628.pdf
 
 - Photon Factory 産業利用報告：ブロック共重合体のSAXS/GISAXS解析（日本語, PDF）  
   https://www2.kek.jp/imss/pf/approach/industry/publication/2014/2014I007.pdf
