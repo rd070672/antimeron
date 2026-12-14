@@ -1,17 +1,7 @@
-Welcome to antimeron !!
+# antimeron.wiki へようこそ
 
-## 数式のビルド
+antimeron.wiki は、材料科学や物性物理の研究で得た知識や経験をまとめた Wiki です。物理の基本原理から、計算や実験の進め方、データの読み解き方までを紹介しています。
 
-VitePress の本番ビルドでは、同じ TeX 式の描画結果を再利用する。本文中の式と独立した式は区別する。開発サーバーでは再利用しない。
+数式の意味を確かめたいときも、新しい研究テーマに取り組むときも、気になる項目からお読みください。
 
-GitHub Actions は `.cache/mathjax.json` を次の実行に引き継ぐ。記事を編集すると、既存の式は再利用し、新しい式を描画する。描画エラーは保存しない。依存関係や描画設定を変えたときに古い結果を使わないよう、キャッシュのキーには `package-lock.json` と `.vitepress/math-cache.mjs` のハッシュを含めている。MathJax のオプションはこのモジュール内で設定する。
-
-通常のローカルビルドではメモリ内だけで再利用する。比較する場合は `npm ci` の後、PowerShell で次を実行する。
-
-```powershell
-$env:MATH_CACHE = 'off'  # キャッシュなし。'disk' にするとビルド間でも再利用する
-node --max-old-space-size=8192 ./node_modules/vitepress/bin/vitepress.js build
-Remove-Item Env:MATH_CACHE
-```
-
-手元で `disk` を使った場合、依存関係や描画設定を変更したら `.cache/mathjax.json` を削除して再生成する。キャッシュは公開用の `.vitepress/dist` には含まれない。
+[Wiki を開く](https://rd070672.github.io/antimeron/) ・ [この Wiki について](https://rd070672.github.io/antimeron/about) ・ [更新履歴](https://rd070672.github.io/antimeron/changelog)

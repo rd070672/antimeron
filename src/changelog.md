@@ -1,5 +1,8 @@
 # Changelog
 
+### 2026-12-14
+- [破壊力学](./data/fracture-mechanics)と[機械学習ポテンシャルの数理](./data/ml-potential-basis)を公開。既存記事を改訂し、ビルドを高速化。
+
 ### 2025-11-24
 - Wiki文書を随時追加・公開中
 
