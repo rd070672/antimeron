@@ -2,12 +2,15 @@
 
 共鳴軟X線非弾性散乱分光（Resonant Inelastic X-ray Scattering, RIXS）は、元素・軌道を選びながら、電荷・スピン・軌道・格子に由来する励起を、エネルギーと運動量の分解能をもって測る分光である。吸収（XAS）と発光（XES）を二光子過程として統一的に捉え、基底状態から終状態までの遷移を直接スペクトルとして得る点に特徴がある。
 
-## 12. 参考ドキュメント
+<div id="_12-参考ドキュメント" aria-hidden="true"></div>
+
+## 参考ドキュメント
+
 1. L. J. P. Ament, M. van Veenendaal, T. P. Devereaux, J. P. Hill, J. van den Brink, Resonant inelastic x-ray scattering studies of elementary excitations in condensed matter, Rev. Mod. Phys. 83, 705 (2011).
-   https://www.ifw-dresden.de/uploads/users/59/uploads/publications/RevModPhys.83.705.pdf
-2. V. N. Strocov et al.,High-resolution soft X-ray beamline ADRESS at the Swiss Light Source for resonant inelastic X-ray scattering and angle-resolved photoelectron spectroscopies, (IUCr, 2010).
+   https://arxiv.org/abs/1009.3630
+2. V. N. Strocov et al., High-resolution soft X-ray beamline ADRESS at the Swiss Light Source for resonant inelastic X-ray scattering and angle-resolved photoelectron spectroscopies, J. Synchrotron Rad. 17, 631–643 (2010).
    https://journals.iucr.org/paper?bf5029=
-3. 野村拓司, 遷移金属化合物における共鳴非弾性X線散乱の理論, 放射光 20, 171 (2013).
+3. 野村拓司・五十嵐潤一・高橋学，遷移金属化合物における共鳴非弾性X線散乱の理論，放射光 20, 171 (2007).
    https://www.jssrr.jp/journal/pdf/20/p171.pdf
 
 ## 1. RIXSとは何か：吸収・発光・非弾性散乱
@@ -25,7 +28,7 @@ RIXSは、入射X線（光子）を吸収して内殻電子を励起し、その
   \mathbf{q}=\mathbf{k}_{\mathrm{in}}-\mathbf{k}_{\mathrm{out}}
   $$
 
-ここで $\hbar\omega_{\mathrm{in/out}}$ は入射／散乱光子エネルギー、$\mathbf{k}_{\mathrm{in/out}}$ は対応する波数ベクトルである。RIXSは $\Delta E$ と $\mathbf{q}$ を同時に制御・測定できるため、素励起の分散（例：マグノン、励起子、電荷移動励起）を直接議論できる。
+ここで $\hbar\omega_{\mathrm{in/out}}$ は入射／散乱光子のエネルギー、$\mathbf{k}_{\mathrm{in/out}}$ は対応する波数ベクトルである。試料に渡る運動量は $\hbar\mathbf{q}$ である。入射エネルギーと散乱角、試料の向きを設定し、散乱光のエネルギーを測って $\Delta E$ と $\mathbf{q}$ を求める。到達できる波数範囲は光子エネルギーと装置の角度範囲に制約される。結晶中の励起の分散を調べるには、結晶軸に対する $\mathbf{q}$ を変えてピーク位置を追跡する。
 
 ## 2. 二光子過程：共鳴の物理
 
@@ -39,7 +42,7 @@ RIXSは「吸収 → 中間状態 → 放射」の二段階に見えるが、量
 
 ## 3. 散乱断面の基本式：Kramers–Heisenberg形式
 
-RIXS強度は、Kramers–Heisenberg（クレーマーズ–ハイゼンベルグ）式で表される。状態 $|g\rangle$（基底）、$|n\rangle$（中間）、$|f\rangle$（終状態）を用いると、遷移演算子 $\hat{D}$（電気双極子近似の光–物質相互作用）により
+RIXS強度は Kramers–Heisenberg 式で表される。基底状態を $|g\rangle$、中間状態を $|n\rangle$、終状態を $|f\rangle$ とする。電気双極子近似で、入射光の吸収演算子を $\hat{D}_{\mathrm{in}}$、散乱光の放出演算子を $\hat{D}_{\mathrm{out}}^{\dagger}$ と書くと、共鳴項は
 
 $$
 I(\mathbf{q},\omega_{\mathrm{in}},\omega_{\mathrm{out}})
@@ -47,18 +50,18 @@ I(\mathbf{q},\omega_{\mathrm{in}},\omega_{\mathrm{out}})
 \sum_f
 \left|
 \sum_n
-\frac{\langle f|\hat{D}^{\dagger}|n\rangle\langle n|\hat{D}|g\rangle}
+\frac{\langle f|\hat{D}_{\mathrm{out}}^{\dagger}|n\rangle\langle n|\hat{D}_{\mathrm{in}}|g\rangle}
 {\hbar\omega_{\mathrm{in}}-(E_n-E_g)+i\Gamma_n/2}
 \right|^2
 \delta\!\left(E_f-E_g-\hbar\Delta\omega\right)
 $$
 
-で与えられる。ここで $\Delta\omega=\omega_{\mathrm{in}}-\omega_{\mathrm{out}}$、$\Gamma_n$ は中間状態寿命に由来する幅である。
+で与えられる。ここで $\Delta\omega=\omega_{\mathrm{in}}-\omega_{\mathrm{out}}$、$\Gamma_n$ は中間状態の有限寿命に由来するエネルギー幅（半値全幅）である。各終状態に対して中間状態を経由する振幅を足してから絶対値を二乗するため、経路間の干渉が生じうる。
 
 この式が示す本質は次である。
 
 - 分母が共鳴増幅を与える（吸収端近傍で大きい）
-- 分子が選択則と局所対称性を規定する（偏光・幾何で変わる）
+- 遷移の選択則や局所対称性、入射光と散乱光の偏光に応じて分子の行列要素が変わる。
 - 終状態和 $\sum_f$ が「どの励起が作られたか」をスペクトルとして可視化する
 
 理論的には、適切な近似の下でRIXSが動的相関関数（電荷密度相関、スピン相関など）と関係づけられることが多い。すなわち、RIXSは「何らかの有効演算子 $\hat{O}$ に対するスペクトル関数」を見ている、と理解できる場合がある。
@@ -92,13 +95,13 @@ RIXSスペクトル（横軸：エネルギー損失 $\Delta E$）には、終�
 - 格子励起（フォノン）
   近年の高分解能化により、数十meVスケールのフォノンがRIXSで明瞭に見える例が増えている。
 - 蛍光的連続成分（fluorescence-like）
-  入射エネルギーに追随する発光成分が背景的に現れ、共鳴ラマン型の励起と区別して解釈する必要がある。
+  入射エネルギーを上げたとき、蛍光型の成分では散乱光のエネルギーがほぼ一定に保たれ、エネルギー損失は増大する。一方、共鳴ラマン型の励起では、同じ波数移行でエネルギー損失がほぼ一定になる。入射エネルギーを走査して両者を見分ける。
 
 ここで重要なのは、RIXSがしばしば「入射エネルギー依存」を強く持つ点である。入射エネルギーを走査し、$(\hbar\omega_{\mathrm{in}},\Delta E)$ の二次元で強度を並べると、共鳴条件・終状態の性格・蛍光的寄与が可視化される。これを2D-RIXS（2次元RIXSマッピング）として扱う流儀が一般化しつつある。
 
 ## 6. 分解能：単色化と分光器の合成
 
-観測される総エネルギー分解能 $\Delta E_{\mathrm{tot}}$ は、主に入射単色化（モノクロメータ）と散乱光分光（分光器）の寄与が合成されたものとして近似される。
+入射光の帯域、分光器の応答、幾何学的な広がりを独立なガウス分布で近似できる場合、各幅を半値全幅でそろえると、総エネルギー分解能 $\Delta E_{\mathrm{tot}}$ は次式で見積もれる。
 
 $$
 \Delta E_{\mathrm{tot}}
@@ -106,7 +109,7 @@ $$
 \sqrt{(\Delta E_{\mathrm{mono}})^2+(\Delta E_{\mathrm{spec}})^2+(\Delta E_{\mathrm{geom}})^2}
 $$
 
-ここで $\Delta E_{\mathrm{geom}}$ は光学配置・スポットサイズ・収差などに由来する寄与の総称である。軟X線RIXSでは回折格子分光器が多用され、Rowland円配置、VLS（variable line spacing）格子、焦点条件最適化などにより高分解能化が図られる。さらに、試料位置の像サイズを小さくすることで「スリットレス運転」を可能にし、透過と分解能を同時に引き上げる設計が取られることがある。
+$\Delta E_{\mathrm{geom}}$ は試料上の照射サイズなどに由来する寄与である。分光器の幅に含めた寄与は重ねて加えない。実測では、同じ光学配置で弾性散乱線の幅を測り、総分解能を確認する。軟X線RIXSでは、不等間隔溝（VLS）回折格子などを用いて収差を抑え、試料上の集光サイズを小さくして分解能を高める。
 
 ## 7. 測定配置と応答：散乱強度が変わる理由
 
@@ -150,9 +153,7 @@ RIXS解析では「ピークの同定」だけでなく、(i) 運動量依存、
 
 ## 11. 国内外のビームライン動向
 
-- 欧州の高分解能軟X線ビームラインでは、300–1600 eV級のエネルギー範囲、$E/\Delta E$ が $10^4$〜$10^4$台後半の単色化、回折格子分光器によるRIXS終端が整備され、相関電子系の励起分散測定が定着している。
-- 日本の高輝度軟X線ビームラインでも、RIXS（あるいは軟X線発光分光としてのRIXS）を高分解能で行い、ガス・液体・固体など多様な環境条件で測るための終端整備が進められている。
-- 次世代放射光施設では、超高分解能化と2D-RIXSによる高効率化を同時に狙うビームライン計画が公開情報として議論されている。
+スイスの ADRESS ビームラインは、軟X線の高分解能分光に向けた光学設計の例である。単色器単体の分解能と、散乱光の分光器まで含めた総分解能を区別して比較する必要がある。国内では、下記の NanoTerasu の資料に、入射エネルギーと散乱光エネルギーの二次元測定を目指す 2D-RIXS 分光器の設計が紹介されている。
 
 ここでの重要点は、RIXSが「高分解能（低エネルギー励起の可視化）」と「高効率（多次元パラメータ走査の現実化）」の両輪で進化していることである。
 
@@ -165,8 +166,7 @@ RIXSは、吸収端近傍の共鳴を利用することで、元素・軌道を�
 - 次世代放射光施設利用研究検討委員会 WG 報告書：超高エネルギー分解能共鳴非弾性軟X線散乱（量子科学技術研究開発機構, PDF）
   https://www.qst.go.jp/uploaded/attachment/16920.pdf
 
-- SPring-8 BL07LSU（HORNET：高分解能軟X線発光／RIXSに関する記述を含む, PDF）
-  https://sor.issp.u-tokyo.ac.jp/ar/2022/staff/Beamline2022.pdf
+- [Diamond Light Source, Resonant Inelastic X-ray Scattering](https://www.diamond.ac.uk/Instruments/Techniques/Scattering/RIXS.html)
 
 - NanoTerasu ユーザー向け公開資料：軟X線超高分解能共鳴非弾性散乱ビームライン／2D-RIXS分光器（2025年9月時点の資料, PDF）
   https://user.nanoterasu.jp/wp-content/uploads/2025/10/02u_ppt_2026A.pdf
