@@ -1,5 +1,6 @@
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vitepress'
+import { mathRendering } from './math-cache.mjs'
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -12,9 +13,7 @@ export default defineConfig({
   lastUpdated: {text: 'Last updated', formatOptions: {dateStyle: 'short', timeStyle: 'medium'}},
 
   cleanUrls: true,
-  markdown: {
-    math: true,
-  },
+  ...mathRendering(),
 
   head: [
     
