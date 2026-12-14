@@ -5,7 +5,7 @@ layout: home
 hero:
   name: "wiki"
   text: "antimeron"
-  tagline: # 国立大学<br>材料工学
+  tagline: 材料科学と物性物理の基礎から、実験・計算・データ解析まで
   actions:
     - theme: brand
       text: Wikiについて
@@ -17,17 +17,31 @@ hero:
 
 features:
   - title: 計算
-    details: 第一原理計算・数値シミュレーションを軸に、理論背景から環境構築、数値解法、解析例までを紹介します。材料物性の理解とデータ駆動解析につながる計算科学の基礎をまとめます。
+    details: 電子状態や磁区をどのように計算するか。目的に応じたモデルの選び方と計算例を紹介します。
+    link: "#計算"
+    linkText: 計算の目次へ
 
   - title: 実験
-    details: 材料合成・熱処理・プロセス制御から、磁気計測・放射光・中性子ビームなどの先端計測までを整理します。再現性を高める手順や装置運用のコツなど、実験で役立つ知見を共有します。
+    details: 試料をどう作り、何を測るか。試料作製の手順と、測定値から物性を読み取る方法を紹介します。
+    link: "#実験"
+    linkText: 実験の目次へ
 
   - title: データサイエンス
-    details: 機械学習・統計解析・深層学習、機械学習ポテンシャルなど、データ解析に必要な基本知識や手法を扱います。材料応用の実例と実装、モデル解釈の勘所をまとめます。
+    details: 材料データから何を予測できるか。データの可視化から、予測モデルの構築と評価までを扱います。
+    link: "#データサイエンス"
+    linkText: データサイエンスの目次へ
 
 ---
 
-## 最近追加した項目-2（2026）
+## よく読まれている記事
+
+- [LLG方程式にもとづくマイクロ磁化シミュレーション](calc/llg)<br>
+  磁界を加えると、薄膜のどこから磁化が反転するのか。平均磁化の時間変化と磁区の分布を照らし合わせて調べます。
+- [RKKY相互作用と磁気秩序](calc/rkky)<br>
+  スピン間の距離が変わると、なぜ安定な向きが平行から反平行に変わるのか。二つのスピンの結合から、結晶全体の磁気秩序までを考えます。
+
+## 2026年に追加した記事（2） {#最近追加した項目-2-2026}
+
 - [磁気トルク測定による磁気異方性定数の決定](exp/magnetic-torque)
 - [破壊力学](data/fracture-mechanics)
 - [機械学習ポテンシャルの数理と汎用モデル](data/ml-potential-basis)
@@ -35,22 +49,24 @@ features:
 - [マテリアルズ・インフォマティクス](data/materials-informatics)
 - [解析学](data/analysis)
 
-## 最近追加した項目-1（2026）
+## 2026年に追加した記事（1） {#最近追加した項目-1-2026}
+
 - [Neural Entropyによる深層学習モデル評価](data/neural-entropy)
 - [Industry 5.0の動向と展望](other/industry5)
-- [横浜の歴史を学術的にたどる](other/yokohama)
+- [横浜の歴史をたどる](other/yokohama)
 - [横浜国立大学の歴史](other/ynu)
 - [戦後日本の大学紛争と学生運動](other/student-movement)
 - [国立大学法人化とその後の制度変化](other/university-corporation)
 - [スピントロニクス半導体](exp/semiconductor-spintronics)
 - [計算科学のための大規模数値解法](other/lecture-large-scale-computing)
 
-## 最近追加した項目-2（2025）
+## 2025年に追加した記事（2） {#最近追加した項目-2-2025}
+
 - [完全磁気多極子基底とMCD/MLD総和則](exp/mcd-mld-dipole-sum-rule)
 - [オシロスコープと電流プローブを用いた損失評価法](exp/osciloscope-measurement)
-- [BHアナライザによる損失評価法](exp/b-h-analyzer)
+- [B-Hアナライザによる磁性体の損失評価](exp/b-h-analyzer)
 - [LCRメータを用いた透磁率測定](exp/lcr-measurement)
-- [VNAを用いた透磁率測定](exp/vna-measurement)
+- [VNAによる複素透磁率測定](exp/vna-measurement)
 - [配位子場論](calc/ligand-field-theory)
 - [線形代数とデータサイエンス](data/linear-algebra-data-science)
 - [PHOTON ~Transformerの次へ~](data/photon)
@@ -68,12 +84,13 @@ features:
 - [材料計算学](other/lecture-computational-materials)
 - [マテリアルズ・インフォマティクス](other/lecture-materials-informatics)
 - [AI入門](other/lecture-ai)
-- [物理学の多様な模型を解説する](other/model)
+- [物理学の模型一覧](other/model)
 - [基礎研究と応用研究のあいだ](other/essay-base-apply)
 - [材料工学の中で、物性物理を掘り下げる](other/essay-solid-state-physics)
 - [理学から工学へ、工学から社会へ](other/essay-science-engineering)
 
-## 最近追加した項目-1（2025）
+## 2025年に追加した記事（1） {#最近追加した項目-1-2025}
+
 - [四重極応答と磁気弾性](calc/quadrupole)
 - [四重極応答理論](calc/quadrupole-theory)
 - [四重極子モーメントと磁歪の統一的記述](calc/quadrupole-maelas)
@@ -89,18 +106,18 @@ features:
 - [伝達関数とシステム同定](exp/transmission)
 - [スピンを理解する](calc/spin)
 - [スピンをわかりやすく理解する](calc/spin-easy)
-- [良いコードとは](sys/good-code)
+- [良いコードを書くために](sys/good-code)
 - [臨界現象とスケーリング則](calc/scaling)
 - [金属の低温物性と近藤効果](calc/kondo-effect)
 - [フェルミ液体と準粒子](calc/fermi-liquid)
 - [化学ポテンシャルと自由エネルギー](calc/chemical-potential)
 
 ## 理論・計算 {#計算}
-第一原理計算・数値シミュレーションを軸に、理論背景から環境構築、数値解法、解析例までを紹介します。材料物性の理解とデータ駆動解析につながる計算科学の基礎をまとめます。
+電子の状態を調べる第一原理計算、原子の動きを追う分子動力学法、材料の組織変化を記述するフェーズフィールド法などを取り上げます。各手法の前提と、計算の条件や結果の読み方を解説します。
 
 ### 理論
   - [物理定数と単位系](calc/physical-constants)
-  - [量子力学とシュレディンガー方程式](calc/dft-basis)
+  - [量子力学とシュレーディンガー方程式](calc/dft-basis)
   - [水素原子の量子状態を導く](calc/hydrogen-calc)
   - [水素原子の電子軌道を導く](calc/hydrogen-calc-2)
   - [ヘリウム原子の量子・電子状態を読み解く](calc/helium-calc)
@@ -108,7 +125,7 @@ features:
   - [ブラケット記法の体系](calc/bra-ket)
   - [ブロッホの定理](calc/bloch)
   - [バンドアンフォールディング](calc/dft-unfolding)
-  - [テトラヘドロン法とブリルアンゾーン](calc/tetrahedron)
+  - [ブリルアンゾーン積分のテトラヘドロン法](calc/tetrahedron)
   - [ワニエ関数と局在軌道](calc/wannier)
   - [最局在ワニエ関数と電子物性](calc/wannier-2)
   - [低次元物質の電子状態](calc/low-dimentional)
@@ -151,7 +168,8 @@ features:
   - [キュリー・ワイス則と平均場理論](calc/curie-weiss-law)
   - [RKKY起源スピングラスの数値モデル](calc/rkky-calc)
   - [スピン軌道相互作用と行列要素](calc/spin-orbit-coupling)
-  - [四重極応答理論](calc/quadrupole)
+  - [四重極応答理論](calc/quadrupole-theory)
+  - [四重極応答と磁気弾性](calc/quadrupole)
   - [四重極子モーメントと磁歪の統一的記述](calc/quadrupole-maelas)
   - [電子論に基づく弾性定数の導出](calc/elastic-constant)
   - [電子論に基づく磁気弾性定数の導出](calc/magnetoelastic-constant)
@@ -159,7 +177,7 @@ features:
   - [二次摂動理論にもとづく磁歪定数の導出](calc/perturbation-maelas)
   - [マグノン-フォノン相互作用の計算](calc/magnon-phonon)
   - [磁気ダンピングの発生メカニズム](calc/damping-mechanism)
-  - [磁気ダンピングの内因的性質](calc/damping-intrinsic)
+  - [磁気ダンピングの内因的起源](calc/damping-intrinsic)
   - [磁気ダンピング・磁歪・鉄損の関係性](calc/damping-maelas-loss)
 
 ### 第一原理計算
@@ -173,10 +191,10 @@ features:
   - [Phonopy によるフォノン計算](calc/phonopy)
   - [MAELAS による磁気弾性効果の計算](calc/maelas)
   - [Bader電荷解析](calc/bader-charge-analysis)
-  - [Wien2k の計算例](calc/wien2k)
+  - [WIEN2k の計算例](calc/wien2k)
   - [AkaiKKRによる不規則系電子状態計算](calc/akaikkr)
   - [SPR-KKRによる磁性計算](calc/sprkkr)
-  - [Ju-KKRによる局所電子状態計算](calc/jukkr)
+  - [JuKKRによる局所電子状態計算](calc/jukkr)
   - [AiiDA-KKRを活用したハイスループット計算](calc/aiida-kkr)
   - [TOMBOによる全電子混合基底法](calc/tombo)
   - [第一原理計算に基づくフェーズフィールド計算](calc/dft-pf)
@@ -207,7 +225,7 @@ features:
 - [MD 計算における原子間ポテンシャル選定](calc/md-potential)
 - [MD 計算と機械学習](calc/md-machine-learning)
 - [LAMMPS による MD 計算](calc/md-lammps)
-- [ASE・JAX による MD 計算](calc/md-ase-jax)
+- [ASE と JAX-MD による分子動力学計算](calc/md-ase-jax)
 - [HOOMD-blue入門](calc/hoomd-blue)
 
 ### モンテカルロ計算
@@ -244,9 +262,9 @@ features:
 - [離散化とスケーラブル解法](calc/scalable)
 - [ガウス・ザイデル法](calc/fem-gauss-seidel)
 - [ヤコビ法と並列計算](calc/fem-jacobi)
-- [常微分方程式 (ODE)と偏微分方程式 (PDE) の基礎](calc/ode-pde)
+- [常微分方程式（ODE）と偏微分方程式（PDE）の基礎](calc/ode-pde)
 - [ボロノイ分割法](calc/volonoi)
-- [LLG方程式に基づくマイクロ磁化シミュレーション](calc/llg)
+- [LLG方程式にもとづくマイクロ磁化シミュレーション](calc/llg)
 - [反磁界（長距離相互作用）の数値解法](calc/demag-calc)
 - [マクスウェル方程式に基づく電磁界解析](calc/maxwell)
 - [マクスウェル方程式の導出と物質応答](calc/maxwell-derivation)
@@ -258,21 +276,21 @@ features:
   - [六方晶 (Hexagonal I) 磁性体の弾性・磁気弾性定数](calc/maelas-hexagonal)
   - [正方晶 (Tetragonal I) 磁性体の弾性・磁気弾性定数](calc/maelas-tetragonal)
 - [FEniCSによる変分形式ベース有限要素解析](calc/fenics)
-- [mumax による LLG マイクロ磁化・磁気弾性シミュレーション](calc/mumax3-llg)
+- [MuMax3によるマイクロ磁化・磁気弾性シミュレーション](calc/mumax3-llg)
 - [COMSOL を用いた LLG 計算と連成解析](calc/comsol-llg)
 <!-- - [有限要素法によるマイクロマグ計算の自作コード](calc/fem-llg)
 - [3次元線形弾性のHex8有限要素ソルバ](calc/fem-solver)
 - [磁気弾性連成（磁歪）のFEM弾性ソルバへ](calc/fem-maelas) -->
 
 ## 実験 {#実験}
-材料合成・熱処理・プロセス制御から、磁気計測・放射光・中性子ビームなどの先端計測までを整理します。再現性を高める手順や装置運用のコツなど、実験で役立つ知見を共有します。
+薄膜の作製や熱処理から、磁化測定、X線回折、放射光・中性子を使った実験までを扱います。測定原理と手順を結び付け、得られた信号からどのような物理量を求められるかを解説します。
 
 ### 材料合成
 - [物理蒸着法（PVD）による薄膜形成の基礎](exp/pvd)
 - [化学気相成長法（CVD）による薄膜形成の基礎](exp/cvd)
 
 ### 熱処理・試料加工
-- [赤外線ランプ炉](exp/rapid-annealing)
+- [赤外線ランプ炉を用いた急速熱処理（RTA）](exp/rapid-annealing)
 - [フォトリソグラフィの化学](exp/photo-lithography)
 - [マスクレス露光装置の物理](exp/maskless-lithography)
 - [鏡面研磨のノウハウ](exp/millor-polishing)
@@ -285,15 +303,15 @@ features:
 - [磁気トルク測定による磁気異方性定数の決定](exp/magnetic-torque)
 - [磁気光学カー効果顕微鏡（MOKE）による磁区構造・磁化ダイナミクス観察入門](exp/moke)
 - [オシロスコープと電流プローブを用いた損失評価法](exp/osciloscope-measurement)
-- [BHアナライザによる損失評価法](exp/b-h-analyzer)
+- [B-Hアナライザによる磁性体の損失評価](exp/b-h-analyzer)
 - [LCRメータを用いた透磁率測定](exp/lcr-measurement)
-- [VNAを用いた透磁率測定](exp/vna-measurement)
+- [VNAによる複素透磁率測定](exp/vna-measurement)
 - [パワーエレクトロニクス用受動素子](exp/power-electronics-mag)
 - [パワーエレクトロニクス用半導体デバイス](exp/power-electronics-semicon)
 
 ### 計測工学
 - [高周波計測技術](exp/softmag-rf-phys)
-- [信号アナライザーの測定原理](exp/softmag-rf-measurement)
+- [高周波磁気特性の測定原理](exp/softmag-rf-measurement)
 - [ノイズの種類・原因・対策](exp/noise)
 - [低ノイズ・高感度な電圧測定技術](exp/low-noise)
 - [サンプリング理論と計測デジタル化の基本](exp/sampling-digital)
@@ -301,10 +319,10 @@ features:
 - [プリアンプの物理と基礎](exp/pre-amp)
 
 ### 構造・化学状態解析
-- [X線回折装置 (XRD)の基礎](exp/xrd)
-- [リードベルド解析](exp/xrd-rietveld)
-- [X線光電子分光法 (XPS)](exp/xps)
-- [電子後方散乱回折 (EBSD)](exp/ebsd)
+- [X線回折（XRD）の基礎](exp/xrd)
+- [リートベルト解析](exp/xrd-rietveld)
+- [X線光電子分光法（XPS）](exp/xps)
+- [電子後方散乱回折法（EBSD）](exp/ebsd)
 - [透過型電子顕微鏡（TEM）](exp/tem)
 - [5D-STEMの基礎](exp/5d-stem)
 - [電子線ホログラフィーの基礎](exp/electron-holography)
@@ -332,7 +350,7 @@ features:
 - [光電子ホログラフィー（PEH）](exp/sr-peh)
 - [小角X線散乱（SAXS）](exp/sr-saxs)
 - [硬X線光電子分光（HAXPES）](exp/sr-haxpes)
-- [共鳴軟Ｘ線非弾性散乱分光（RIXS）](exp/sr-rixs)
+- [共鳴軟X線非弾性散乱分光（RIXS）](exp/sr-rixs)
 - [コヒーレント回折イメージング（CDI）](exp/sr-cdi)
 - [X線磁気円二色性（XMCD）](exp/sr-xmcd)
 - [X線磁気直線二色性（XMLD）](exp/sr-xmld)
@@ -350,7 +368,7 @@ features:
 
 
 ## データサイエンス {#データサイエンス}
-機械学習・統計解析・深層学習、機械学習ポテンシャルなど、データ解析に必要な基本知識や手法を扱います。材料応用の実例と実装、モデル解釈の勘所をまとめます。
+統計の基礎から、材料の組成や構造を数値で表す方法、機械学習による物性予測までを扱います。予測に寄与した特徴量の調べ方や、次の実験条件を選ぶ方法も紹介します。
 
 ### 機械学習のための数理・統計・情報
 - [線形代数入門](data/basis-linear-algebra)
@@ -391,7 +409,7 @@ features:
 
 ### 次元削減手法・可視化
 - [線形次元削減（PCAなど）](data/dr-linear)
-- [非線形次元削減（U-MAPなど）](data/dr-nonlinear)
+- [非線形次元削減（UMAPなど）](data/dr-nonlinear)
 - [確率モデル・ベイズ推論による次元削減](data/dr-probabilistic-bayse)
 - [深層学習ベースの次元削減 (VAEなど)](data/dr-deep-learning)
 
@@ -411,18 +429,18 @@ features:
 - [シンボリック回帰](data/symbolic)
 
 ### 生成 AI 
-- [GANとDiffusionモデル](data/gan-diffusion)
-- [変分オートエンコーダー(VAE)](data/vae)
+- [GANと拡散モデル](data/gan-diffusion)
+- [変分オートエンコーダー（VAE）](data/vae)
 - [Transformer](data/transformer)
 - [PHOTON](data/photon)
 - [材料科学分野におけるLLM](data/llm-mat)
 - [ファインマンLLM](data/llm-feynman)
 
 ### 最適化手法
-- [実験計画法(DOE)](data/doe)
-- [ベイズ最適化(BO)](data/bo)
-- [アクティブラーニングと能動学習](data/active-learning)
-- [遺伝的アルゴリズム(GA)](data/genetic-algorithm)
+- [実験計画法（DOE）](data/doe)
+- [ベイズ最適化（BO）](data/bo)
+- [能動学習（アクティブラーニング）](data/active-learning)
+- [遺伝的アルゴリズム（GA）](data/genetic-algorithm)
 
 ### 機械学習ポテンシャル
 - [機械学習ポテンシャルの基礎](data/ml-potential)
@@ -440,7 +458,7 @@ features:
 
 
 ## 情報基盤
-研究室の計算・解析環境を支える情報システムでは、プログラミング技術、スパコン利用、ライセンス・ホームページ管理など、研究活動を円滑に進めるための基盤技術を扱います。効率的で再現性の高い研究を実現するための運用ノウハウを体系的にまとめています。
+研究室で使う解析環境の整え方、計算サーバーやスーパーコンピューターの使い方、研究データの保管方法を紹介します。研究室のウェブサイトやWikiを運営するための手順もまとめています。
 
 ### データ解析環境
 - [研究・開発のためのデータ解析環境設計](sys/data-analysis)
@@ -448,18 +466,18 @@ features:
 - [エッジコンピューティング](sys/edge-computing)
 
 ### プログラミング(Python)
-- [良いコードとは](sys/good-code)
-- [For文の高速化](sys/python-for)
+- [良いコードを書くために](sys/good-code)
+- [Pythonのfor文を速くする](sys/python-for)
 
 ### スーパーコンピュータの利用
-- [東北大金研Masamune-II](sys/masamune)
+- [東北大学のスーパーコンピューター MASAMUNE-II](sys/masamune)
 
 ### サーバー・HPC管理
 - [Linux基礎体系](sys/linux)
 - [数値計算のためのCPU・GPU・TPU入門](sys/cpu-gpu-tpu)
 - [NASによるデータ管理設計](sys/nas)
-- [所有ワクステ (SHIMA/TANI/MORI/MBN)](sys/workstations)
-- [購入後の初期設定](sys/setup)
+- [研究室のワークステーション（SHIMA・TANI・MORI・MBN）](sys/workstations)
+- [ワークステーション購入後の初期設定](sys/setup)
 
 ### ホームページの管理
 - [研究室サイトをGitHub Pagesで立ち上げる](sys/website)
@@ -467,21 +485,23 @@ features:
 - [GA4とGTMによるアクセス解析の基礎](sys/access-analysis)
 
 ## 周期表
-|Period|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|
+
+|周期|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|
 |---:|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 |1|[H](elem/1-h)|||||||||||||||||[He](elem/2-he)|
 |2|[Li](elem/3-li)|Be|||||||||||[B](elem/5-b)|[C](elem/6-c)|[N](elem/7-n)|[O](elem/8-o)|F|Ne|
 |3|Na|Mg|||||||||||[Al](elem/13-al)|[Si](elem/14-si)|[P](elem/15-p)|S|Cl|[Ar](elem/18-ar)|
 |4|K|Ca|Sc|[Ti](elem/22-ti)|V|[Cr](elem/24-cr)|[Mn](elem/25-mn)|[Fe](elem/26-fe)|[Co](elem/27-co)|[Ni](elem/28-ni)|[Cu](elem/29-cu)|[Zn](elem/30-zn)|[Ga](elem/31-ga)|[Ge](elem/32-ge)|[As](elem/33-as)|[Se](elem/34-se)|Br|Kr|
 |5|Rb|Sr|Y|[Zr](elem/40-zr)|[Nb](elem/41-nb)|[Mo](elem/42-mo)|Tc|Ru|Rh|[Pd](elem/46-pd)|[Ag](elem/47-ag)|Cd|In|Sn|[Sb](elem/51-sb)|[Te](elem/52-te)|I|Xe|
-|6|Cs|Ba|La*|Hf|[Ta](elem/73-ta)|W|Re|Os|[Ir](elem/77-ir)|[Pt](elem/78-pt)|[Au](elem/79-au)|Hg|Tl|[Pb](elem/82-pb)|Bi|Po|At|Rn|
-|7|Fr|Ra|Ac*|Rf|Db|Sg|Bh|Hs|Mt|Ds|Rg|Cn|Nh|Fl|Mc|Lv|Ts|Og|
+|6|Cs|Ba|La\*|Hf|[Ta](elem/73-ta)|W|Re|Os|[Ir](elem/77-ir)|[Pt](elem/78-pt)|[Au](elem/79-au)|Hg|Tl|[Pb](elem/82-pb)|Bi|Po|At|Rn|
+|7|Fr|Ra|Ac\*|Rf|Db|Sg|Bh|Hs|Mt|Ds|Rg|Cn|Nh|Fl|Mc|Lv|Ts|Og|
 
-ランタノイド/アクチノイド
-|||Series|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|
-|---|---|---:|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|||Lanthanides|La|[Ce](elem/58-ce)|Pr|[Nd](elem/60-nd)|Pm|[Sm](elem/62-sm)|Eu|[Gd](elem/64-gd)|[Tb](elem/65-tb)|[Dy](elem/66-dy)|Ho|[Er](elem/68-er)|Tm|Yb|Lu|
-|||Actinides|Ac|Th|Pa|U|Np|Pu|Am|Cm|Bk|Cf|Es|Fm|Md|No|Lr|
+上の表の最上段は族、左端は周期を示します。La\* から始まるランタノイドと Ac\* から始まるアクチノイドは、下の表にまとめています。リンクのある元素記号を選ぶと、その元素の解説を読めます。
+
+|系列（原子番号順）|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|ランタノイド|La|[Ce](elem/58-ce)|Pr|[Nd](elem/60-nd)|Pm|[Sm](elem/62-sm)|Eu|[Gd](elem/64-gd)|[Tb](elem/65-tb)|[Dy](elem/66-dy)|Ho|[Er](elem/68-er)|Tm|Yb|Lu|
+|アクチノイド|Ac|Th|Pa|U|Np|Pu|Am|Cm|Bk|Cf|Es|Fm|Md|No|Lr|
 
 ## その他
 ### 初歩
@@ -503,7 +523,7 @@ features:
 ### 教科書
 - [Kittel - 固体物理学入門](other/kittel-solid-state)
 - [Bishop - パターン認識と機械学習](other/bishop-prml)
-- [Bishop - 深層学習](other/bishop-deep-learning)
+- [Bishop - 深層学習の基礎と概念](other/bishop-deep-learning)
 
 ### 未解決問題
 - [ミレニアム懸賞問題](other/problems-math)
