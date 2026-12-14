@@ -8,11 +8,11 @@ hero:
   tagline: # 国立大学<br>材料工学
   actions:
     - theme: brand
-      text: Website
-      link: 
+      text: Wikiについて
+      link: /about
 
     - theme: alt
-      text: Github
+      text: GitHub
       link: https://github.com/rd070672/antimeron
 
 features:
@@ -28,6 +28,8 @@ features:
 ---
 
 ## 最近追加した項目-2（2026）
+- [破壊力学](data/fracture-mechanics)
+- [機械学習ポテンシャルの数理と汎用モデル](data/ml-potential-basis)
 - [カルマンフィルタ](data/kalman-filter)
 - [マテリアルズ・インフォマティクス](data/materials-informatics)
 - [解析学](data/analysis)
@@ -236,6 +238,7 @@ features:
 ### マルチフィジックス計算
 - [有限差分法の原理と数値解法](calc/fdm)
 - [有限要素法の原理](calc/fem)
+- [破壊力学](data/fracture-mechanics)
 - [有限要素法の数値解法](calc/fem-calc)
 - [離散化とスケーラブル解法](calc/scalable)
 - [ガウス・ザイデル法](calc/fem-gauss-seidel)
@@ -420,6 +423,7 @@ features:
 
 ### 機械学習ポテンシャル
 - [機械学習ポテンシャルの基礎](data/ml-potential)
+- [機械学習ポテンシャルの数理と汎用モデル](data/ml-potential-basis)
 - [機械学習ポテンシャルのファインチューニング](data/fine-tuning)
 - [汎用機械学習ポテンシャル](data/ml-potential-all)
 

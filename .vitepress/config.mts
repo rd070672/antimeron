@@ -204,6 +204,7 @@ export default defineConfig({
         { text: 'マルチフィジックス計算', collapsed: true, items: [
           { text: '有限差分法の原理と数値解法', link: '/calc/fdm' },
           { text: '有限要素法の原理', link: '/calc/fem' },
+          { text: '破壊力学', link: '/data/fracture-mechanics' },
           { text: '有限要素法の数値解法', link: '/calc/fem-calc' },
           { text: '離散化とスケーラブル解法', link: '/calc/scalable' },
           { text: 'ガウス・ザイデル法', link: '/calc/fem-gauss-seidel' },
@@ -387,6 +388,7 @@ export default defineConfig({
 
         { text: '機械学習ポテンシャル', collapsed: true, items: [
           { text: '機械学習ポテンシャルの基礎', link: '/data/ml-potential' },
+          { text: '機械学習ポテンシャルの数理と汎用モデル', link: '/data/ml-potential-basis' },
           { text: '機械学習ポテンシャルのファインチューニング', link: '/data/fine-tuning' },
           { text: '汎用機械学習ポテンシャル', link: '/data/ml-potential-all' },
         ]},
