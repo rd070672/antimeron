@@ -285,49 +285,6 @@ body:has(.VPHome) .VPNavBarSearch.search {
   color: red;
 }
 
-/* index.mdのスポンサーバナー用 */
-.sponsor-fixed-banner {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 5%;
-}
-
-.sponsor-fixed-banner-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 235px;
-  height: 70px;
-  background-color: #FFFFFF; /* 背景色を白に設定 */
-}
-.sponsor-fixed-banner img {
-  flex: 1 1 150px; /* 最小幅150px アス比固定 */
-  max-width: 235px;
-  max-height: 70px;
-  height: auto;
-  object-fit: contain;
-  padding: 15px;
-}
-
-.sponsor-fixed-banner .compphys {
-  /* 他のロゴとサイズを合わせる */
-  width: 235px;
-  height: 70px;
-}
-
-.sponsor-fixed-banner .pfn-logo {
-  /* https://www.preferred.jp/ja/company/logo/ */
-  padding-right: 30px;
-}
-
-/* 共催・後援用 改行について */
-@media (min-width: 769px) {
-  .mobile-only {
-    display: none !important;
-  }
-}
-
 /* ライトモードでも hero の title / description を白にする */
 html:not(.dark) .VPHero.VPHomeHero .heading span.name,
 html:not(.dark) .VPHero.VPHomeHero .heading span.name.clip,

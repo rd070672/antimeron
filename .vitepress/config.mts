@@ -8,15 +8,15 @@ export default defineConfig({
   base: '/antimeron/',
   srcDir: 'src',
   title: "antimeron.wiki",
-  description: "antimeronの研究取り組みからの知見や経験をwikiとして共有します",
-    
+  description: "材料科学と物理の基礎を理論・計算・実験・データ解析の視点から紹介する Wiki です。",
+
   lastUpdated: {text: 'Last updated', formatOptions: {dateStyle: 'short', timeStyle: 'medium'}},
 
   cleanUrls: true,
   ...mathRendering(),
 
   head: [
-    
+
     ['script', {}, `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
       new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
       j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -25,33 +25,16 @@ export default defineConfig({
     ],
 
     ["link", { rel: "icon", href: "https://rd070672.github.io/antimeron/images/favicon.png" }],
-    ['link', { 
-      rel: 'stylesheet', 
-      href: 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css'
-    }],
 
     ["meta", { property: "og:image", content: "https://rd070672.github.io/antimeron/images/crystal.jpg" }],
     ["meta", { property: "og:site_name", content: "antimeron" }],
-    // ["meta", { property: "twitter:card", content: "summary" }],
-    // ["meta", { property: "twitter:site", content: "@antimeron"}],
-    // ["meta", { property: "twitter:title", content: "antimeron"}],
-    // ["meta", { property: "twitter:description", content: "antimeronの研究取り組みからの知見や経験をwikiとして共有します"}],
-    // ["meta", { property: "twitter:image", content: "https://rd070672.github.io/antimeron/images/top.jpg" }]
   ],
 
   // https://vitepress.dev/reference/default-theme-config
   themeConfig: {
-    // search: {
-    //   provider: 'local'
-    // },
     search: { provider: 'local' },
 
     returnToTopLabel: 'Return to top',
-
-    // editLink: {
-    //   pattern: 'https://github.com/rd070672/antimeron/edit/main/src/:path',
-    //   text: 'Edit this page on GitHub'
-    // },
 
     nav: [
       { text: 'ホーム', link: '/' },
@@ -63,16 +46,30 @@ export default defineConfig({
       { text: 'その他', items: [
         { text: 'About', link: '/about' },
         { text: 'Changelog', link: '/changelog' },
-        { text: 'Website', link: '/#' },
-        { text: 'Github', link: 'https://github.com/rd070672/antimeron' },
+        { text: 'GitHub', link: 'https://github.com/rd070672/antimeron' },
       ]},
     ],
 
     sidebar: [
       { text: '計算', collapsed: false, items: [
         { text: '第一原理計算', collapsed: false, items: [
+          { text: '計算物理の歴史', link: '/calc/calc-history' },
+          { text: 'スピンをわかりやすく理解する', link: '/calc/spin-easy' },
+          { text: 'スピンを理解する', link: '/calc/spin' },
+          { text: '配位子場論', link: '/calc/ligand-field-theory' },
+          { text: '密度汎関数理論と固有値問題の基礎', link: '/calc/dft-easy' },
+          { text: '時間依存密度汎関数法の基礎', link: '/calc/tddft-easy' },
+          { text: 'フェルミ液体と準粒子', link: '/calc/fermi-liquid' },
+          { text: '金属の低温物性と近藤効果', link: '/calc/kondo-effect' },
+          { text: '四重極応答と磁気弾性', link: '/calc/quadrupole' },
+          { text: '四重極応答理論', link: '/calc/quadrupole-theory' },
+          { text: '四重極子モーメントと磁歪の統一的記述', link: '/calc/quadrupole-maelas' },
+          { text: '電子論に基づく弾性定数の導出', link: '/calc/elastic-constant' },
+          { text: '電子論に基づく磁気弾性定数の導出', link: '/calc/magnetoelastic-constant' },
+          { text: '磁気ダンピング・磁歪・鉄損の関係性', link: '/calc/damping-maelas-loss' },
           { text: '物理定数と単位系', link: '/calc/physical-constants' },
           { text: '量子力学とシュレディンガー方程式', link: '/calc/dft-basis' },
+          { text: 'ディラック方程式の導出と有効模型', link: '/calc/dirac-derivation' },
           { text: '水素原子の量子状態を導く', link: '/calc/hydrogen-calc' },
           { text: '水素原子の電子軌道を導く', link: '/calc/hydrogen-calc-2' },
           { text: 'ヘリウム原子の量子・電子状態を読み解く', link: '/calc/helium-calc' },
@@ -106,7 +103,7 @@ export default defineConfig({
           { text: '格子ボルツマン法（LBM）入門', link: '/calc/lattice-boltzmann-method' },
           { text: 'カオス理論と非線形ダイナミクス', link: '/calc/chaos' },
           { text: '量子カオス理論', link: '/calc/chaos-quantum' },
-          // { text: '格子QCDシミュレーション入門', link: '/calc/quantum-dichroism' },
+          { text: '格子QCDシミュレーション入門', link: '/calc/quantum-dichroism' },
           { text: 'テンソルネットワーク入門', link: '/calc/tensor-network' },
           { text: '量子アニーリング', link: '/calc/quantum-annealing' },
           { text: '量子コンピュータの物理', link: '/calc/quantum-computer' },
@@ -118,10 +115,11 @@ export default defineConfig({
           { text: 'キュリー・ワイス則と平均場理論', link: '/calc/curie-weiss-law' },
           { text: 'RKKY起源スピングラスの数値モデル', link: '/calc/rkky-calc' },
           { text: 'スピン軌道相互作用と行列要素', link: '/calc/spin-orbit-coupling' },
-          { text: 'マグノン-フォノン相互作用の計算', link: '/calc/magnon-phonon' },
+          { text: 'ラシュバ効果とスピン分裂', link: '/calc/rashba' },
+          { text: 'マグノン・フォノン相互作用と結合定数の計算', link: '/calc/magnon-phonon' },
           { text: '磁気ダンピングの発生メカニズム', link: '/calc/damping-mechanism' },
           { text: '磁気ダンピングの内因的性質', link: '/calc/damping-intrinsic' },
-        
+
           { text: '密度汎関数理論（DFT）の基礎', link: '/calc/dft' },
           { text: '第一原理計算の基本原理', link: '/calc/ab-calc' },
           { text: '第一原理計算を支える数値解法', link: '/calc/dft-calc' },
@@ -144,6 +142,7 @@ export default defineConfig({
         ]},
 
         { text: '第一原理分子動力学計算', collapsed: true, items: [
+          { text: '第一原理分子動力学法の基礎', link: '/calc/aimd-easy' },
           { text: '第一原理分子動力学（AIMD）の原理', link: '/calc/aimd' },
           { text: 'AIMDによるアモルファス設計', link: '/calc/aimd-amorphous' },
           { text: 'アモルファスの距離秩序と物理', link: '/calc/amorphous' },
@@ -152,8 +151,10 @@ export default defineConfig({
           { text: 'アモルファス固体の力学', link: '/calc/amorphous-solid' },
         ]},
 
-
         { text: '熱力学計算', collapsed: true, items: [
+          { text: '熱力学計算の基礎', link: '/calc/thermodynamics-calc' },
+          { text: '化学ポテンシャルと自由エネルギー', link: '/calc/chemical-potential' },
+          { text: '臨界現象とスケーリング則', link: '/calc/scaling' },
           { text: 'CALPHAD法（計算熱力学）による状態図・相平衡予測', link: '/calc/calphad' },
           { text: '平衡状態図の読み方', link: '/calc/phase-diagram' },
           { text: 'ランダウ理論と自由エネルギー', link: '/calc/landau' },
@@ -167,14 +168,16 @@ export default defineConfig({
           { text: 'MD の数値解法', link: '/calc/md-calc' },
           { text: 'MD 計算における原子間ポテンシャル選定', link: '/calc/md-potential' },
           { text: 'MD 計算と機械学習', link: '/calc/md-machine-learning' },
+          { text: '機械学習ポテンシャルを使った分子動力学の検証', link: '/calc/mlmd' },
           { text: 'LAMMPS による MD 計算', link: '/calc/md-lammps' },
           { text: 'ASE・JAX による MD 計算', link: '/calc/md-ase-jax' },
-          { text: 'AHOOMD-blue入門', link: '/calc/homjax' },
+          { text: 'HOOMD-blue入門', link: '/calc/hoomd-blue' },
         ]},
 
         { text: 'モンテカルロ計算', collapsed: true, items: [
           { text: 'モンテカルロ法の基礎', link: '/calc/mc' },
           { text: 'モンテカルロ法の数値解法', link: '/calc/mc-calc' },
+          { text: 'モンテカルロ法による磁性体の計算例', link: '/calc/mc-mag' },
           { text: '密度行列繰り込み群法', link: '/calc/density-matrix' },
           { text: 'クラスター展開モデル', link: '/calc/mc-cluster' },
           { text: '原子論的スピンモデル', link: '/calc/atomic-spin-model' },
@@ -201,16 +204,23 @@ export default defineConfig({
         ]},
 
         { text: 'マルチフィジックス計算', collapsed: true, items: [
+          { text: '粘弾性モデルの基礎', link: '/calc/viscoelasticity' },
+          { text: '磁壁移動の粘弾性モデル', link: '/calc/domain-wall-movement' },
           { text: '有限差分法の原理と数値解法', link: '/calc/fdm' },
           { text: '有限要素法の原理', link: '/calc/fem' },
           { text: '破壊力学', link: '/data/fracture-mechanics' },
           { text: '有限要素法の数値解法', link: '/calc/fem-calc' },
+          { text: '不連続ガラーキン法と数値流束', link: '/calc/discontinuous-galerkin' },
+          { text: '8節点六面体要素による3次元弾性解析', link: '/calc/fem-solver' },
+          { text: '磁歪を固有ひずみとして扱う有限要素解析', link: '/calc/fem-maelas' },
           { text: '離散化とスケーラブル解法', link: '/calc/scalable' },
           { text: 'ガウス・ザイデル法', link: '/calc/fem-gauss-seidel' },
           { text: 'ヤコビ法と並列計算', link: '/calc/fem-jacobi' },
           { text: '常微分方程式 (ODE)と偏微分方程式 (PDE) の基礎', link: '/calc/ode-pde' },
           { text: 'ボロノイ分割法', link: '/calc/volonoi' },
           { text: 'LLG方程式に基づくマイクロ磁化シミュレーション', link: '/calc/llg' },
+          { text: 'LLG方程式の導出とスピンダイナミクス', link: '/calc/llg-derivation' },
+          { text: '有限要素法によるマイクロ磁気計算の設計', link: '/calc/fem-llg' },
           { text: '反磁界（長距離相互作用）の数値解法', link: '/calc/demag-calc' },
           { text: 'マクスウェル方程式に基づく電磁界解析', link: '/calc/maxwell' },
           { text: 'マクスウェル方程式の導出と物質応答', link: '/calc/maxwell-derivation' },
@@ -224,9 +234,6 @@ export default defineConfig({
           { text: 'FEniCSによる変分形式ベース有限要素解析', link: '/calc/fenics' },
           { text: 'mumax による LLG マイクロ磁化・磁気弾性シミュレーション', link: '/calc/mumax3-llg' },
           { text: 'COMSOL を用いた LLG 計算と連成解析', link: '/calc/comsol-llg' },
-          // { text: '有限要素法によるマイクロマグ計算の自作コード', link: '/calc/fem-llg' },
-          // { text: '3次元線形弾性のHex8有限要素ソルバ', link: '/calc/fem-solver' },
-          // { text: '磁気弾性連成（磁歪）をFEM弾性ソルバへ', link: '/calc/fem-maelas' },
         ] },
       ] },
 
@@ -244,6 +251,11 @@ export default defineConfig({
         ]},
 
         { text: '磁気計測', collapsed: true, items: [
+          { text: 'スピントロニクス半導体', link: '/exp/semiconductor-spintronics' },
+          { text: 'B-Hアナライザによる磁性体の損失評価', link: '/exp/b-h-analyzer' },
+          { text: 'オシロスコープと電流プローブを用いた損失評価法', link: '/exp/osciloscope-measurement' },
+          { text: 'LCRメータを用いた透磁率測定', link: '/exp/lcr-measurement' },
+          { text: 'VNAによる複素透磁率測定', link: '/exp/vna-measurement' },
           { text: '軟磁性体の物理', link: '/exp/softmag-phys' },
           { text: '軟磁性体の高周波特性評価', link: '/exp/softmag-rf' },
           { text: '高周波計測技術', link: '/exp/softmag-rf-phys' },
@@ -269,6 +281,10 @@ export default defineConfig({
         ]},
 
         { text: '汎用機器・治具設計', collapsed: true, items: [
+          { text: '比熱測定の原理と評価式', link: '/exp/specific-heat' },
+          { text: 'ノイズの種類・原因・対策', link: '/exp/noise' },
+          { text: 'サンプリング理論と計測デジタル化の基本', link: '/exp/sampling-digital' },
+          { text: '伝達関数とシステム同定', link: '/exp/transmission' },
           { text: '電磁界シールドの基礎', link: '/exp/mag-shield' },
           { text: '3Dプリンターと造形技術', link: '/exp/3d-printer' },
         ]},
@@ -284,6 +300,10 @@ export default defineConfig({
             { text: 'クレプシュ・ゴルダン係数と選択則', link: '/exp/clebsch-gordan' },
           ]},
           { text: '各手法の原理', collapsed: true, items: [
+          { text: '磁気円二色性（MCD）と磁気直線二色性（MLD）', link: '/exp/sr-mcd-mld' },
+          { text: '完全磁気多極子基底とMCD/MLD総和則', link: '/exp/mcd-mld-dipole-sum-rule' },
+          { text: 'X線磁気直線二色性（XMLD）', link: '/exp/sr-xmld' },
+          { text: '光電子顕微鏡（PEEM）', link: '/exp/sr-peem' },
             { text: 'X線吸収微細構造（XAFS）', link: '/exp/sr-xafs' },
             { text: 'X線異常散乱（AXS）', link: '/exp/sr-axs' },
             { text: 'X線発光分光（XES）', link: '/exp/sr-xes' },
@@ -308,12 +328,18 @@ export default defineConfig({
 
       { text: 'データサイエンス', collapsed: true, items: [
         { text: '機械学習のための数理・統計・情報', collapsed: true, items: [
+          { text: 'データサイエンスの歴史', link: '/data/data-science-history' },
+          { text: '機械学習の歴史', link: '/data/machine-learning-history' },
+          { text: '線形代数とデータサイエンス', link: '/data/linear-algebra-data-science' },
+          { text: '解析学', link: '/data/analysis' },
           { text: '線形代数入門', link: '/data/basis-linear-algebra' },
           { text: '微積分入門', link: '/data/basis-calculus' },
           { text: 'ベクトル解析入門', link: '/data/basis-vector-analysis' },
           { text: '複素解析入門', link: '/data/basis-complex-analysis' },
           { text: '多変量解析入門', link: '/data/basis-multivariate-analysis' },
           { text: '確率・統計入門', link: '/data/basis-propability' },
+          { text: '材料実験の統計解析と実験計画', link: '/data/statistics' },
+          { text: 'ベイズ統計と少数試料の推定', link: '/data/bayes' },
           { text: '最適化入門', link: '/data/basis-optimization' },
           { text: '情報理論入門', link: '/data/basis-information-theory' },
         ]},
@@ -332,6 +358,7 @@ export default defineConfig({
         ]},
 
         { text: 'マテリアルズ・インフォマティクス', collapsed: true, items: [
+          { text: 'マテリアルズ・インフォマティクス', link: '/data/materials-informatics' },
           { text: 'AI for Science（AI4S）', link: '/data/info-ai4science' },
           { text: 'マテリアルズ・インフォマティクスの動向と将来展望', link: '/data/info' },
           { text: '材料インフォマティクス', link: '/data/info-materials' },
@@ -356,6 +383,8 @@ export default defineConfig({
         ]},
 
         { text: '深層学習フレームワーク', collapsed: true, items: [
+          { text: 'Neural Entropyによる深層学習モデル評価', link: '/data/neural-entropy' },
+          { text: 'PHOTON', link: '/data/photon' },
           { text: 'パーセプトロン', link: '/data/perceptron' },
           { text: 'ニューラルネットワーク（NN）', link: '/data/nn' },
           { text: '畳み込みニューラルネットワーク（CNN）', link: '/data/cnn' },
@@ -383,6 +412,7 @@ export default defineConfig({
         { text: '最適化手法', collapsed: true, items: [
           { text: '実験計画法(DOE)', link: '/data/doe' },
           { text: 'ベイズ最適化(BO)', link: '/data/bo' },
+          { text: '強化学習の基礎と材料探索', link: '/data/reinforcement-learning' },
           { text: 'アクティブラーニングと能動学習', link: '/data/active-learning' },
           { text: '遺伝的アルゴリズム(GA)', link: '/data/genetic-algorithm' },
         ]},
@@ -410,9 +440,11 @@ export default defineConfig({
           { text: '研究・開発のためのデータ解析環境設計', link: '/sys/data-analysis' },
           { text: 'Web開発でMCPを活かすための基礎', link: '/sys/mcp' },
           { text: 'エッジコンピューティング', link: '/sys/edge-computing' },
+          { text: 'MCPの基礎と実装', link: '/sys/mcp-2' },
         ]},
 
         { text: 'プログラミング(Python)', collapsed: true, items: [
+          { text: '良いコードを書くために', link: '/sys/good-code' },
           { text: 'For文の高速化', link: '/sys/python-for' },
         ]},
 
@@ -436,17 +468,20 @@ export default defineConfig({
       ]},
 
       { text: '周期表', collapsed: true, items: [
-        { text: 'Periodic table', link: '/elem/table' },
+        { text: '元素の周期表', link: '/elem/table' },
         { text: '1-H', link: '/elem/1-h' },
         { text: '2-He', link: '/elem/2-he' },
+        { text: '3-Li', link: '/elem/3-li' },
         { text: '5-B', link: '/elem/5-b' },
         { text: '6-C', link: '/elem/6-c' },
         { text: '7-N', link: '/elem/7-n' },
         { text: '8-O', link: '/elem/8-o' },
         { text: '13-Al', link: '/elem/13-al' },
         { text: '14-Si', link: '/elem/14-si' },
+        { text: '15-P', link: '/elem/15-p' },
         { text: '18-Ar', link: '/elem/18-ar' },
         { text: '22-Ti', link: '/elem/22-ti' },
+        { text: '24-Cr', link: '/elem/24-cr' },
         { text: '25-Mn', link: '/elem/25-mn' },
         { text: '26-Fe', link: '/elem/26-fe' },
         { text: '27-Co', link: '/elem/27-co' },
@@ -455,16 +490,27 @@ export default defineConfig({
         { text: '30-Zn', link: '/elem/30-zn' },
         { text: '31-Ga', link: '/elem/31-ga' },
         { text: '32-Ge', link: '/elem/32-ge' },
+        { text: '33-As', link: '/elem/33-as' },
+        { text: '34-Se', link: '/elem/34-se' },
+        { text: '40-Zr', link: '/elem/40-zr' },
         { text: '41-Nb', link: '/elem/41-nb' },
         { text: '42-Mo', link: '/elem/42-mo' },
         { text: '46-Pd', link: '/elem/46-pd' },
         { text: '47-Ag', link: '/elem/47-ag' },
         { text: '51-Sb', link: '/elem/51-sb' },
         { text: '52-Te', link: '/elem/52-te' },
+        { text: '58-Ce', link: '/elem/58-ce' },
+        { text: '60-Nd', link: '/elem/60-nd' },
+        { text: '62-Sm', link: '/elem/62-sm' },
         { text: '64-Gd', link: '/elem/64-gd' },
+        { text: '65-Tb', link: '/elem/65-tb' },
+        { text: '66-Dy', link: '/elem/66-dy' },
         { text: '68-Er', link: '/elem/68-er' },
+        { text: '73-Ta', link: '/elem/73-ta' },
+        { text: '77-Ir', link: '/elem/77-ir' },
         { text: '78-Pt', link: '/elem/78-pt' },
         { text: '79-Au', link: '/elem/79-au' },
+        { text: '82-Pb', link: '/elem/82-pb' },
       ]},
 
       { text: 'その他', collapsed: true, items: [
@@ -480,11 +526,31 @@ export default defineConfig({
           { text: '電子回路の初歩', link: '/other/enter-electronic-circuit' },
           { text: '放射光科学の初歩', link: '/other/enter-synchrotron' },
           { text: 'プログラミングの初歩', link: '/other/enter-programming' },
-          { text: 'HPCの初歩', link: '/other/enter-hpc' },          
+          { text: 'HPCの初歩', link: '/other/enter-hpc' },
           { text: '数値解法の初歩', link: '/other/enter-numerical-method' },
           { text: 'データサイエンスの初歩', link: '/other/enter-data-science' },
+          { text: '情報システムの初歩', link: '/other/enter-Information-systems' },
         ]},
-        
+
+        { text: '読み物', collapsed: true, items: [
+          { text: 'データサイエンスと物理', link: '/other/essay-data-science' },
+          { text: '基礎研究と応用研究のあいだ', link: '/other/essay-base-apply' },
+          { text: '材料工学の中で、物性物理を掘り下げる', link: '/other/essay-solid-state-physics' },
+          { text: '理学から工学へ、工学から社会へ', link: '/other/essay-science-engineering' },
+          { text: 'Industry 5.0の動向と展望', link: '/other/industry5' },
+          { text: '戦後日本の大学紛争と学生運動', link: '/other/student-movement' },
+          { text: '国立大学法人化とその後の制度変化', link: '/other/university-corporation' },
+        ]},
+
+        { text: '講義・模型', collapsed: true, items: [
+          { text: '物理学の模型一覧', link: '/other/model' },
+          { text: '材料計算学', link: '/other/lecture-computational-materials' },
+          { text: '計算科学のための大規模数値解法', link: '/other/lecture-large-scale-computing' },
+          { text: 'フェーズフィールド法の基礎と数値計算', link: '/other/lecture-phase-field' },
+          { text: 'マテリアルズ・インフォマティクス', link: '/other/lecture-materials-informatics' },
+          { text: 'AI入門', link: '/other/lecture-ai' },
+        ]},
+
         { text: '教科書', collapsed: true, items: [
           { text: 'Kittel - 固体物理学入門', link: '/other/kittel-solid-state' },
           { text: 'Bishop - パターン認識と機械学習', link: '/other/bishop-prml' },
@@ -509,13 +575,10 @@ export default defineConfig({
       { text: 'Home', link: '/' },
       { text: 'About', link: '/about' },
       { text: 'Changelog', link: '/changelog' },
-      // { text: 'Website', link: 'https://antimeron.com' },
-      // { text: 'Github', link: 'https://github.com/rd070672/antimeron' },
     ],
 
     socialLinks: [
-      { icon: 'x', link: '/' },
-      { icon: 'github', link: '/' }
+      { icon: 'github', link: 'https://github.com/rd070672/antimeron' }
     ],
 
     footer: {
@@ -541,9 +604,6 @@ export default defineConfig({
         }
 
       ]
-    },
-    ssr: {
-      noExternal: ['katex']
     }
   }
 })

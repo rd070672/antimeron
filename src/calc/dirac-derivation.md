@@ -10,7 +10,6 @@
 - 東京大学OCW, 量子力学第3：相対論的量子力学（Dirac行列・反交換関係など, 日本語PDF）
   https://ocw.u-tokyo.ac.jp/lecture_files/engin_07/2/notes/ja/qm3_chap2_j.pdf
 
-
 ## 0. 記号と前提
 ここでは $c$ を光速、$\hbar$ を換算プランク定数とする。4元ベクトルを
 - $x^{\mu}=(ct,\mathbf{x})$
@@ -70,7 +69,7 @@ $$
 $$
 が要請される（$\{A,B\}=AB+BA$、$I$ は単位行列）。ここに、スピンと反粒子の自由度を担う代数構造が現れる。
 
-この反交換関係を満たす最小次元の表現は $4\times 4$ 行列であり、波動関数 $\psi$ は4成分スピノルとなる（これが「スピン1/2の2自由度」だけでは終わらない理由である）。
+三つの空間方向と質量項を独立に扱うとき、この反交換関係を満たす最小次元の表現は $4\times 4$ 行列であり、波動関数 $\psi$ は4成分スピノルとなる（これが「スピン1/2の2自由度」だけでは終わらない理由である）。
 
 ## 3. ガンマ行列とローレンツ共変な形
 上の形式は時間と空間を分けた書き方である。ローレンツ共変性を明示するためにガンマ行列 $\gamma^{\mu}$ を導入する。
@@ -115,12 +114,12 @@ j^{\mu}=c\,\bar{\psi}\gamma^{\mu}\psi
 $$
 である。特に
 $$
-\rho=j^0=\psi^{\dagger}\psi \ge 0
+\rho=j^{0}/c=\psi^{\dagger}\psi\geq0
 $$
-が成り立ち、確率密度の解釈が安定する。
+である。$x^{0}=ct$ のため、保存則は $\partial_{t}\rho+\nabla\cdot\mathbf{j}=0$ となる。確率流は $\mathbf{j}=c\psi^{\dagger}\boldsymbol{\alpha}\psi$、電荷流はその $q$ 倍である。
 
 ## 5. 電磁場との結合：最小結合とゲージ対称性
-電磁場中では、運動量を
+粒子の符号付き電荷を $q$（電子は $q=-e$、$e>0$）、四元ポテンシャルを $A_{\mu}=(\phi/c,-\mathbf{A})$ とする。電磁場中では運動量を
 $$
 p_{\mu}\to p_{\mu}-qA_{\mu}
 $$
@@ -156,22 +155,18 @@ $$
 ディラック方程式が固体物性へ深く関与する入口は、非相対論的展開で現れるスピン物理である。速度が十分小さい領域では、上成分（大成分）と下成分（小成分）を分離し、$1/c^2$ で展開することでパウリ型の有効ハミルトニアンが得られる（フォルディ＝ウースハイゼン変換はこの分離を体系化する方法である）。
 
 ### 7.1 パウリ型有効ハミルトニアン（静的電磁場の例）
-電子の有効ハミルトニアンは概略
-$$
-H =
-\frac{(\mathbf{p}-q\mathbf{A})^2}{2m}
-+q\phi
--\frac{(\mathbf{p}-q\mathbf{A})^4}{8m^3c^2}
--\frac{q\hbar}{2m}\boldsymbol{\sigma}\cdot\mathbf{B}
-+\frac{q\hbar}{4m^2c^2}\boldsymbol{\sigma}\cdot\left(\mathbf{E}\times(\mathbf{p}-q\mathbf{A})\right)
-+\frac{q\hbar^2}{8m^2c^2}\nabla\cdot\mathbf{E}
-+\cdots
-$$
-となる。ここで $\boldsymbol{\sigma}$ はパウリ行列である。各項の意味は次の通りである。
+静電ポテンシャルによる位置エネルギーを $V=q\phi$ とする。まず静磁場も含む最低次のパウリ方程式では、運動量を $\boldsymbol{\pi}=\mathbf{p}-q\mathbf{A}$ として運動項は $\boldsymbol{\pi}^{2}/(2m)$、ゼーマン項は $-q\hbar\boldsymbol{\sigma}\cdot\mathbf{B}/(2m)$ となる。$\boldsymbol{\sigma}$ はパウリ行列である。
 
-- $-(q\hbar/2m)\boldsymbol{\sigma}\cdot\mathbf{B}$ はゼーマン項であり、$g\simeq 2$ が自然に現れる。
-- $\boldsymbol{\sigma}\cdot(\mathbf{E}\times\mathbf{p})$ はスピン軌道相互作用であり、重元素・強い内部電場・反転対称性の破れと結び付く。
-- $\nabla\cdot\mathbf{E}$ に比例する項はダーウィン項であり、急峻なポテンシャル変化を持つ領域での有効補正として現れる。
+次に磁場がない静電場に限定する。正エネルギー側で静止エネルギーを引き、$1/c^{2}$ の項まで残すと、
+
+$$
+H_{\mathrm{eff}}=
+\frac{\mathbf{p}^{2}}{2m}+V-\frac{\mathbf{p}^{4}}{8m^{3}c^{2}}
++\frac{\hbar}{4m^{2}c^{2}}\boldsymbol{\sigma}\cdot(\nabla V\times\mathbf{p})
++\frac{\hbar^{2}}{8m^{2}c^{2}}\nabla^{2}V
+$$
+
+である。最後の二項がスピン軌道項とダーウィン項である。$\mathbf{E}=-\nabla\phi$ より $\nabla V=-q\mathbf{E}$ となるため、電場で表すと両項の係数に $-q$ が現れる。中心力場なら $\nabla V\times\mathbf{p}=(dV/dr)\mathbf{L}/r$ となり、軌道角運動量 $\mathbf{L}$ とスピンの結合が現れる。
 
 ### 7.2 固体物理量との接続
 上の展開は原子系だけでなく、結晶中の相対論的補正として同型の構造を持つ。特にスピン軌道相互作用は
@@ -192,32 +187,32 @@ $$
 $$
 H(\mathbf{k})=\hbar v\left(\sigma_x k_x+\sigma_y k_y\right)+m v^2\sigma_z
 $$
-である。$m=0$ なら質量ゼロ（ギャップレス）のディラック円錐となり、$m\neq 0$ はギャップ（質量項）を与える。固体では $m$ はバンド反転や対称性破れの指標として働く。
+固有値は $E_{\pm}=\pm\sqrt{\hbar^{2}v^{2}|\mathbf{k}|^{2}+m^{2}v^{4}}$ で、ギャップは $2|m|v^{2}$ である。ここで $v$ はバンドの傾きを決める速度であり、$m$ は有効模型のパラメータである。例えば質量項 $mv^{2}$ が $-15\,\mathrm{meV}$ なら、ギャップは $30\,\mathrm{meV}$ となる。
 
 ### 8.2 バンド反転とトポロジカル相
 ある2バンド模型で
 $$
 m(\mathbf{k})=M-Bk^2
 $$
-のように運動量依存の「質量項」が反転（符号が変化）すると、連続体極限では境界にギャップレス状態が現れうる。これはトポロジカル絶縁体や量子スピンホール系で用いられる標準的な見取り図である。
+とおく模型がある。トポロジカルな境界状態の有無を判定するには、運動量空間全体でのバンド構造、保護する対称性、境界両側の相の違いを確認する。
 
 ## 9. ディラック方程式・関連方程式の比較
 | 方程式 | 自由度 | 時間微分 | 代表的密度 | 主要な用途 |
 |---|---:|---:|---|---|
-| シュレーディンガー方程式 | スカラー（またはスピノル） | 1次 | $|\psi|^2$ | 非相対論的電子、バンド理論の出発点 |
-| クライン＝ゴルドン方程式 | スカラー | 2次 | 符号問題を含む | スカラー粒子、場の理論の基礎式の一つ |
+| シュレーディンガー方程式 | スカラー（またはスピノル） | 1次 | $\lvert\psi\rvert^2$ | 非相対論的電子、バンド理論の出発点 |
+| クライン＝ゴルドン方程式 | スカラー | 2次 | 保存電荷密度は正定値でない | スカラー粒子、場の理論の基礎式の一つ |
 | ディラック方程式 | 4成分スピノル | 1次 | $\psi^{\dagger}\psi$ | スピン1/2、相対論的電子、完全相対論近似 |
 | パウリ方程式 | 2成分スピノル | 1次 | $\phi^{\dagger}\phi$ | スピンと磁場の結合、弱相対論補正 |
-| 有効ディラック模型 | 2成分（擬スピン）など | 1次 | バンド占有に依存 | グラフェン、トポロジカル物質、線形分散系 |
+| 有効ディラック模型 | 2成分（擬スピン）など | 1次 | 一粒子の包絡関数のノルム密度 | グラフェン、トポロジカル物質、線形分散系 |
 
 ここで有効ディラック模型の「スピン」は実スピンに限らず、サブ格子自由度や軌道自由度（擬スピン）も含む点が重要である。
 
 ## 10. 展開項と現象の対応
 | ディラック起源の項 | 形（概略） | 何を表すか | 物質中での帰結の例 |
 |---|---|---|---|
-| ゼーマン項 | $-\boldsymbol{\sigma}\cdot\mathbf{B}$ | スピン磁気モーメント | g因子、磁気共鳴、スピン分裂 |
-| スピン軌道項 | $\boldsymbol{\sigma}\cdot(\mathbf{E}\times\mathbf{p})$ | 運動と内部電場の結合 | 磁気異方性、スピンホール、DMIの起源の一部 |
-| ダーウィン項 | $\nabla\cdot\mathbf{E}$ | ザイッターベヴェーグングに由来する補正 | 原子核近傍・重元素での準相対論補正 |
+| ゼーマン項 | $-q\boldsymbol{\sigma}\cdot\mathbf{B}$ | スピン磁気モーメント | g因子、磁気共鳴、スピン分裂 |
+| スピン軌道項 | $-q\boldsymbol{\sigma}\cdot(\mathbf{E}\times\mathbf{p})$ | 運動と内部電場の結合 | 磁気異方性、スピンホール、DMIの起源の一部 |
+| ダーウィン項 | $-q\nabla\cdot\mathbf{E}$ | 電場の発散に伴う補正 | 原子核近傍・重元素での準相対論補正 |
 | 質量補正 | $-p^4$ | 相対論的運動エネルギー補正 | 微細構造、フェルミ面近傍補正の一部 |
 
 ## 11. 第一原理計算・電子状態計算との関係
@@ -227,23 +222,13 @@ $$
 - スピン軌道相互作用（SOC）を入れると、バンド分裂、磁気異方性、トポロジカル性が決定的に変わる場合がある。
 - 完全相対論（ディラック型）を基礎にした定式化では、4成分スピノルを用いるディラック・コーン・シャム方程式として扱われ、重元素化学や精密にSOCを扱う場面へ接続する。
 
-このように、ディラック方程式は「直接解く対象」であると同時に、「どの補正がどこから来るか」を与える設計図としても機能する。
+[スピン軌道相互作用](./spin-orbit-coupling)と[ラシュバ効果](./rashba)を比較するときは、基底が実スピンを表すか、複数の軌道に由来する擬スピンを表すかを確認する。
 
-## まとめ
+## まとめと展望
 ディラック方程式の導出は、相対論的分散関係を時間一次の形へ線形化し、その整合条件として反交換代数を課すことに尽きる。その結果として4成分スピノル、正定値密度、電磁場との最小結合、そして非相対論的極限におけるスピン軌道相互作用やゼーマン項が自然に現れる。固体では、少数バンドに射影した有効理論としてディラック型ハミルトニアンが頻出し、線形分散、ギャップ（質量項）、対称性、トポロジーが統一的に議論できる枠組みとなる。
 
-## 関連研究
-- 東北大学, 相対論的量子力学 講義ノート（日本語, Web）
-  https://web.tohoku.ac.jp/masaki-yamada/RQM.html
-- 大阪大学 素粒子論研究室, 相対論的量子力学（日本語, PDF）
-  https://www-het.phys.sci.osaka-u.ac.jp/~yamaguch/j/pdf/rqmnote.pdf
-- Foldy, L. L. and Wouthuysen, S. A., On the Dirac Theory of Spin 1/2 Particles and Its Non-Relativistic Limit (原論文, PDF)
-  https://people.ohio.edu/elster/phys735/extras/Foldy_Wouthuysen_orig.pdf
-- J. Cayssol, Introduction to Dirac materials and topological insulators, Comptes Rendus Physique 14, 760–778 (2013)
-  https://comptes-rendus.academie-sciences.fr/physique/articles/10.1016/j.crhy.2013.09.012/
-- B. A. Bernevig, T. L. Hughes, S.-C. Zhang, Quantum Spin Hall Effect and Topological Phase Transition in HgTe Quantum Wells (2006, arXiv PDF)
-  https://arxiv.org/pdf/cond-mat/0611399
-- J. Phys. Soc. Jpn., Recent Progress in the Study of Topological Semimetals (2018)
-  https://journals.jps.jp/doi/10.7566/JPSJ.87.041001?mobileUi=0
-- 東北大学プレスリリース, 物質中の電子がディラック電子として振る舞う例など（日本語）
-  https://www.tohoku.ac.jp/japanese/2023/03/press20230322-01-dirac.html
+## その他参考文献
+
+- D. Tong, [The Dirac Equation](https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S4.html).
+- カリフォルニア大学バークレー校、[Foldy–Wouthuysen 変換の講義ノート](https://bohr.physics.berkeley.edu/classes/221/notes/foldyw.pdf)。
+- B. A. Bernevig, T. L. Hughes, S.-C. Zhang, [Quantum Spin Hall Effect and Topological Phase Transition in HgTe Quantum Wells](https://arxiv.org/abs/cond-mat/0611399) (2006).

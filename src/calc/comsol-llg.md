@@ -7,9 +7,7 @@
   https://www.comsol.jp/blogs/micromagnetic-simulation-with-comsol-multiphysics
 - Coupled Structural and Magnetic Models: Linear Magnetostriction in COMSOL（英語：磁歪の連成例）
   https://www.comsol.com/paper/coupled-structural-and-magnetic-models-linear-magnetostriction-in-comsol-6357
-- Anomalous eddy current loss in soft magnetic materials ...（英語：Maxwell–LLG 連成の言及を含む論文、AIP）
-  https://pubs.aip.org/aip/jap/article/137/12/123906/3340819/Anomalous-eddy-current-loss-in-soft-magnetic
-
+- COMSOL [磁場と磁化を結ぶ構成式](https://doc.comsol.com/6.3/doc/com.comsol.help.acdc/acdc_ug_magnetic_fields.08.032.html)、[磁歪の理論](https://doc.comsol.com/6.4/doc/com.comsol.help.sme/sme_ug_theory.06.045.html)
 
 ## 1. 何を解くのか
 
@@ -21,7 +19,7 @@
 
 2) 電磁場–LLG 連成（渦電流・誘導磁界を含む）
 - Maxwell 方程式（典型的には準静的近似を含む）を解き、導体中の電流 $\mathbf{J}$ と誘導磁界を求める。
-- LLG が与える $\mathbf{M}=M_s\mathbf{m}$ が磁束密度 $\mathbf{B}$ を変調し、それが誘導電界 $\mathbf{E}$ と渦電流 $\mathbf{J}$ を生む。
+- LLG が与える $\mathbf{M}=M_s\mathbf{m}$ が磁束密度 $\mathbf{B}$ を変調し、それが誘導電界 $\mathbf{E}$ と渦電流 $\mathbf{J}_{c}$ を生む。
 - 逆に渦電流が作る磁界（Oersted/誘導磁界）が $\mathbf{H}_{\mathrm{eff}}$ に戻り、磁化運動を変える。
 
 3) 弾性場–LLG 連成（磁気弾性・磁歪）
@@ -47,7 +45,7 @@ $$
 = -\gamma\,\mathbf{m}\times \mathbf{H}_{\mathrm{eff}}
 +\alpha\,\mathbf{m}\times \frac{\partial \mathbf{m}}{\partial t}
 $$
-である。ここで $\gamma$ はジャイロ磁気比、$\alpha$ は Gilbert 減衰である。
+ここでは磁界を $\mathrm{A/m}$ で表す。磁束密度に対する電子のジャイロ磁気比の絶対値を $|\gamma_{B}|$ とし、$\gamma=\mu_{0}|\gamma_{B}|>0$ を用いる。$\alpha$ は無次元の Gilbert 減衰定数である。符号と単位については[LLG 方程式の導出](./llg-derivation)を参照されたい。
 
 数値計算では、右辺に $\partial \mathbf{m}/\partial t$ が再登場する形を整理した
 $$
@@ -116,7 +114,7 @@ $$
 (5) 磁気弾性（magnetoelastic）と誘導磁界（eddy/Oersted）
 これらは後述の連成で $\mathbf{H}_{\mathrm{eff}}$ に追加される主要項である。
 
-## 3. 電磁場–LLG 連成：Maxwell 方程式と渦電流
+## 3. 電磁場–LLG 連成：Maxwell 方程式と渦電流 {#electromagnetic}
 
 ### 3.1 準静的電磁場の基本式（導体中の誘導）
 多くの磁性材料・素子スケールでは、電磁波としての伝搬（変位電流）より渦電流が支配的になる領域がある。このとき典型の構成は次である。
@@ -138,11 +136,13 @@ $$
 
 (4) 導体の構成則（オーム則）
 $$
-\mathbf{J}=\sigma \mathbf{E}
+\mathbf{J}=\mathbf{J}_{\mathrm{src}}+\sigma \mathbf{E}
 \quad(\sigma:\ \text{電気伝導率})
 $$
 
-このとき $\mathbf{M}(t)$ が変わると $\mathbf{B}(t)$ が変わり、誘導電界 $\mathbf{E}$ を介して渦電流 $\mathbf{J}$ が流れ、その電流が作る磁界が磁化へフィードバックする。
+とする。$\mathbf{J}_{\mathrm{src}}$ は外部から与える電流密度である。静止した等方導体の伝導電流だけを $\mathbf{J}_{c}=\sigma\mathbf{E}$ と書く。変位電流を無視する近似が使えない周波数・寸法では、アンペールの式に $\partial\mathbf{D}/\partial t$ を戻す。
+
+このとき $\mathbf{M}(t)$ が変わると $\mathbf{B}(t)$ が変わり、誘導電界 $\mathbf{E}$ を介して渦電流 $\mathbf{J}_{c}$ が流れ、その電流が作る磁界が磁化へフィードバックする。
 
 ### 3.2 連成の流れ
 時間ステップ $t^n\to t^{n+1}$ を考えると、最も直感的な流れは次である。
@@ -157,12 +157,18 @@ $$
 ### 3.3 損失評価（渦電流損）
 電磁場側の損失は Joule 発熱として
 $$
-p_J = \mathbf{J}\cdot\mathbf{E}=\frac{|\mathbf{J}|^2}{\sigma},\quad
+p_{J}=\mathbf{J}_{c}\cdot\mathbf{E}=\sigma|\mathbf{E}|^{2},\quad
 P_J=\int_\Omega p_J\,dV
 $$
-で見積もる。時間平均（交流定常）や 1 周期積分により、磁化ダイナミクスと損失の相関を定量化できる。
+で見積もる。積分領域は導体とし、$p_{J}$ は瞬時の単位体積当たりの発熱量率である。正弦波の電界をピーク振幅の複素数 $\tilde{\mathbf{E}}$ で表し、導電率を実数とすれば、周期平均は $\sigma|\tilde{\mathbf{E}}|^{2}/2$ になる。実効値を使う場合にはこの $1/2$ は不要である。
 
-## 4. 弾性場–LLG 連成：磁気弾性と磁歪
+### 電磁場と磁化の受け渡し
+
+磁性領域では、LLG 側で解いた三成分から $\mathbf{M}=M_{s}\mathbf{m}$ を作り、磁場の構成式に渡す。空気では $\mathbf{M}=0$ とする。磁場解析の結果が全磁界なら、磁性体内部で $\mathbf{H}=\mathbf{B}/\mu_{0}-\mathbf{M}$ を使い、交換場と異方性場を加える。全磁界に既に含まれる印加磁界や反磁界をもう一度加えると二重計上になる。
+
+最初は導電率をゼロとし、静止した一様磁化の楕円体で反磁界を検証する。次に磁化を既知の周期関数として与え、誘導電流と損失を求める。最後に誘導磁界を磁化へ戻し、時間刻みを半分にしたときの損失と位相の変化を確認する。[磁場解析の基礎](./maxwell)と[反磁界の計算](./demag-calc)も参照されたい。
+
+## 4. 弾性場–LLG 連成：磁気弾性と磁歪 {#elastic}
 
 ### 4.1 固体力学（弾性体）の基本式
 変位 $\mathbf{u}$、ひずみ $\boldsymbol{\varepsilon}$、応力 $\boldsymbol{\sigma}$ を用いる。
@@ -215,12 +221,21 @@ $$
 である（$\lambda_s$ は飽和磁歪定数）。
 結晶学的な磁歪（$\lambda_{100},\lambda_{111}$）を扱う場合は、結晶座標系への変換と方位依存を明示する。
 
-磁歪を「固有ひずみ」として入れる設計と、磁気弾性エネルギー $w_{\mathrm{me}}$ を用いて「エネルギーから応力を導く」設計は、目的に応じて使い分ける。
-後者では
+固有ひずみを使う場合は、$\mathbf{e}=\boldsymbol{\varepsilon}-\boldsymbol{\varepsilon}^{\lambda}$ とおき、弾性エネルギー密度 $w=\mathbf{e}:\mathbb{C}:\mathbf{e}/2$ を用いる。剛性が磁化に依存しなければ、ひずみを固定した偏微分から
+
 $$
-\boldsymbol{\sigma}_{\mathrm{me}}=\frac{\partial w_{\mathrm{me}}}{\partial \boldsymbol{\varepsilon}}
+H_{\mathrm{me},i}
+=\frac{1}{\mu_{0}M_{s}}\boldsymbol{\sigma}:
+\frac{\partial\boldsymbol{\varepsilon}^{\lambda}}{\partial m_{i}}
 $$
-を追加応力として固体力学へ入れるのが自然である。
+
+となる。固有ひずみと同じ効果を表す追加応力を重ねてはならない。第4.2節の展開を使う場合は、応力と有効磁界を同じ自由エネルギーから導く。例えば、独立変数をテンソルせん断ひずみとすれば $\partial w_{\mathrm{me}}/\partial\varepsilon_{xy}=2\sigma^{\mathrm{me}}_{xy}$ である。
+
+### 拘束条件を変えた検証
+
+固体力学側で磁性層だけに固有ひずみを与え、基板との界面で変位と表面力を連続にする。磁化を一様に固定した自由な単体は、剛体運動だけを取り除けば固有ひずみの分だけ伸縮し、応力がほぼゼロになる。同じ材料の全ひずみをゼロに拘束した場合は $\boldsymbol{\sigma}=-\mathbb{C}:\boldsymbol{\varepsilon}^{\lambda}$ となる。これらの極限で符号を確認してから、[有限要素法による双方向連成](./fem-maelas)に進む。
+
+試料長を $L$、音速を $v$ としたとき、外力の変化が伝搬時間 $L/v$ より十分遅く慣性を無視できれば、各ステップで静的な力の釣り合いを解ける。弾性共鳴や波の到達時刻を求める場合は慣性項を残し、変位と磁化の時系列を同じ時間軸で比較する。
 
 ## 5. 設計パターン
 
@@ -251,7 +266,7 @@ $$
 $$
 \int_\Omega \mathbf{v}\cdot\left(\frac{\partial \mathbf{m}}{\partial t}-\mathbf{F}\right)\,dV=0
 $$
-交換項を含む場合は $\nabla^2\mathbf{m}$ が現れ、部分積分により一次微分へ落とし込むことで FEM 実装が安定化する。
+交換項は二階の空間微分を含む。要素境界で磁化の勾配が不連続な一次要素では、部分積分して一階微分で評価する。[有限要素法によるマイクロ磁気計算](./fem-llg)に弱形式を示す。
 境界条件（交換の自然境界条件など）も弱形式で整理しやすい。
 
 ### 5.3 反磁界（長距離相互作用）の扱い
@@ -272,21 +287,13 @@ LLG 単独モデルの検証として、反磁界を切った状態で交換＋�
 連成の最小構成は次である。
 - LLG 側：$\mathbf{M}=M_s\mathbf{m}$ を計算して公開（変数として定義）
 - 電磁場側：$\mathbf{B}=\mu_0(\mathbf{H}+\mathbf{M})$ を反映するように磁化をソースとして与える
-- フィードバック：電磁場から得た $\mathbf{H}_{\mathrm{ind}}$（誘導磁界、Oersted 磁界）を LLG の $\mathbf{H}_{\mathrm{eff}}$ に加える
-- ポスト：$\mathbf{J}$、$p_J=|\mathbf{J}|^2/\sigma$、磁束密度 $\mathbf{B}$ の位相遅れ等を評価
+- 電磁場側で誘導磁界だけを分離している場合に限り、それを既存の有効磁界に加える。
+- 導体内の伝導電流 $\mathbf{J}_{c}$、ジュール損失密度 $p_{J}=|\mathbf{J}_{c}|^{2}/\sigma$、磁束密度 $\mathbf{B}$ の位相遅れを評価する。
 
 周波数領域（Frequency Domain）で「線形化 LLG（小振幅）」を使い、電磁場と同時に解く設計もあり得る。非線形なドメイン壁運動や大振幅スイッチングでは Time Dependent が中心になる。
 
 ### 5.5 弾性場–LLG 連成
-弾性場との連成は、次の2本立てで組むのが分かりやすい。
-
-- ひずみ → 磁化（逆磁歪）
-  - Solid Mechanics から $\boldsymbol{\varepsilon}$ を出し、$w_{\mathrm{me}}(\boldsymbol{\varepsilon},\mathbf{m})$ を計算
-  - $\mathbf{H}_{\mathrm{me}}=-(1/\mu_0M_s)\,\partial w_{\mathrm{me}}/\partial\mathbf{m}$ を LLG に入力
-
-- 磁化 → 応力/ひずみ（磁歪駆動）
-  - $\boldsymbol{\varepsilon}^\lambda(\mathbf{m})$ を固有ひずみとして Solid Mechanics に入力する、または
-  - $\boldsymbol{\sigma}_{\mathrm{me}}=\partial w_{\mathrm{me}}/\partial\boldsymbol{\varepsilon}$ を追加応力として入れる
+固有ひずみを使う場合は第4.3節の応力を磁気側にも渡す。磁気弾性エネルギーを直接指定する場合は、変位から計算したひずみと磁化を共通の変数として、両方の方程式で整合する係数を用いる。
 
 磁化ダイナミクスと弾性波（SAW/BAW）を同時に扱う場合は、弾性側の時間刻みと磁化側の前進刻みが食い違いやすい。単純な逐次連成から始め、必要に応じて同時解法へ移行する。
 
@@ -294,14 +301,14 @@ LLG 単独モデルの検証として、反磁界を切った状態で交換＋�
 
 ### 6.1 スケールと無次元化
 LLG は歳差運動（高速）と減衰緩和（比較的遅い）が混在し、剛性（stiffness）を持つ。数値安定化の観点から次を整理する。
-- 時間スケール：$t_0=(\gamma\mu_0 H_0)^{-1}$ を基準化する
+- 磁界の基準値 $H_{0}$ に対し、時間の基準を $t_{0}=(\gamma H_{0})^{-1}$ とする。
 - 長さスケール：交換長 $l_{\mathrm{ex}}=\sqrt{2A/(\mu_0 M_s^2)}$ を目安にメッシュを切る
 - 反磁界を入れると外部空間のメッシュや境界条件が支配する
 
 ### 6.2 メッシュの目安
 - 交換項を入れる場合：$l_{\mathrm{ex}}$ より十分小さい要素が必要になりやすい
 - ドメイン壁幅（Bloch/Néel）を解像するには壁幅 $\Delta$ の数分割が必要になる
-- 電磁場連成：表皮深さ $\delta=\sqrt{2/(\mu\sigma\omega)}$ を解像する必要がある
+- 電磁場連成では、均質な線形導体で透磁率 $\mu$ が実数のときの表皮深さ $\delta=\sqrt{2/(\mu\sigma\omega)}$ を参考に、表面近傍の電流密度の収束を調べる。
 - 弾性場連成：波長 $\lambda=v/f$（$v$ は音速）を解像する必要がある
 
 ### 6.3 ソルバ戦略
@@ -350,7 +357,12 @@ LLG 単体
   - 逐次連成で刻みを揃える（共通の時間ステップを採る）か、同時解法を検討する
   - 弾性側を周波数領域に落とす（小振幅）など、問題設定を分離して段階導入する
 
-## まとめ
+## まとめと展望
 - LLG は有効磁界 $\mathbf{H}_{\mathrm{eff}}$ を介して、電磁場（渦電流・誘導磁界）や弾性場（磁気弾性・磁歪）と自然に連成する。
 - COMSOL では LLG を PDE として実装し、AC/DC の磁場インターフェースや Solid Mechanics と変数受け渡しで結ぶことで、LLG 単体から電磁場–LLG、弾性場–LLG へ段階拡張できる。
 - 連成は「まず単体検証 → 片方向連成 → 双方向連成」の順で組むと破綻しにくく、メッシュは交換長・表皮深さ・弾性波長の3つを同時に意識するのが要点である。
+
+## その他参考文献
+
+- [NIST のマイクロ磁気標準問題](https://www.ctcms.nist.gov/~rdm/mumag.org.html)
+- [MAELAS 2.0 の磁気弾性定数と磁歪の規約](https://arxiv.org/abs/2106.03624)

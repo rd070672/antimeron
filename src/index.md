@@ -40,6 +40,12 @@ features:
 - [RKKY相互作用と磁気秩序](calc/rkky)<br>
   スピン間の距離が変わると、なぜ安定な向きが平行から反平行に変わるのか。二つのスピンの結合から、結晶全体の磁気秩序までを考えます。
 
+## テーマから読む
+
+- 磁化の動きを式から追う　[LLG方程式の導出](calc/llg-derivation) · [有限要素法での計算](calc/fem-llg) · [電磁場・弾性場との連成](calc/comsol-llg)
+- 材料の測定値を読み解く　[実験計画](data/statistics) · [少数試料の推定](data/bayes) · [データサイエンスと物理](other/essay-data-science)
+- 結晶中のスピンを考える　[ディラック方程式](calc/dirac-derivation) · [ラシュバ効果](calc/rashba) · [マグノンとフォノンの結合](calc/magnon-phonon)
+
 ## 2026年に追加した記事（2） {#最近追加した項目-2-2026}
 
 - [磁気トルク測定による磁気異方性定数の決定](exp/magnetic-torque)
@@ -116,6 +122,7 @@ features:
 ### 理論
   - [物理定数と単位系](calc/physical-constants)
   - [量子力学とシュレーディンガー方程式](calc/dft-basis)
+  - [ディラック方程式の導出と有効模型](calc/dirac-derivation)
   - [水素原子の量子状態を導く](calc/hydrogen-calc)
   - [水素原子の電子軌道を導く](calc/hydrogen-calc-2)
   - [ヘリウム原子の量子・電子状態を読み解く](calc/helium-calc)
@@ -134,7 +141,7 @@ features:
   - [応答理論入門](calc/response-theory)
   - [線形応答理論とKubo–Greenwood法](calc/kkr-kubo)
   - [摂動論の基礎と応用](calc/perturbation)
-  - [金属の低温物性と近藤効果](calc/kondo-effect) 
+  - [金属の低温物性と近藤効果](calc/kondo-effect)
   - [フェルミ液体と準粒子](calc/fermi-liquid)
   - [密度汎関数摂動論](calc/dfpt)
   - [グリーン関数とKKR法](calc/kkr)
@@ -150,7 +157,7 @@ features:
   - [格子ボルツマン法（LBM）入門](calc/lattice-boltzmann-method)
   - [カオス理論と非線形ダイナミクス](calc/chaos)
   - [量子カオス理論](calc/chaos-quantum)
-  <!-- - [格子QCDシミュレーション入門](calc/quantum-dichroism) -->
+  - [格子QCDシミュレーション入門](calc/quantum-dichroism)
   - [テンソルネットワーク入門](calc/tensor-network)
   - [量子アニーリング](calc/quantum-annealing)
   - [量子コンピュータの物理](calc/quantum-computer)
@@ -166,6 +173,7 @@ features:
   - [キュリー・ワイス則と平均場理論](calc/curie-weiss-law)
   - [RKKY起源スピングラスの数値モデル](calc/rkky-calc)
   - [スピン軌道相互作用と行列要素](calc/spin-orbit-coupling)
+  - [ラシュバ効果とスピン分裂](calc/rashba)
   - [四重極応答理論](calc/quadrupole-theory)
   - [四重極応答と磁気弾性](calc/quadrupole)
   - [四重極子モーメントと磁歪の統一的記述](calc/quadrupole-maelas)
@@ -173,7 +181,7 @@ features:
   - [電子論に基づく磁気弾性定数の導出](calc/magnetoelastic-constant)
   - [二次摂動理論にもとづく磁気ダンピングの導出](calc/perturbation-damping)
   - [二次摂動理論にもとづく磁歪定数の導出](calc/perturbation-maelas)
-  - [マグノン-フォノン相互作用の計算](calc/magnon-phonon)
+  - [マグノン・フォノン相互作用と結合定数の計算](calc/magnon-phonon)
   - [磁気ダンピングの発生メカニズム](calc/damping-mechanism)
   - [磁気ダンピングの内因的起源](calc/damping-intrinsic)
   - [磁気ダンピング・磁歪・鉄損の関係性](calc/damping-maelas-loss)
@@ -222,6 +230,7 @@ features:
 - [MD の数値解法](calc/md-calc)
 - [MD 計算における原子間ポテンシャル選定](calc/md-potential)
 - [MD 計算と機械学習](calc/md-machine-learning)
+- [機械学習ポテンシャルを使った分子動力学の検証](calc/mlmd)
 - [LAMMPS による MD 計算](calc/md-lammps)
 - [ASE と JAX-MD による分子動力学計算](calc/md-ase-jax)
 - [HOOMD-blue入門](calc/hoomd-blue)
@@ -229,6 +238,7 @@ features:
 ### モンテカルロ計算
 - [モンテカルロ法の基礎](calc/mc)
 - [モンテカルロ法の数値解法](calc/mc-calc)
+- [モンテカルロ法による磁性体の計算例](calc/mc-mag)
 - [密度行列繰り込み群法](calc/density-matrix)
 - [クラスター展開モデル](calc/mc-cluster)
 - [原子論的スピンモデル](calc/atomic-spin-model)
@@ -257,12 +267,17 @@ features:
 - [有限要素法の原理](calc/fem)
 - [破壊力学](data/fracture-mechanics)
 - [有限要素法の数値解法](calc/fem-calc)
+- [不連続ガラーキン法と数値流束](calc/discontinuous-galerkin)
+- [8節点六面体要素による3次元弾性解析](calc/fem-solver)
+- [磁歪を固有ひずみとして扱う有限要素解析](calc/fem-maelas)
 - [離散化とスケーラブル解法](calc/scalable)
 - [ガウス・ザイデル法](calc/fem-gauss-seidel)
 - [ヤコビ法と並列計算](calc/fem-jacobi)
 - [常微分方程式（ODE）と偏微分方程式（PDE）の基礎](calc/ode-pde)
 - [ボロノイ分割法](calc/volonoi)
 - [LLG方程式にもとづくマイクロ磁化シミュレーション](calc/llg)
+- [LLG方程式の導出とスピンダイナミクス](calc/llg-derivation)
+- [有限要素法によるマイクロ磁気計算の設計](calc/fem-llg)
 - [反磁界（長距離相互作用）の数値解法](calc/demag-calc)
 - [マクスウェル方程式に基づく電磁界解析](calc/maxwell)
 - [マクスウェル方程式の導出と物質応答](calc/maxwell-derivation)
@@ -276,9 +291,6 @@ features:
 - [FEniCSによる変分形式ベース有限要素解析](calc/fenics)
 - [MuMax3によるマイクロ磁化・磁気弾性シミュレーション](calc/mumax3-llg)
 - [COMSOL を用いた LLG 計算と連成解析](calc/comsol-llg)
-<!-- - [有限要素法によるマイクロマグ計算の自作コード](calc/fem-llg)
-- [3次元線形弾性のHex8有限要素ソルバ](calc/fem-solver)
-- [磁気弾性連成（磁歪）のFEM弾性ソルバへ](calc/fem-maelas) -->
 
 ## 実験 {#実験}
 薄膜の作製や熱処理から、磁化測定、X線回折、放射光・中性子を使った実験までを扱います。測定原理と手順を結び付け、得られた信号からどのような物理量を求められるかを解説します。
@@ -364,7 +376,6 @@ features:
 - [中性子回折・小角中性子散乱の基礎と応用](exp/neutron-diff-scat)
 - [中性子散乱による磁気秩序解析](exp/neutron-mag)
 
-
 ## データサイエンス {#データサイエンス}
 統計の基礎から、材料の組成や構造を数値で表す方法、機械学習による物性予測までを扱います。予測に寄与した特徴量の調べ方や、次の実験条件を選ぶ方法も紹介します。
 
@@ -376,6 +387,8 @@ features:
 - [複素解析入門](data/basis-complex-analysis)
 - [多変量解析入門](data/basis-multivariate-analysis)
 - [確率・統計入門](data/basis-propability)
+- [材料実験の統計解析と実験計画](data/statistics)
+- [ベイズ統計と少数試料の推定](data/bayes)
 - [最適化入門](data/basis-optimization)
 - [情報理論入門](data/basis-information-theory)
 
@@ -426,7 +439,7 @@ features:
 - [Grad-CAMと局所的説明](data/gradcam)
 - [シンボリック回帰](data/symbolic)
 
-### 生成 AI 
+### 生成 AI
 - [GANと拡散モデル](data/gan-diffusion)
 - [変分オートエンコーダー（VAE）](data/vae)
 - [Transformer](data/transformer)
@@ -437,6 +450,7 @@ features:
 ### 最適化手法
 - [実験計画法（DOE）](data/doe)
 - [ベイズ最適化（BO）](data/bo)
+- [強化学習の基礎と材料探索](data/reinforcement-learning)
 - [能動学習（アクティブラーニング）](data/active-learning)
 - [遺伝的アルゴリズム（GA）](data/genetic-algorithm)
 
@@ -453,7 +467,6 @@ features:
 - [物理リザバー](data/reservoir-physical)
 - [逆設計モデル](data/inverse-design)
 - [入れ子学習](data/nested-learning)
-
 
 ## 情報基盤
 研究室で使う解析環境の整え方、計算サーバーやスーパーコンピューターの使い方、研究データの保管方法を紹介します。研究室のウェブサイトやWikiを運営するための手順もまとめています。
@@ -482,6 +495,8 @@ features:
 - [GA4とGTMによるアクセス解析の基礎](sys/access-analysis)
 
 ## 周期表
+
+[周期表を単独で開く](elem/table)
 
 |周期|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|
 |---:|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -516,6 +531,10 @@ features:
 - [HPCの初歩](other/enter-hpc)
 - [数値解法の初歩](other/enter-numerical-method)
 - [データサイエンスの初歩](other/enter-data-science)
+- [情報システムの初歩](other/enter-Information-systems)
+
+### 読み物
+- [データサイエンスと物理](other/essay-data-science)
 
 ### 教科書
 - [Kittel - 固体物理学入門](other/kittel-solid-state)
@@ -534,8 +553,7 @@ features:
 - [物理学賞2024-人工ニューラルネットワーク](other/nobel2024-phys)
 - [化学賞2024-タンパク質設計と構造予測](other/nobel2024-chem)
 
-
-<!-- 
+<!--
 ### 研究室運営
 - 研究室の運営方針・指針
 - 年間スケジュール

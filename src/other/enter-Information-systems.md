@@ -1,17 +1,12 @@
 # 情報システムの初歩
 
-情報システムとは、人・データ・ソフトウェア・ハードウェア・ネットワーク・規程を統合し、目的（価値）を継続的に提供する仕組みである。現代の情報システムはクラウド化・分散化・連携拡大が進み、性能と可用性に加えて、セキュリティとガバナンスを同時に満たす設計思想が重要である。
+情報システムは、人が決めた手順に従ってデータを記録し、必要な相手に届ける仕組みである。測定データを保存して検索する場合を例に、機能、応答時間、障害からの復旧をどのように設計するかを考える。
 
-### 参考ドキュメント
-1. NIST, The NIST Cybersecurity Framework (CSF) 2.0, NIST CSWP 29 (2024-02-26)
-  https://www.ipa.go.jp/security/reports/oversea/nist/ug65p90000019cp4-att/begoj9000000d400.pdf
+## 参考ドキュメント
 
-2. IPA, 情報セキュリティ10大脅威 2025（2025-01-30 公開）
-  https://www.ipa.go.jp/security/10threats/10threats2025.html
-
-3. デジタル庁, Standard Guidelines（政府情報システム調達等に関する標準ガイドラインの一部, 2025-05-27）
-  https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/6e45a64f/20250527_resources_standard_guidelines_guideline_04.pdf
-
+- [IPA の非機能要求グレード](https://www.ipa.go.jp/archive/publish/qv6pgp0000000wo6-att/000071987.pdf)
+- [製品品質モデル ISO/IEC 25010:2023](https://www.iso.org/standard/78176.html)
+- [NIST によるクラウドの定義](https://csrc.nist.gov/pubs/sp/800/145/final)
 
 ## 1. 情報システムとは何か
 
@@ -27,10 +22,9 @@
 
 情報システムの議論では「境界」を意識することが重要である。境界とは、どこまでを自分の責任範囲（管理可能範囲）として扱うか、という線引きである。クラウドを利用する場合、物理サーバや施設までを自組織が管理しない一方、設定ミスや認証情報管理などは利用者側の責任に残る（共有責任モデル）。
 
-
 ## 2. 情報システムが提供する価値と品質
 
-情報システムは「機能（何ができるか）」に加えて、「品質（どれくらい良い状態で提供できるか）」が価値を左右する。品質は多面的であり、国際規格の品質モデル（ISO/IEC 25010）では、機能適合性・性能効率性・互換性・使用性・信頼性・セキュリティ・保守性・移植性などの観点で整理される。
+測定結果を検索できても、利用者が集中したときに応答が遅ければ作業は滞る。[ISO/IEC 25010:2023](https://www.iso.org/standard/78176.html) の製品品質モデルは機能適合性、性能効率性、信頼性など九つの特性を区別する。
 
 品質を議論する際、次の区別が有用である。
 
@@ -39,13 +33,13 @@
 
 ### 2.1 可用性・信頼性の基本指標
 
-可用性（Availability）は「使える状態である割合」を表す代表指標である。
+可用性は対象時間のうち利用できる時間の割合である。故障と復旧を繰り返し、停止時間が修復に要する時間だけであるモデルでは、長期の可用性は次式で表される。
 
 $$
 A=\frac{MTBF}{MTBF+MTTR}
 $$
 
-- $MTBF$：平均故障間隔（Mean Time Between Failures）
+- $MTBF$ はここでは復旧してから次に故障するまでの平均稼働時間である。
 - $MTTR$：平均修復時間（Mean Time To Repair）
 
 信頼性（Reliability）は「所与の期間、故障なく動作する確率」を含む概念であり、可用性と関係するが同一ではない。可用性は復旧の速さも含めた“使える割合”に近い。
@@ -60,8 +54,9 @@ $$
 
 - $L$：系内の平均滞留数
 - $\lambda$：平均到着率
-- $W$：平均滞留時間（応答時間を含み得る）
+- $W$ は待ち時間と処理時間を合わせた平均滞留時間である。
 
+例えば定常状態で毎秒 20 件の測定記録が到着し、保存完了まで平均 0.5 秒なら、処理中と待機中を合わせて平均 10 件となる。到着数が処理能力を超えて待ち行列が増え続ける場合、この定常状態の見積もりは使えない。
 
 ## 3. 構成要素を分解して捉える
 
@@ -78,7 +73,6 @@ $$
 | 物理・施設 | 電源、空調、回線 | データセンタ |
 
 この表は厳密な規格分類ではなく理解のための概念図であるが、障害や性能問題の切り分けに役立つ。
-
 
 ## 4. アーキテクチャの基本
 
@@ -111,7 +105,6 @@ $$
 
 疎結合の鍵は「契約（仕様）を小さく明確にする」「相手の都合で失敗し得る前提に立つ」である。
 
-
 ## 5. データ管理の基礎（保存・整合性・検索・分析）
 
 データは情報システムの中心資産である。保存できても、整合性が崩れれば価値が失われる。
@@ -139,7 +132,7 @@ ACIDの議論はトランザクション概念の整理（Gray, 1981）に基づ
 
 分散システムでは、ネットワーク分断（Partition）が現実に起こり得る。CAPの議論では、分断が起きた状況で整合性（Consistency）と可用性（Availability）の両立が難しいことが整理されている（Brewerの提起、Gilbert & Lynchの形式化）。
 
-ここでのConsistencyは「全ノードで同じ値が見える」などの強い意味で使われることが多い。実システムは整合性を段階づけ、用途に合わせて選ぶ。
+ここでの整合性は、個々の操作が開始から完了までのある一時点に生じたように見え、実時間の前後関係を保つという線形化可能性を指す。可用性は故障していないノードへの要求が最終的に応答を得る性質であり、稼働時間の割合とは区別する。
 
 - 強整合：読み取りが常に最新を反映（ただし遅くなる場合がある）
 - 結果整合（eventual consistency）：時間が経てば一致する設計（可用性が高まりやすい）
@@ -151,8 +144,7 @@ ACIDの議論はトランザクション概念の整理（Gray, 1981）に基づ
 - RPO（Recovery Point Objective）：どこまでのデータ損失を許容するか（時点）
 - RTO（Recovery Time Objective）：どれくらいの時間で復旧するか（時間）
 
-RPO/RTOは「バックアップ頻度」「冗長化」「復旧手順」の設計に直結する。
-
+例えば目標を RPO 15 分、RTO 2 時間とした場合、障害の直前 15 分以内の時点までデータを戻し、停止から 2 時間以内に業務を再開できるかを復元試験で確かめる。バックアップ取得に失敗した場合や復元後の整合性検査も考慮する。
 
 ## 6. ネットワークの基礎
 
@@ -172,9 +164,9 @@ OSI参照モデルは概念整理に使われ、TCP/IPは実装の基本であ�
 | 2 データリンク | 同一リンク | Ethernet, Wi-Fi |
 | 1 物理 | 電気・光 | ケーブル、電波 |
 
-実務的理解としては、HTTP（アプリ層）がTCP（伝送）/IP（ネットワーク）の上に乗り、TLSが暗号化と認証を担う、という重ね合わせを押さえるとよい。
+HTTPS で HTTP/1.1 や HTTP/2 を利用するときは通常 TCP 上で TLS を使う。[HTTP/3](https://www.rfc-editor.org/rfc/rfc9114.html) は UDP 上の QUIC を利用し、QUIC が TLS 1.3 のハンドシェイクを組み込む。
 
-### 6.2 DNS：ドメイン名の決定
+### 6.2 DNS と名前解決
 
 DNSは、人が扱うドメイン名を、通信で必要なIPアドレスへ変換する仕組みである。可用性と安全性に直結し、誤設定は大きな障害要因になり得る（DNSの概念はRFC 1034などで整理される）。
 
@@ -184,8 +176,7 @@ HTTPは「分散・協調するハイパーテキスト情報システムのた�
 
 TLS 1.3は盗聴・改ざん・偽造を防ぐよう設計されたクライアント/サーバ通信の保護プロトコルである（RFC 8446）。
 
-重要な点は、HTTP自体は平文であり得る一方、現代のWebではHTTPS（HTTP over TLS）が標準であることである。暗号化は「秘密化」だけでなく「相手が正しいサーバであることの検証（認証）」にも関係する。
-
+HTTPS で通信相手を確認し、通信内容を暗号化しても、個々の測定記録の閲覧権限はアプリケーション側で別に判断する。
 
 ## 7. セキュリティの基礎
 
@@ -225,21 +216,11 @@ Webアプリでは、入力の検証不足、認証不備、アクセス制御�
 
 国内資料として、IPAの「安全なウェブサイトの作り方」は、脆弱性の原因と対策を体系的に解説している。
 
-### 7.5 国内の脅威動向：IPA「情報セキュリティ10大脅威」
+### 7.5 脅威とデータの扱い
 
-IPAは毎年、社会的影響の大きかった事案等から脅威を整理して公表している。2025年版では、ランサム攻撃やサプライチェーンを狙う攻撃などが継続的に重視されている。
+[IPA の情報セキュリティ10大脅威（2025年版）](https://www.ipa.go.jp/security/10threats/10threats2025.html)は過去の事例から想定するリスクを洗い出す資料である。掲載順位を個々のシステムでの発生確率と読み替えることはできない。
 
-この種の資料は「何が増えているか」を知る入口として有用であり、個別の対策は自組織の資産と依存関係に合わせて設計する必要がある。
-
-### 7.6 個人情報と法令（日本）
-
-日本では個人情報保護法（APPI）と個人情報保護委員会のガイドラインが、個人データの取扱いの基本的枠組みを与える。情報システム設計では、次が重要になる。
-
-- 収集目的の明確化（目的外利用の制限）
-- 保管期間と廃棄（必要以上に持たない）
-- 第三者提供・委託の管理（契約と管理）
-- 安全管理措置（組織的・人的・物理的・技術的）
-
+測定記録に個人を識別できる情報を含む場合は、利用目的、閲覧権限、保存期間、削除手順を決める。日本の制度については[個人情報保護委員会の通則編](https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/)で対象となる情報の定義と適用条件を確認する。
 
 ## 8. クラウドの基礎
 
@@ -257,7 +238,6 @@ NISTの定義では、クラウドは「共有された構成可能な計算資�
 
 クラウド事業者が守る領域（物理・基盤）と、利用者が守る領域（設定・認証・データ）は分かれる。設定の誤りや権限過大は、クラウド利用で増えやすいリスクである。
 
-
 ## 9. 開発と要求の整理
 
 要求は、曖昧さを減らし、関係者の合意を形成し、検証可能性を高めるために記述される。国際規格（ISO/IEC/IEEE 29148）は、要求工学のプロセスと成果物の整理を与える。
@@ -271,65 +251,18 @@ NISTの定義では、クラウドは「共有された構成可能な計算資�
 
 品質特性（ISO/IEC 25010）を参照しながら、「何を優先するか」を明示することが、後段の設計判断を支える。
 
+## 10. 測定記録の受け入れ試験
 
-## 10. 政府・公共領域のガイドライン
+例えば、保存処理中に接続が切れて利用者が登録をやり直したとする。同じ測定に一意の識別子を付け、再送しても二重に登録されないかを試験する。測定値が同じでも別の測定なら、別々の記録として残す必要がある。
 
-日本では、政府情報システムの調達・整備に関する標準ガイドライン類が整備されている。これらは公共領域に向けたものであるが、一般の情報システムにも有用な観点（調達、契約、リスク、評価、説明責任）が多い。
-
+検索の性能を試すときには、保存件数、同時利用者数、検索条件をそろえる。平均応答時間のほか、要求の 95% が完了するまでの時間や失敗率も記録すれば、一部の利用者だけが長く待たされる状況を把握しやすい。
 
 ## まとめと展望
 
-情報システムは、ソフトウェアだけでなく、人・ルール・データ・ネットワーク・外部依存を含む総合体であり、境界と責任分担を明確にするほど設計の再現性が高まる。品質（性能・可用性・セキュリティ・保守性）を多面的に捉え、分散・クラウド・連携の前提で整合性とリスクを扱うことが、現代の情報システム理解の中核である。
+登録、検索、復旧という利用者の作業に沿って設計すると、どの処理を誰が確認するかが具体的になる。データ量や利用者が増えたときには、同じ試験を繰り返して要求を満たすかを確かめる。
 
-今後は、生成AIの導入やサプライチェーン依存の深化により、設定・データ・権限の管理がさらに重要になると考えられる。フレームワーク（NIST CSF 2.0等）や国際標準（RFC/ISO）を共通言語として参照しつつ、個別の目的に即した設計判断を積み上げる姿勢が、持続的なシステムの基盤となるであろう。
+## その他参考文献
 
-
-### その他参考文献・資料
-- OWASP, OWASP Top 10:2025 (Release Candidate, 2025-11-06)
-  - https://owasp.org/Top10/2025/0x00_2025-Introduction/
-
-- NIST, SP 800-145, The NIST Definition of Cloud Computing (2011)
-  - https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-145.pdf
-  - https://csrc.nist.gov/pubs/sp/800/145/final
-
-- IETF, RFC 9110: HTTP Semantics (2022)
-  - https://datatracker.ietf.org/doc/rfc9110/
-
-- IETF, RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3 (2018)
-  - https://datatracker.ietf.org/doc/html/rfc8446
-
-- IETF, RFC 1034: Domain names - concepts and facilities (1987)
-  - https://datatracker.ietf.org/doc/html/rfc1034
-
-- METI（経済産業省）, サイバーセキュリティ経営ガイドライン Ver 3.0（PDF）
-  - https://www.meti.go.jp/policy/netsecurity/downloadfiles/guide_v3.0.pdf
-  - https://www.meti.go.jp/policy/netsecurity/mng_guide.html
-
-- NIST, SP 800-53 Rev.5: Security and Privacy Controls for Information Systems and Organizations (PDF)
-  - https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf
-  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
-
-- CIS, CIS Critical Security Controls Version 8
-  - https://www.cisecurity.org/controls/v8
-
-- ISO, ISO/IEC 25010:2023（品質モデルの概要）
-  - https://www.iso.org/standard/78176.html
-
-- ISO, ISO/IEC/IEEE 29148:2018（要求工学の概要）
-  - https://www.iso.org/standard/72089.html
-
-- IPA, 安全なウェブサイトの作り方（改訂版ページ）
-  - https://www.ipa.go.jp/security/vuln/websecurity/about.html
-
-- CAPに関する一次資料
-  - Eric A. Brewer, Towards Robust Distributed Systems (PODC Keynote, 2000)
-    - https://pld.cs.luc.edu/courses/353/spr11/notes/brewer_keynote.pdf
-  - Seth Gilbert and Nancy Lynch, Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services (2002)
-    - https://users.ece.cmu.edu/~adrian/731-sp04/readings/GL-cap.pdf
-
-- トランザクション概念（ACIDの整理の源流）
-  - Jim Gray, The Transaction Concept: Virtues and Limitations (1981)
-    - https://jimgray.azurewebsites.net/papers/thetransactionconcept.pdf
-
-- 個人情報保護委員会（PPC）, 個人情報保護法に関する情報
-  - https://www.ppc.go.jp/
+- [HTTP の意味と仕様（RFC 9110）](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [NIST のサイバーセキュリティフレームワーク](https://www.nist.gov/cyberframework)
+- [IPA による NIST CSF 2.0 の日本語資料](https://www.ipa.go.jp/security/reports/oversea/nist/ug65p90000019cp4-att/begoj9000000d400.pdf)

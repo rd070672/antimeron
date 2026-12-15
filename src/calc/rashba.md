@@ -1,21 +1,19 @@
 # ラシュバ効果とスピン分裂
 
-ラシュバ効果とドレッセルハウス効果は、結晶や界面での対称性の破れとスピン軌道相互作用が結びつくことで、非磁性系でも運動量に依存したスピン分裂を生む現象である。両者はスピン輸送、スピン緩和、スピン‐電荷変換、電流誘起磁化制御などの理解に直結する枠組みである。
+界面の両側が非対称な電子系では、スピン軌道相互作用によって同じ波数の状態が二つのエネルギーに分かれうる。ラシュバ項とドレッセルハウス項を比べ、波数の向きによって分裂幅が変わる条件を調べる。
 
 ## 参考ドキュメント
-- G. Dresselhaus, Spin-Orbit Coupling Effects in Zinc Blende Structures, Physical Review 100, 580 (1955)
-  https://link.aps.org/doi/10.1103/PhysRev.100.580
-- Y. A. Bychkov and E. I. Rashba, Properties of a 2D electron gas with lifted spectral degeneracy, JETP Letters 39, 78 (1984)
-  https://www.semanticscholar.org/paper/Properties-of-a-2D-electron-gas-with-lifted-Bychkov-Rashba/27e4a1cca4d39eb426cbd81e71c54a9457e81619
-- 宮本幸治, 固体中のスピン軌道相互作用が引き起こす特異な電子状態（日本物理学会誌, 2015）
-  https://www.jps.or.jp/books/gakkaishi/2015/10/70-10researches1.pdf
+
+- [スピン分解光電子分光の研究例](https://www.jstage.jst.go.jp/article/jpsgaiyo/71.2/0/71.2_2307/_article/-char/ja)
+- [Bychkov と Rashba の原論文（1984年）](https://iopscience.iop.org/article/10.1088/0022-3719/17/33/015)
+- [永続スピンヘリックスの観測](https://www.nature.com/articles/nature07871)
 
 ## 0. スピン分裂を生む有効ハミルトニアン
 固体中の電子は、結晶ポテンシャルと相対論的補正（スピン軌道相互作用）を含む有効ハミルトニアンで記述される。反転対称性が破れていると、許される項として運動量 $\mathbf{k}$ に一次（あるいは三次）でスピン $\boldsymbol{\sigma}$ に線形な項が現れ、エネルギー分散が
 $$
 E_{\pm}(\mathbf{k})=\varepsilon_0(\mathbf{k})\pm |\boldsymbol{\Omega}(\mathbf{k})|
 $$
-の形で二本に分裂する。ここで $\boldsymbol{\Omega}(\mathbf{k})$ は「スピンに作用する有効磁場（有効場）」に相当し、スピンは $\boldsymbol{\Omega}$ の方向に沿って配向する（厳密には固有状態のスピン期待値がその方向を向く）構造になる。
+となる。ここで $\boldsymbol{\Omega}$ はエネルギーの次元を持つ。ゼロでないとき、二準位模型のパウリ行列の期待値はそれぞれ $\pm\boldsymbol{\Omega}/|\boldsymbol{\Omega}|$ である。
 
 以降では、(i) 相対論的起源としてのスピン軌道相互作用、(ii) 界面起源のラシュバ効果、(iii) バルク結晶起源のドレッセルハウス効果、(iv) 両者が同時にあるときの競合とスピンダイナミクス、を順に整理する。
 
@@ -42,17 +40,17 @@ $$
 と書ける（$V$ はポテンシャルエネルギー）。この式は、電場 $\mathbf{E}=-(1/q)\nabla V$ を用いれば
 $$
 \hat{H}_{\mathrm{SO}}
-=\frac{q\hbar}{4m_0^2c^2}\left(\mathbf{E}(\mathbf{r})\times \hat{\mathbf{p}}\right)\cdot \boldsymbol{\sigma}
+=-\frac{q\hbar}{4m_0^2c^2}\left(\mathbf{E}(\mathbf{r})\times \hat{\mathbf{p}}\right)\cdot \boldsymbol{\sigma}
 $$
-とも解釈できる。直観的には、電子の運動により自身の静電場が電子の固有系では磁場に見え、スピン磁気モーメントと結合する、という構図である。
+となる。電子では $q=-e$（$e>0$）である。電子が外部の静電場の中を運動する効果に対応し、係数にはトーマス歳差の効果が含まれる。[ディラック方程式からの展開](./dirac-derivation)も参照されたい。
 
 固体では $V(\mathbf{r})$ は原子核近傍で急峻であり、重元素ほど $\nabla V$ が大きく、スピン軌道相互作用が強くなる。さらに結晶対称性が許す場合、$\mathbf{k}$ と $\boldsymbol{\sigma}$ を結ぶ有効項が現れる。ラシュバ効果とドレッセルハウス効果は、その代表である。
 
 ## 2. 反転対称性の破れと許される項
 時間反転対称性を $\mathcal{T}$、空間反転を $\mathcal{P}$ とする。
 
-- 非磁性で時間反転対称性がある系では、クラマース縮退により $E(\mathbf{k},\uparrow)=E(-\mathbf{k},\downarrow)$ が保証される。
-- 反転対称性もある場合、$E(\mathbf{k},s)=E(-\mathbf{k},s)$ であり、結果として $E(\mathbf{k},\uparrow)=E(\mathbf{k},\downarrow)$ が成り立ち、同一 $\mathbf{k}$ でのスピン分裂は起きない。
+- スピン半整数で時間反転対称性があると、波数 $\mathbf k$ と $-\mathbf k$ に同じエネルギーの相手がある。二つの波数が逆格子ベクトルを除いて一致する点ではクラマース縮退が残る。
+- 空間反転対称性もあると、二つの対称操作の積により各波数で二重縮退が保証される。
 
 したがって「時間反転対称性は保たれているが反転対称性が破れている」条件で、同一 $\mathbf{k}$ でのスピン分裂が可能になる。ここでの反転対称性の破れは二種に分けられる。
 
@@ -68,7 +66,7 @@ $$
 \hat{H}_{\mathrm{SO}}\propto (\nabla V\times \hat{\mathbf{p}})\cdot\boldsymbol{\sigma}
 \sim (\hat{\mathbf{z}}\times \hat{\mathbf{p}}_{\parallel})\cdot \boldsymbol{\sigma}
 $$
-となり、面内運動量 $\mathbf{k}=(k_x,k_y)$ を用いて
+が許される。外積の順序による符号を係数 $\alpha_{R}$ に含め、面内波数を $\mathbf k=(k_{x},k_{y})$ と書くと
 $$
 \hat{H}_{R}=\alpha_R(\sigma_x k_y-\sigma_y k_x)
 =\alpha_R(\boldsymbol{\sigma}\times \mathbf{k})\cdot \hat{\mathbf{z}}
@@ -78,17 +76,17 @@ $$
 ### 3.2 分散関係とスピンテクスチャ
 自由電子型の面内分散 $\varepsilon_0(\mathbf{k})=\hbar^2 k^2/2m^*$ を仮定すると、固有値は
 $$
-E_{\pm}(k)=\frac{\hbar^2 k^2}{2m^*}\pm \alpha_R k
+E_{\pm}(k)=\frac{\hbar^{2}k^{2}}{2m^{*}}\pm |\alpha_{R}| k
 $$
 となる。$k$ が同じでも二本に分裂し、フェルミ面は半径の異なる二つの円として現れる（等方近似）。運動量方向を $\mathbf{k}=k(\cos\theta,\sin\theta)$ とすると、ラシュバ有効場は
 $$
 \boldsymbol{\Omega}_R(\mathbf{k})=\alpha_R(k_y,-k_x,0)=\alpha_R k(\sin\theta,-\cos\theta,0)
 $$
-であり、スピンは面内で $\mathbf{k}$ に垂直（右手系で接線方向）に巻くヘリカル構造を持つ。
+である。二つの枝のスピンは互いに逆向きで、巻き方は $\alpha_{R}$ の符号に依存する。
 
-スピン分裂の大きさを測る量として、エネルギー分裂は $\Delta E(k)=2\alpha_R k$、フェルミ面の運動量差は
+分裂幅は $\Delta E(k)=2|\alpha_{R}|k$ である。例えば $|\alpha_{R}|=0.30\ \mathrm{eV\,Å}$、$k=0.05\ \mathrm{Å^{-1}}$ なら $30\ \mathrm{meV}$ となる。$m^{*}>0$ でフェルミ準位が交差点より上にあるとき、両枝のフェルミ波数の差は
 $$
-\Delta k=\frac{2m^*\alpha_R}{\hbar^2}
+\Delta k=\frac{2m^*|\alpha_R|}{\hbar^2}
 $$
 で与えられる。実験では ARPES で $\Delta k$ を直接読む場合や、輸送で間接的に推定する場合がある。
 
@@ -110,9 +108,9 @@ $$
 $$
 \hat{H}_D^{(2D)}=\beta(\sigma_x k_x-\sigma_y k_y)
 $$
-と書ける（符号規約は座標の取り方で変わる）。ここで $\beta\propto \gamma\langle k_z^2\rangle$ であり、井戸幅やバリア、歪などで変化する。
+となる。上の三次項で $x,y,z$ をそれぞれ $[100],[010],[001]$ とし、面内波数の一次までを残すと $\beta=-\gamma\langle k_{z}^{2}\rangle$ である。
 
-ラシュバ項と比べると、ドレッセルハウス項は結晶方位に強く依存し、角度依存の異方性を生みやすい。これは、スピン分裂が「界面法線 $\hat{\mathbf{z}}$ による擬ベクトル」ではなく、「結晶対称性が許す不変量」に支配されるためである。
+一次のドレッセルハウス項だけなら有効場の向きは結晶軸を反映するが、分裂幅は同じ波数の大きさで等しい。ラシュバ項との干渉や三次項により分裂幅にも角度依存性が生じる。
 
 ## 5. ラシュバ＋ドレッセルハウス：有効場の合成とスピンダイナミクス
 ### 5.1 合成ハミルトニアン
@@ -132,12 +130,12 @@ $$
 ### 5.2 スピン緩和（D’yakonov–Perel 機構の見え方）
 反転対称性が破れた系では、運動量散乱のたびに $\boldsymbol{\Omega}(\mathbf{k})$ の向きが変わり、スピンはランダムに歳差運動軸を変える。これによるスピン緩和が D’yakonov–Perel 機構である。散乱が頻繁（運動量緩和時間 $\tau_p$ が短い）だと、歳差運動が十分進む前に軸が変わるため、緩和率がおおまかに
 $$
-\frac{1}{\tau_s}\sim \langle \Omega^2\rangle \tau_p
+\frac{1}{\tau_{s}}\sim\frac{4\langle|\boldsymbol{\Omega}_{\perp}|^{2}\rangle}{\hbar^{2}}\tau_{p}
 $$
-となる（運動量散乱が強いほどスピン緩和が遅くなる、という運動量緩和と逆の依存を示す領域がある）。
+となる。ここで歳差角周波数は $2\boldsymbol{\Omega}/\hbar$ であり、添字 $\perp$ は注目するスピンに垂直な成分である。散乱を等方的とし、一回の散乱までに回る角度が小さい極限を考えている。
 
 ### 5.3 永続スピンヘリックス（Persistent Spin Helix, PSH）
-$\alpha$ と $\beta$ が特定の関係（代表的には $\alpha=\beta$）を満たすと、スピン軌道場に隠れたSU(2)対称性が現れ、特定のスピン密度波が著しく長寿命化することがある。これが永続スピンヘリックスである。空間的なスピン回転の周期（ヘリックス波数）は一次近似で $\alpha$（あるいは $\beta$）により決まり、スピン輸送の距離スケールを設計できる可能性が生まれる。
+一次項のみなら $[110]$ 方向の分裂幅は $2k|\alpha+\beta|$、$[1\bar{1}0]$ 方向では $2k|\alpha-\beta|$ となる。$\alpha=\beta$ では有効場が $(k_{x}+k_{y})(1,-1,0)$ に比例し、一定の軸に沿うスピン成分が保存される。対応する空間的ならせん状のスピン分布が永続スピンヘリックスである。三次項などがあると寿命は有限になる。
 
 この条件が成立するためには、材料・結晶方位・閉じ込め・界面電場が同時に関与する。界面による $\alpha$ の制御（ゲート電圧や界面設計）と、井戸構造による $\beta$ の制御（井戸幅、歪、結晶方位）が組み合わさって初めて到達しうる点が本質である。
 
@@ -209,24 +207,15 @@ $$
 である。ここから次が直ちに分かる。
 
 - $\alpha$ 優勢なら $\boldsymbol{\Omega}$ は概ね $\mathbf{k}$ に直交し、ヘリカルなスピンテクスチャになりやすい
-- $\beta$ 優勢なら結晶軸に沿った特定方向で $\boldsymbol{\Omega}$ が揃い、異方性が顕著になりやすい
+- 一次のドレッセルハウス項とラシュバ項を区別するには、分裂幅とスピン方向を複数の結晶方位で比較する。
 - $\alpha=\beta$ 近傍では特別な対称性が現れ、PSHの議論が可能になる
 
 これらは、第一原理計算で得たスピン分裂バンドからワニエ展開などにより有効モデルを作る際の骨格にもなる。
 
-## まとめ
+## まとめと展望
 ラシュバ効果とドレッセルハウス効果は、反転対称性の破れが許すスピン軌道相互作用の最小形として、運動量依存の有効場 $\boldsymbol{\Omega}(\mathbf{k})$ を導入し、非磁性系にスピン分裂とヘリカルなスピン構造をもたらす枠組みである。界面に由来するラシュバ項と結晶に由来するドレッセルハウス項は、単独でも重要であるが、両者が共存する状況での競合がスピン緩和やPSHといったスピンダイナミクスの質を決め、輸送・分光・磁化制御へ広く接続される概念体系となる。
 
-## 関連研究
-- A. Manchon, New perspectives for Rashba spin–orbit coupling (Nature Materials のレビュー, 2015)
-  https://researchmap.jp/read0121293/published_papers/20763160/attachment_file.pdf
-- J. Schliemann, J. C. Egues, D. Loss, Nonballistic Spin-Field-Effect Transistor, Phys. Rev. Lett. 90, 146801 (2003)
-  https://link.aps.org/doi/10.1103/PhysRevLett.90.146801
-- A. Manchon et al., Current-induced spin-orbit torques in ferromagnetic and antiferromagnetic systems, Rev. Mod. Phys. 91, 035004 (2019)
-  https://link.aps.org/doi/10.1103/RevModPhys.91.035004
-- Y. Kato et al., Current-Induced Spin Polarization in Strained Semiconductors, Phys. Rev. Lett. 93, 176601 (2004)
-  https://link.aps.org/doi/10.1103/PhysRevLett.93.176601
-- 国立国会図書館レファレンス協同データベース：Rashba (1960) 論文の巻号情報（Soviet Physics. Solid State 2巻6号）
-  https://crd.ndl.go.jp/reference/entry/index.php?id=1000359008&page=ref_view
-- V. M. Edelstein に関する言及を含む日本語レビュー（スピン軌道トルクの生成と操作, PJAB, 2021）
-  https://www.jstage.jst.go.jp/article/pjab/97/9/97_PJA9709B-01/_article
+## その他参考文献
+
+- [Dresselhaus による閃亜鉛鉱型結晶のスピン軌道相互作用](https://doi.org/10.1103/PhysRev.100.580)
+- [永続スピンヘリックスと SU(2) 対称性](https://www.slac.stanford.edu/pubs/slacpubs/12250/slac-pub-12313.pdf)

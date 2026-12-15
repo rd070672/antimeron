@@ -1,16 +1,13 @@
-# 不連続ガラーキン法（DG）入門
+# 不連続ガラーキン法と数値流束
 
 不連続ガラーキン法（Discontinuous Galerkin; DG）は、要素内では高次多項式で近似しつつ、要素境界では数値流束で弱く結合する離散化枠組みである。保存則・波動・拡散・電磁場・弾性など、多様な方程式系を同じ設計原理で扱える点が特徴である。
 
 ## 参考ドキュメント
-- D. N. Arnold et al., Unified Analysis of Discontinuous Galerkin Methods for Elliptic Problems, SIAM J. Numer. Anal. 39 (2002). 
+- D. N. Arnold et al., Unified Analysis of Discontinuous Galerkin Methods for Elliptic Problems, SIAM J. Numer. Anal. 39 (2002).
   https://epubs.siam.org/doi/10.1137/S0036142901384162
-- J. S. Hesthaven, T. Warburton, Nodal Discontinuous Galerkin Methods: Algorithms, Analysis, and Applications, Springer (2007/2008). 
+- J. S. Hesthaven, T. Warburton, Nodal Discontinuous Galerkin Methods: Algorithms, Analysis, and Applications, Springer (2007/2008).
   https://link.springer.com/book/10.1007/978-0-387-72067-8
 - 千葉悠喜, 数値解析と不連続 Galerkin 法（講義ノート）(2017). https://ychiba.sakura.ne.jp/files/chiba_2017freshman.pdf
-- COMSOL Blog（日本語）, 不連続ガラーキン（dG/dG-FEM）に関する解説（例：波動・圧電連成）. 
-  https://www.comsol.jp/blogs/modeling-speaker-drivers-which-coupling-feature-to-use
-
 
 ## 1. 何が「不連続」なのか
 
@@ -50,22 +47,25 @@ DGでは、要素境界$\partial K$での物理流束$\mathbf{f}(u)\cdot\mathbf{
 $$
 \int_K \partial_t u_h\,\varphi_h\,d\mathbf{x}
 -\int_K \mathbf{f}(u_h)\cdot\nabla\varphi_h\,d\mathbf{x}
-+\int_{\partial K} \hat{\mathbf{f}}(u_h^-,u_h^+;\mathbf{n})\,\varphi_h^-\,ds
++\int_{\partial K} \hat f(u_h^-,u_h^+;\mathbf{n})\,\varphi_h^-\,ds
 = \int_K s\,\varphi_h\,d\mathbf{x}.
 $$
 
-ここで$u_h^-$は要素内側、$u_h^+$は隣接要素（または境界条件）から与えられる外側トレースである。境界条件も「外側状態$u^+$の与え方」と見なすと統一できる。
+ここで$u_h^-$は要素内側、$u_h^+$は隣接要素（または境界条件）から与えられる外側トレースである。境界条件も「外側状態$u^+$の与え方」と見なすと統一できる。 ここで $\hat f$ は外向き単位法線 $\mathbf{n}$ に沿う流束である。隣り合う要素が法線を反転させて同じ大きさで逆符号の流束を使えば、両要素の収支を足したときに内部面の寄与が消える。
 
 ### 2.2 数値流束の設計指針
 数値流束はDGの安定性・物理解釈・収束性を支配する。典型例を挙げる。
 
 - 風上流束（upwind）：波が進む方向の情報を優先し、エネルギー安定性を得やすい
 - 中心流束（central）：散逸が小さいが、安定化（ペナルティやフィルタ等）が必要になる場合がある
-- Rusanov（LLF）流束：実装が簡単で頑健、最大波速$\alpha$を用いて
-  $$
-  \hat f = \frac{1}{2}(f(u^-)+f(u^+)) - \frac{\alpha}{2}(u^+-u^-)
-  $$
-  のように数値粘性を付与する
+
+一次元で正の向きに法線を取ると、Rusanov 流束は
+
+$$
+\hat f=\frac{f(u^{-})+f(u^{+})}{2}-\frac{\alpha}{2}(u^{+}-u^{-})
+$$
+
+である。$\alpha$ は左右の状態を結ぶ範囲での最大特性速度の絶対値の上界とする。例えば $f(u)=au$、$\alpha=|a|$ とすると、$a>0$ では $\hat f=au^{-}$、$a<0$ では $\hat f=au^{+}$ になる。移流方向を反転させると、値を取り出す要素も入れ替わる。
 
 数値流束は「要素間での情報の伝達規則」であり、波動・輸送・電磁場・弾性波では、流束がそのまま境界での散逸と反射特性に結びつく。
 
@@ -80,9 +80,15 @@ $$
 $$
 を考える。SIPG（Symmetric Interior Penalty Galerkin）では、要素内の勾配項に加えて、要素境界でのジャンプ（不連続量）にペナルティを課すことで一意性・安定性を確保する。
 
-ジャンプ$[u]$と平均$\{ \cdot \}$を用いると、概念的には
-- 直感：不連続な$u_h$に対して「境界で連続に近づくよう罰則を与える」
-- 実際：ペナルティ係数$\sigma$の選び方が安定性と条件数を左右する
+一定の拡散係数 $\kappa>0$ を例にする。内部面 $F$ の法線を負側から正側に固定し、$[u]=u^{-}-u^{+}$、$\{q\}=(q^{-}+q^{+})/2$ とする。対称内部ペナルティ法では、試験関数を $v$ とすると要素内部の積分に各面で次の項を加える。
+
+$$
+-\int_{F}\{\kappa\partial_{n}u\}[v]\,ds
+-\int_{F}\{\kappa\partial_{n}v\}[u]\,ds
++\int_{F}\frac{\eta\kappa}{h_{F}}[u][v]\,ds
+$$
+
+第1項は拡散流束、第2項は対称性、第3項は不連続量の抑制を担う。$h_{F}$ は面に隣接する要素の代表長さである。無次元の係数 $\eta$ は形状と多項式次数に応じて十分大きく選ぶ。大きすぎると条件数が悪化する。外部境界では境界条件に応じた面積分が別に必要である。
 
 SIPGは、異方性熱伝導、静電場、弾性の弱形式など、材料中の楕円型支配方程式に広く適用できる。
 
@@ -111,11 +117,11 @@ $$
 であり、$M_K^{-1}$は要素内で完結する。
 
 ### 4.2 クーラン（Courant-Friedrichs-Lewy; CFL）条件
-陽解法を用いる場合、時間刻みは概ね
+一定速度の線形移流を陽的に解く場合、時間刻みの目安の一つは
 $$
 \Delta t \lesssim C \frac{h}{(2p+1)\,c_{\max}}
 $$
-のように、要素サイズ$h$、多項式次数$p$、最大波速$c_{\max}$に支配される。高次化で空間精度を稼ぐ一方、時間刻みが厳しくなるため、局所時間刻み（local time stepping）やIMEX、指数積分などの組み合わせが検討対象となる。
+のように、要素サイズ$h$、多項式次数$p$、最大波速$c_{\max}$に支配される。高次化で空間精度を稼ぐ一方、時間刻みが厳しくなるため、局所時間刻み（local time stepping）やIMEX、指数積分などの組み合わせが検討対象となる。 係数と次数への依存は要素や時間積分法によって変わる。拡散を陽的に扱うと、次数を固定しても代表長さの二乗に比例する制約が加わる。
 
 ### 4.3 急峻勾配
 保存則や相変態を含む系では急峻勾配が出現しやすい。DGは高次ゆえにギブズ的振動が出やすく、以下が重要となる。
@@ -168,13 +174,17 @@ Maxwell–熱–弾性、流体–構造、拡散–反応など、連成では�
 | 放物型（拡散） | 高次＋局所性 | LDG, SIPG | auxiliary variable, numerical flux |
 | 高階（Cahn–Hilliard等） | 界面精度＋安定 | DG + エネルギー安定時間離散 | SAV/IEQ, energy stability |
 
-## 8. 確認ポイント
+## 8. 保存性の確認
 
 - DGは「要素境界で不連続」だが、物理的に不連続な解を作るわけではない。連続解を持つ問題でも、数値的には不連続近似で表現し、整合的に収束させる枠組みである。
 - 安定性は、流束設計（双曲型）とペナルティ設計（楕円型）の2本柱で決まる。
 - 高次化は万能でなく、急峻勾配や不連続近傍ではリミッタやshock capturingの併用が必要である。
 - 大規模化では、HDG（縮約）とmatrix-free（作用評価）をどう使い分けるかが効く。
 
-## まとめ
+## まとめと展望
 不連続ガラーキン法は、要素内の高次近似と要素境界の数値流束を核として、保存性・安定性・局所性を同時に設計できる離散化枠組みである。波動・輸送・拡散・電磁場・弾性・界面モデルへと一貫した考え方で拡張でき、さらにHDGやhp適応、matrix-free実装と結びつくことで大規模計算にも展開しやすい手法体系である。
 
+## その他参考文献
+
+- FEniCS、[不連続要素の変分形式の例](https://docs.fenicsproject.org/ufl/2022.1.0/manual/examples.html)。
+- [有限要素法の数値解法](./fem-calc)
