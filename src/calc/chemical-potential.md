@@ -326,8 +326,5 @@ $\mu_i=\mu_i^\circ+RT\ln a_i$ は普遍的だが、$\mu_i^\circ$ と $a_i$ の�
 - 筑波大学（講義資料）熱力学Ⅱ（金子）化学ポテンシャルの説明（日本語, PDF）  
   https://www.kz.tsukuba.ac.jp/~abe/ohp-thermal_dynamics/thermodynamics2_2014_6.pdf
 
-- 横浜市立大学（講義資料）溶液の化学（基礎編）化学ポテンシャル（日本語, PDF, 2025）  
-  https://honda.sci.yokohama-cu.ac.jp/%E6%BA%B6%E6%B6%B2%E5%8C%96%E5%AD%A6_2025_2%E7%AB%A0.pdf
-
 - 広島大学（講義資料）固体物理学 I（フェルミ準位の導入, 日本語, PDF）  
   https://home.hiroshima-u.ac.jp/ino/lecture/SSP1note4_ino2017.pdf

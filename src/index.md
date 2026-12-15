@@ -53,8 +53,6 @@ features:
 
 - [Neural Entropyによる深層学習モデル評価](data/neural-entropy)
 - [Industry 5.0の動向と展望](other/industry5)
-- [横浜の歴史をたどる](other/yokohama)
-- [横浜国立大学の歴史](other/ynu)
 - [戦後日本の大学紛争と学生運動](other/student-movement)
 - [国立大学法人化とその後の制度変化](other/university-corporation)
 - [スピントロニクス半導体](exp/semiconductor-spintronics)
@@ -476,8 +474,7 @@ features:
 - [Linux基礎体系](sys/linux)
 - [数値計算のためのCPU・GPU・TPU入門](sys/cpu-gpu-tpu)
 - [NASによるデータ管理設計](sys/nas)
-- [研究室のワークステーション（SHIMA・TANI・MORI・MBN）](sys/workstations)
-- [ワークステーション購入後の初期設定](sys/setup)
+- [用途別に見るワークステーションの構成例](sys/workstations)
 
 ### ホームページの管理
 - [研究室サイトをGitHub Pagesで立ち上げる](sys/website)
@@ -537,13 +534,6 @@ features:
 - [物理学賞2024-人工ニューラルネットワーク](other/nobel2024-phys)
 - [化学賞2024-タンパク質設計と構造予測](other/nobel2024-chem)
 
-
-<!-- ## ラボ運営 {#ラボ運営}
-研究室運営に必要な体制づくり、安全管理、研究活動の進め方、設備立ち上げの要点をまとめています。日常運用から学生支援、装置管理まで、研究が円滑に進むための基本を整理しています。
-
-#### 研究設備
-- [ポスター用プリンター](lab/poster-printer)
-- [ルーター](lab/rooter) -->
 
 <!-- 
 ### 研究室運営

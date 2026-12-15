@@ -1,5 +1,8 @@
 # Changelog
 
+### 2026-12-15
+- [ワークステーションの構成例](./sys/workstations)を用途別に整理。
+
 ### 2026-12-14
 - [磁気トルク測定](./exp/magnetic-torque)を公開。[第一原理計算](./calc/ab-calc)と[カルマンフィルター](./data/kalman-filter)を改訂し、重複を解消。
 - [破壊力学](./data/fracture-mechanics)と[機械学習ポテンシャルの数理](./data/ml-potential-basis)を公開。既存記事を改訂し、ビルドを高速化。

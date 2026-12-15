@@ -30,7 +30,7 @@ export default defineConfig({
       href: 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css'
     }],
 
-    ["meta", { property: "og:image", content: "https://rd070672.github.io/antimeron/images/bg.jpg" }],
+    ["meta", { property: "og:image", content: "https://rd070672.github.io/antimeron/images/crystal.jpg" }],
     ["meta", { property: "og:site_name", content: "antimeron" }],
     // ["meta", { property: "twitter:card", content: "summary" }],
     // ["meta", { property: "twitter:site", content: "@antimeron"}],
@@ -424,8 +424,7 @@ export default defineConfig({
           { text: 'Linux基礎体系', link: '/sys/linux' },
           { text: '数値計算のためのCPU・GPU・TPU入門', link: '/sys/cpu-gpu-tpu' },
           { text: 'NASによるデータ管理設計', link: '/sys/nas' },
-          { text: '所有ワクステ (SHIMA/TANI/MORI/MBN)', link: '/sys/workstations' },
-          { text: '購入後の初期設定', link: '/sys/setup' },
+          { text: '用途別に見るワークステーションの構成例', link: '/sys/workstations' },
         ]},
 
         { text: 'ホームページの管理', collapsed: true, items: [
@@ -435,12 +434,6 @@ export default defineConfig({
         ]},
 
       ]},
-      // { text: 'ラボ運営', collapsed: true, items: [
-      //   { text: '研究備品', collapsed: true, items: [
-      //     { text: 'ポスター用大型プリンターの使用法', link: '/lab/poster-printer' },
-      //     { text: 'Wi-fiルーターの設置・設定', link: '/lab/rooter' },
-      //   ]},
-      // ]},
 
       { text: '周期表', collapsed: true, items: [
         { text: 'Periodic table', link: '/elem/table' },
