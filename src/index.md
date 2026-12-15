@@ -16,7 +16,7 @@ hero:
 
 features:
   - title: 理論・計算
-    details: 電子状態や磁区をどのように計算するか。目的に応じたモデルの選び方と計算例を紹介します。
+    details: 電子状態や相平衡をどのように計算するか。目的に応じたモデルの選び方と計算例を紹介します。
     link: "#計算"
     linkText: 理論・計算の目次へ
 
@@ -51,7 +51,7 @@ features:
 
 ## 理論・計算 {#計算}
 
-電子状態から磁区や材料組織まで、扱う現象に応じたモデルと計算方法を紹介します。
+電子状態から相平衡や材料組織まで、扱う現象に応じたモデルと計算方法を紹介します。
 
 <div class="topic-grid">
 
@@ -135,6 +135,19 @@ features:
 </details>
 
 <details>
+<summary id="スピンモデル・スピングラス">スピンモデル・スピングラス</summary>
+
+- [原子論的スピンモデル](calc/atomic-spin-model)
+- [スピングラスの物理と応用](calc/spin-glass-phys)
+- [計算科学で読み解くスピングラス](calc/spin-glass-calc)
+- [RKKY起源スピングラスの数値モデル](calc/rkky-calc)
+- [REMC 法によるスピングラス解析](calc/spin-glass-remc)
+- [アモルファス磁性におけるスピングラス](calc/spin-glass-amorphous)
+- [量子スピングラス](calc/spin-glass-quantum)
+
+</details>
+
+<details>
 <summary id="磁気弾性・四重極応答">磁気弾性・四重極応答</summary>
 
 - [電子論に基づく弾性定数の導出](calc/elastic-constant)
@@ -152,11 +165,24 @@ features:
 </details>
 
 <details>
+<summary id="マイクロ磁気学">マイクロ磁気学</summary>
+
+- [LLG方程式の導出とスピンダイナミクス](calc/llg-derivation)
+- [LLG方程式にもとづくマイクロ磁化シミュレーション](calc/llg)
+- [反磁界（長距離相互作用）の数値解法](calc/demag-calc)
+- [有限要素法によるマイクロ磁気計算の設計](calc/fem-llg)
+- [MuMax3によるマイクロ磁化・磁気弾性シミュレーション](calc/mumax3-llg)
+- [動く磁壁が誘起する局所渦電流](calc/eddy-current)
+- [磁壁運動を起点とする電磁誘導と散逸の理論](calc/eddy-current-damping)
+- [磁壁移動の粘弾性モデル](calc/domain-wall-movement)
+
+</details>
+
+<details>
 <summary id="第一原理計算">第一原理計算</summary>
 
 - [第一原理計算の基本原理](calc/ab-calc)
-- [密度汎関数理論と固有値問題の基礎](calc/dft-easy)
-- [密度汎関数理論（DFT）の基礎](calc/dft)
+- [密度汎関数理論（DFT）と固有値問題](calc/dft)
 - [第一原理計算を支える数値解法](calc/dft-calc)
 - [虚数時間発展法（ITE）の基礎](calc/dft-imarginary)
 - [仮想結晶近似とコヒーレントポテンシャル近似](calc/vca-cpa)
@@ -191,8 +217,7 @@ features:
 <details>
 <summary id="第一原理分子動力学計算">第一原理分子動力学計算</summary>
 
-- [第一原理分子動力学の基礎と拡散の評価](calc/aimd-easy)
-- [第一原理分子動力学の計算手法と物性評価](calc/aimd)
+- [第一原理分子動力学（AIMD）の基礎](calc/aimd)
 - [AIMDによるアモルファス設計](calc/aimd-amorphous)
 - [アモルファスの距離秩序と物理](calc/amorphous)
 - [アモルファスの構造解析と局所物性](calc/amorphous-analysis)
@@ -207,8 +232,6 @@ features:
 - [分子動力学計算（MD）の原理](calc/md)
 - [MD の数値解法](calc/md-calc)
 - [MD 計算における原子間ポテンシャル選定](calc/md-potential)
-- [MD 計算と機械学習](calc/md-machine-learning)
-- [機械学習ポテンシャルを使った分子動力学の検証](calc/mlmd)
 - [LAMMPS による MD 計算](calc/md-lammps)
 - [ASE と JAX-MD による分子動力学計算](calc/md-ase-jax)
 - [HOOMD-blue入門](calc/hoomd-blue)
@@ -247,19 +270,6 @@ features:
 </details>
 
 <details>
-<summary id="スピンモデル・スピングラス">スピンモデル・スピングラス</summary>
-
-- [原子論的スピンモデル](calc/atomic-spin-model)
-- [スピングラスの物理と応用](calc/spin-glass-phys)
-- [計算科学で読み解くスピングラス](calc/spin-glass-calc)
-- [RKKY起源スピングラスの数値モデル](calc/rkky-calc)
-- [REMC 法によるスピングラス解析](calc/spin-glass-remc)
-- [アモルファス磁性におけるスピングラス](calc/spin-glass-amorphous)
-- [量子スピングラス](calc/spin-glass-quantum)
-
-</details>
-
-<details>
 <summary id="フェーズフィールド計算">フェーズフィールド計算</summary>
 
 - [フェーズフィールド計算の原理](calc/pf)
@@ -269,20 +279,6 @@ features:
 - [Cahn–Hilliard 方程式で記述する金属組織シミュレーション](calc/pf-cahn-hilliard)
 - [フェーズフィールドクリスタル（PFC）法の基礎と応用](calc/phase-field-crystal)
 - [第一原理計算に基づくフェーズフィールド計算](calc/dft-pf)
-
-</details>
-
-<details>
-<summary id="マイクロ磁気学">マイクロ磁気学</summary>
-
-- [LLG方程式の導出とスピンダイナミクス](calc/llg-derivation)
-- [LLG方程式にもとづくマイクロ磁化シミュレーション](calc/llg)
-- [反磁界（長距離相互作用）の数値解法](calc/demag-calc)
-- [有限要素法によるマイクロ磁気計算の設計](calc/fem-llg)
-- [MuMax3によるマイクロ磁化・磁気弾性シミュレーション](calc/mumax3-llg)
-- [動く磁壁が誘起する局所渦電流](calc/eddy-current)
-- [磁壁運動を起点とする電磁誘導と散逸の理論](calc/eddy-current-damping)
-- [磁壁移動の粘弾性モデル](calc/domain-wall-movement)
 
 </details>
 
@@ -336,6 +332,20 @@ features:
 </details>
 
 <details>
+<summary id="計測工学">電気・電子計測</summary>
+
+- [高周波計測の基礎と測定系の設計](exp/softmag-rf-phys)
+- [ノイズの種類・原因・対策](exp/noise)
+- [低ノイズ・高感度な電圧測定技術](exp/low-noise)
+- [サンプリング理論と計測デジタル化の基本](exp/sampling-digital)
+- [伝達関数とシステム同定](exp/transmission)
+- [プリアンプの物理と基礎](exp/pre-amp)
+- [パワーエレクトロニクス用受動素子](exp/power-electronics-mag)
+- [パワーエレクトロニクス用半導体デバイス](exp/power-electronics-semicon)
+
+</details>
+
+<details>
 <summary id="磁気物性">磁気物性測定</summary>
 
 - [軟磁性体の物理](exp/softmag-phys)
@@ -360,20 +370,6 @@ features:
 </details>
 
 <details>
-<summary id="計測工学">電気・電子計測</summary>
-
-- [高周波計測の基礎と測定系の設計](exp/softmag-rf-phys)
-- [ノイズの種類・原因・対策](exp/noise)
-- [低ノイズ・高感度な電圧測定技術](exp/low-noise)
-- [サンプリング理論と計測デジタル化の基本](exp/sampling-digital)
-- [伝達関数とシステム同定](exp/transmission)
-- [プリアンプの物理と基礎](exp/pre-amp)
-- [パワーエレクトロニクス用受動素子](exp/power-electronics-mag)
-- [パワーエレクトロニクス用半導体デバイス](exp/power-electronics-semicon)
-
-</details>
-
-<details>
 <summary id="構造・化学状態解析">構造・化学状態解析</summary>
 
 - [X線回折（XRD）の基礎](exp/xrd)
@@ -383,15 +379,6 @@ features:
 - [透過型電子顕微鏡（TEM）](exp/tem)
 - [5D-STEMの基礎](exp/5d-stem)
 - [電子線ホログラフィーの基礎](exp/electron-holography)
-
-</details>
-
-<details>
-<summary id="汎用機器・治具設計">熱物性測定・実験装置</summary>
-
-- [比熱測定の原理と評価式](exp/specific-heat)
-- [電磁界シールドの基礎](exp/mag-shield)
-- [3Dプリンターと造形技術](exp/3d-printer)
 
 </details>
 
@@ -435,6 +422,15 @@ features:
 - [中性子ビームの基本](exp/neutron)
 - [中性子回折・小角中性子散乱の基礎と応用](exp/neutron-diff-scat)
 - [中性子散乱による磁気秩序解析](exp/neutron-mag)
+
+</details>
+
+<details>
+<summary id="汎用機器・治具設計">熱物性測定・実験装置</summary>
+
+- [比熱測定の原理と評価式](exp/specific-heat)
+- [電磁界シールドの基礎](exp/mag-shield)
+- [3Dプリンターと造形技術](exp/3d-printer)
 
 </details>
 
@@ -534,10 +530,8 @@ features:
 </details>
 
 <details>
-<summary id="生成-ai">生成AI</summary>
+<summary id="生成-ai">言語モデルと生成AI</summary>
 
-- [GANと拡散モデル](data/gan-diffusion)
-- [変分オートエンコーダー（VAE）](data/vae)
 - [Transformer](data/transformer)
 - [PHOTON](data/photon)
 - [材料科学分野におけるLLM](data/llm-mat)
@@ -561,22 +555,54 @@ features:
 </details>
 
 <details>
-<summary id="機械学習ポテンシャル">機械学習ポテンシャル</summary>
-
-- [機械学習ポテンシャルの基礎](data/ml-potential)
-- [機械学習ポテンシャルの数理と汎用モデル](data/ml-potential-basis)
-- [機械学習ポテンシャルのファインチューニング](data/fine-tuning)
-- [汎用機械学習ポテンシャル](data/ml-potential-all)
-
-</details>
-
-<details>
 <summary id="モデリング">モデリング</summary>
 
 - [自由エネルギー原理と情報理論](data/free-energy-principle)
 - [リザバーコンピューティング](data/reservoir)
 - [物理リザバー](data/reservoir-physical)
 - [入れ子学習](data/nested-learning)
+
+</details>
+
+</div>
+
+## 結晶構造の生成AI {#結晶構造の生成AI}
+
+元素の種類や組成、目標とする物性を手掛かりに、結晶構造の候補を生成する方法を紹介します。MatterGen、MatterGen2、Chemeleonなどのモデルを理解するための基礎を扱います。
+
+<div class="topic-grid">
+
+<details>
+<summary id="結晶生成の基礎">結晶生成の基礎モデル</summary>
+
+- [GANと拡散モデル](data/gan-diffusion)
+- [変分オートエンコーダー（VAE）](data/vae)
+
+</details>
+
+</div>
+
+## 機械学習ポテンシャル {#機械学習ポテンシャル}
+
+原子配置からエネルギーや原子に働く力を予測するモデルと、分子動力学計算での使い方や精度の確かめ方を紹介します。
+
+<div class="topic-grid">
+
+<details>
+<summary id="ポテンシャルの基礎">基礎と汎用モデル</summary>
+
+- [機械学習ポテンシャルの基礎](data/ml-potential)
+- [機械学習ポテンシャルの数理と汎用モデル](data/ml-potential-basis)
+- [汎用機械学習ポテンシャル](data/ml-potential-all)
+
+</details>
+
+<details>
+<summary id="ポテンシャルの学習と検証">追加学習と分子動力学への応用</summary>
+
+- [機械学習ポテンシャルのファインチューニング](data/fine-tuning)
+- [MD 計算と機械学習](calc/md-machine-learning)
+- [機械学習ポテンシャルを使った分子動力学の検証](calc/mlmd)
 
 </details>
 
@@ -641,8 +667,6 @@ features:
 |5|Rb|Sr|Y|[Zr](elem/40-zr)|[Nb](elem/41-nb)|[Mo](elem/42-mo)|Tc|Ru|Rh|[Pd](elem/46-pd)|[Ag](elem/47-ag)|Cd|In|Sn|[Sb](elem/51-sb)|[Te](elem/52-te)|I|Xe|
 |6|Cs|Ba|La\*|Hf|[Ta](elem/73-ta)|W|Re|Os|[Ir](elem/77-ir)|[Pt](elem/78-pt)|[Au](elem/79-au)|Hg|Tl|[Pb](elem/82-pb)|Bi|Po|At|Rn|
 |7|Fr|Ra|Ac\*|Rf|Db|Sg|Bh|Hs|Mt|Ds|Rg|Cn|Nh|Fl|Mc|Lv|Ts|Og|
-
-上の表の最上段は族、左端は周期を示します。La\* から始まるランタノイドと Ac\* から始まるアクチノイドは、下の表にまとめています。リンクのある元素記号を選ぶと、その元素の解説を読めます。
 
 |系列（原子番号順）|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

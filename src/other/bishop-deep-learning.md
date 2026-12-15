@@ -11,38 +11,6 @@
 - 機械学習・Deep Learningの無料本など（国内記事）  
   https://okumuralab.org/~okumura/misc/231215.html
 
-
-## 本書の目次と構造
-本書は全20章であり、前半は確率と単層モデルから深層モデルへ、次に最適化と逆伝播、続いて主要アーキテクチャ（CNN/Transformer/GNN）へ進む。後半は構造をもつ分布、サンプリング、潜在変数、GAN、正規化フロー、オートエンコーダへ展開し、「分布を学ぶ」という視点を完成させる。
-
-- 第1部：導入と確率
-  - (1) The Deep Learning Revolution
-  - (2) Probabilities
-  - (3) Standard Distributions
-- 第2部：予測モデル（回帰・分類・深層）
-  - (4) Single-layer Networks: Regression
-  - (5) Single-layer Networks: Classification
-  - (6) Deep Neural Networks
-- 第3部：学習（最適化・逆伝播・正則化）
-  - (7) Gradient Descent
-  - (8) Backpropagation
-  - (9) Regularization
-- 第4部：アーキテクチャ
-  - (10) Convolutional Networks
-  - (11) Structured Distributions
-  - (12) Transformers
-  - (13) Graph Neural Networks
-- 第5部：推論と生成（分布・サンプリング・潜在変数・生成モデル）
-  - (14) Sampling
-  - (15) Discrete Latent Variables
-  - (16) Continuous Latent Variables
-  - (17) Generative Adversarial Networks
-  - (18) Normalizing Flows
-  - (19) Autoencoders
-
-以降では、各章を「狙い／主題／基本原理／解釈／次章への接続」の形で詳述する。
-
-
 ## 1. データサイエンスから見た深層学習の統一像
 
 ### 1.1 3つの視点：関数・確率・計算
