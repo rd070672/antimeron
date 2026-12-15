@@ -126,22 +126,6 @@
   background-color: var(--vp-c-bg-soft);
 }
 
-.VPHome .vp-doc #新着記事 + ul {
-  padding: 0;
-  list-style: none;
-}
-
-.VPHome .vp-doc #新着記事 + ul li {
-  break-inside: avoid;
-  margin: 0;
-  padding: 6px 0;
-  line-height: 1.65;
-}
-
-.VPHome .vp-doc #新着記事 + ul + p {
-  text-align: right;
-}
-
 .topic-grid {
   display: grid;
   align-items: start;
@@ -199,11 +183,6 @@
 }
 
 @media (min-width: 860px) {
-  .VPHome .vp-doc #新着記事 + ul {
-    columns: 2;
-    column-gap: 32px;
-  }
-
   .topic-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

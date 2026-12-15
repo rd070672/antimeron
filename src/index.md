@@ -2,6 +2,20 @@
 # https://vitepress.dev/reference/default-theme-home-page
 layout: home
 
+recent:
+  exp/magnetic-torque: "2026-12-14"
+  data/ml-potential-basis: "2026-12-14"
+  data/fracture-mechanics: "2026-12-14"
+  data/kalman-filter: "2026-12-14"
+  data/materials-informatics: "2026-06-02"
+  data/analysis: "2026-06-02"
+  data/neural-entropy: "2026-03-03"
+  other/industry5: "2026-03-03"
+  other/student-movement: "2026-03-03"
+  other/university-corporation: "2026-03-03"
+  exp/semiconductor-spintronics: "2026-03-03"
+  other/lecture-large-scale-computing: "2026-03-03"
+
 hero:
   text: "antimeron"
   tagline: "材料科学と物性物理の基礎から、<br>実験・計算・データ解析の手法と応用まで"
@@ -32,22 +46,11 @@ features:
 
 ---
 
-## 新着記事
+<script setup>
+import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
+</script>
 
-- [磁気トルク測定による磁気異方性定数の決定](exp/magnetic-torque)
-- [機械学習ポテンシャルの数理と汎用モデル](data/ml-potential-basis)
-- [破壊力学](data/fracture-mechanics)
-- [マテリアルズ・インフォマティクスの基礎と最前線](data/materials-informatics)
-- [解析学](data/analysis)
-- [カルマンフィルター](data/kalman-filter)
-- [Neural Entropyによる深層学習モデル評価](data/neural-entropy)
-- [Industry 5.0の動向と展望](other/industry5)
-- [戦後日本の大学紛争と学生運動](other/student-movement)
-- [国立大学法人化とその後の制度変化](other/university-corporation)
-- [スピントロニクス半導体](exp/semiconductor-spintronics)
-- [計算科学のための大規模数値解法](other/lecture-large-scale-computing)
-
-[更新履歴を見る](./changelog)
+<RecentArticles />
 
 ## 理論・計算 {#計算}
 
@@ -564,42 +567,24 @@ features:
 
 </details>
 
-</div>
-
-## 結晶構造の生成AI {#結晶構造の生成AI}
-
-元素の種類や組成、目標とする物性を手掛かりに、結晶構造の候補を生成する方法を紹介します。MatterGen、MatterGen2、Chemeleonなどのモデルを理解するための基礎を扱います。
-
-<div class="topic-grid">
-
 <details>
-<summary id="結晶生成の基礎">結晶生成の基礎モデル</summary>
+<summary id="結晶構造の生成AI">結晶構造の生成AI</summary>
+
+組成や目標とする物性から結晶構造を生成するための基礎を扱います。
 
 - [GANと拡散モデル](data/gan-diffusion)
 - [変分オートエンコーダー（VAE）](data/vae)
 
 </details>
 
-</div>
-
-## 機械学習ポテンシャル {#機械学習ポテンシャル}
-
-原子配置からエネルギーや原子に働く力を予測するモデルと、分子動力学計算での使い方や精度の確かめ方を紹介します。
-
-<div class="topic-grid">
-
 <details>
-<summary id="ポテンシャルの基礎">基礎と汎用モデル</summary>
+<summary id="機械学習ポテンシャル">機械学習ポテンシャル</summary>
+
+原子配置からエネルギーや力を予測するモデルの基礎から、追加学習、分子動力学への応用までを扱います。
 
 - [機械学習ポテンシャルの基礎](data/ml-potential)
 - [機械学習ポテンシャルの数理と汎用モデル](data/ml-potential-basis)
 - [汎用機械学習ポテンシャル](data/ml-potential-all)
-
-</details>
-
-<details>
-<summary id="ポテンシャルの学習と検証">追加学習と分子動力学への応用</summary>
-
 - [機械学習ポテンシャルのファインチューニング](data/fine-tuning)
 - [MD 計算と機械学習](calc/md-machine-learning)
 - [機械学習ポテンシャルを使った分子動力学の検証](calc/mlmd)
@@ -753,7 +738,7 @@ features:
 
 </div>
 
-## 読み物・その他 {#その他}
+## その他 {#その他}
 
 研究と社会の関わり、科学の歴史、未解決の問いを取り上げます。
 

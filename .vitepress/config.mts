@@ -18,6 +18,12 @@ export default defineConfig({
 
   cleanUrls: true,
   ...mathRendering(),
+  transformPageData({ relativePath, frontmatter }) {
+    if (relativePath === 'index.md') {
+      frontmatter.recent = catalog.recent(frontmatter.recent)
+      frontmatter.fields = catalog.nav
+    }
+  },
 
   head: [
 
@@ -60,10 +66,8 @@ export default defineConfig({
 
     nav: [
       { text: 'ホーム', link: '/' },
+      ...catalog.nav.slice(0, 3),
       { text: '分野別目次', items: catalog.nav },
-      { text: '周期表', link: '/elem/table' },
-      { text: 'ノーベル賞', link: '/#ノーベル賞' },
-      { text: 'その他', link: '/#その他' },
       { text: '更新履歴', link: '/changelog' },
     ],
 
