@@ -28,7 +28,7 @@ export default defineConfig({
       })(window,document,'script','dataLayer','GTM-P94M7K39');`
     ],
 
-    ["link", { rel: "icon", href: "https://rd070672.github.io/antimeron/images/favicon.png" }],
+    ["link", { rel: "icon", type: "image/png", href: "/antimeron/images/favicon.png?v=6d335f78" }],
 
     ["meta", { property: "og:image", content: "https://rd070672.github.io/antimeron/images/crystal.jpg" }],
     ["meta", { property: "og:site_name", content: "antimeron" }],
