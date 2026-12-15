@@ -5,22 +5,6 @@ import { useData, withBase } from 'vitepress'
 // 同じ題材を異なる視点で扱う記事に限り、もう一方の読みどころを示す。
 const pairs = [
   [
-    ['calc/spin-easy', 'スピンを回転と二準位系から学ぶ'],
-    ['calc/spin', '回転群と場の量子論からスピンを理解する']
-  ],
-  [
-    ['calc/wannier', 'ブロッホ状態から局在軌道を作る'],
-    ['calc/wannier-2', '最局在ワニエ関数からホール応答を計算する']
-  ],
-  [
-    ['calc/quadrupole-theory', '四重極子の定義と感受率を確認する'],
-    ['calc/quadrupole', '四重極応答と磁歪の関係を調べる']
-  ],
-  [
-    ['calc/tddft-easy', '時間依存Kohn–Sham方程式から線形応答を導く'],
-    ['calc/dft-td', 'TDDFTの計算条件と光学スペクトルの読み方を確認する']
-  ],
-  [
     ['data/materials-informatics', '材料データベースから物性予測までを見渡す'],
     ['other/lecture-materials-informatics', '材料・計測・プロセスを横断して講義形式で学ぶ']
   ],

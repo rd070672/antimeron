@@ -1,9 +1,22 @@
-# スピンを理解する
-スピンは、粒子や励起が空間回転・ローレンツ変換に対してどう変換されるかを表す表現論的ラベルであり、同時に量子情報でいう最小の二準位自由度（量子ビット）としても機能する。場の量子論では、スピンは場の種類（スカラー場・スピノル場・ベクトル場など）を決め、相互作用頂点の許され方、統計性、散乱振幅のテンソル構造を支配する。
+# スピンの基礎と量子状態の回転
 
+電子のスピンは電子に固有の角運動量であり、測定する軸を決めると、その成分は $+\hbar/2$ と $-\hbar/2$ の二通りになる。ここでは、この二つの測定値と量子状態の回転の関係から出発し、磁性体の秩序や量子ビットの操作までを考える。
+
+## 参考ドキュメント
+
+- [量子力学の初歩](../other/enter-quantum)
+- [ブラケット記法の体系](./bra-ket)
+- [ディラック方程式の導出と有効模型](./dirac-derivation)
 
 ## 1. 回転とスピン
-### 1.1 回転群 SO(3) と被覆群 SU(2)
+
+### 測定する軸とスピンの向き
+
+電子を $z$ 軸方向のスピンが上向きの状態 $|\uparrow\rangle$ に準備する。この状態で $z$ 成分を測れば、必ず $+\hbar/2$ が得られる。ところが、同じ状態に準備した電子について $x$ 成分を測ると、二つの値が等確率で現れる。第8節では、測定軸を任意の方向に向けた場合の確率を求める。
+
+軌道角運動量 $\mathbf{L}$ は粒子の空間運動に由来し、スピン $\mathbf{S}$ は粒子の内部自由度に対応する。両者の和が全角運動量 $\mathbf{J}$ である。三次元の回転は順序によって結果が変わり、この性質が次の交換関係に現れる。
+
+### 回転群 SO(3) と被覆群 SU(2)
 三次元空間の回転は群 SO(3) で記述されるが、量子状態は位相を含むため「射影表現」が自然に現れる。SO(3) の射影表現は、その二重被覆である SU(2) の通常表現として実現される。
 
 SU(2) のリー代数は
@@ -24,9 +37,9 @@ SU(2) が二重被覆であることの物理的帰結として、$2\pi$ 回転�
 $$
 U(2\pi)= -\mathbb{I}
 $$
-となり、スピノルは符号反転する。ただし観測確率は位相に依らないため単独の粒子では直接見えにくく、干渉（例えばスピノルの幾何学位相）で現れる。
+となり、スピノルは符号反転する。この符号は、状態全体に共通の位相としては測定確率を変えない。二つの経路の一方だけでスピンを回転させると、経路間の相対位相が変わり、干渉に現れる。
 
-### 1.2 角運動量としてのスピン
+### 角運動量としてのスピン
 スピンは「空間回転に対する内部自由度の角運動量」である。量子力学では、回転の生成子が角運動量であり、軌道角運動量 $\mathbf{L}$ とスピン角運動量 $\mathbf{S}$ はそれぞれ
 $$
 [L_i,L_j]=i\hbar\epsilon_{ijk}L_k,\quad
@@ -45,13 +58,11 @@ J_\pm |j,m\rangle = \hbar\sqrt{j(j+1)-m(m\pm 1)}\,|j,m\pm 1\rangle
 $$
 であり、$m=-j,-j+1,\dots,j$ が許される。
 
-
-
 ## 2. 空間自由度と内部自由度
 ### 2.1 スピン自由度を持つ波動関数
-スピンを含む単粒子状態は、位置 $\mathbf{r}$ とスピン添字 $a$ を持つスピノル波動関数
+スピン量子数 $s$ の粒子の状態は、位置 $\mathbf{r}$ ごとに $2s+1$ 個の成分を持つ波動関数
 $$
-\psi_a(\mathbf{r}) \in \mathbb{C}^{2s+1}
+\psi(\mathbf{r}) \in \mathbb{C}^{2s+1}
 $$
 で表される。スピン $1/2$ では
 $$
@@ -72,13 +83,11 @@ $$
 $$
 H = \frac{1}{2m}\left(\mathbf{p}-q\mathbf{A}\right)^2 + q\phi - \boldsymbol{\mu}\cdot\mathbf{B}
 $$
-が現れる。電子の磁気モーメントは
+が現れる。磁場 $\mathbf{B}$ と磁気モーメント $\boldsymbol{\mu}$ の向きによって最後の項のエネルギーが変わる。電子の磁気モーメントは
 $$
 \boldsymbol{\mu} = g\frac{q}{2m}\mathbf{S}
 $$
 で与えられ、$g\simeq 2$ が基本である。ここにスピンは、空間運動とは独立な内部角運動量として登場する。
-
-
 
 ## 3. スピン加法と多体系
 ### 3.1 二つのスピンの合成
@@ -99,7 +108,7 @@ $$
 $$
 |\Psi^{-}\rangle=\frac{1}{\sqrt{2}}\left(|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle\right)
 $$
-であり、量子情報の最大エンタングル状態の代表である。
+である。二つのスピンを同じ軸に沿って測ると、一方が上向きなら他方は必ず下向きになる。各スピンを単独で測った結果は上向きと下向きが等確率であり、二つの結果の間に強い相関がある。これが量子もつれの一例である。
 
 ### 3.2 対称性と統計性
 同種粒子の全波動関数は交換に対して
@@ -107,9 +116,9 @@ $$
 - ボソン：対称
 でなければならない。スピンがあると、空間部分とスピン部分の対称性の組合せが問題になる。例えば二電子では、スピン一重項なら空間部は対称、スピン三重項なら空間部は反対称となり、これは結合状態や交換相互作用の起源として現れる。
 
-
-
 ## 4. 相対論とスピン
+この節では $\hbar=c=1$ の自然単位系を用いる。
+
 ### 4.1 ローレンツ群とスピノル
 相対論的対称性はローレンツ群 SO(1,3) で記述される。量子論では、その被覆群 SL(2,$\mathbb{C}$) の表現が本質である。スピノルは SL(2,$\mathbb{C}$) の基本表現として現れ、ディラック場は左右ワイルスピノルの直和として
 $$
@@ -144,8 +153,6 @@ $$
 
 - 質量あり：リトル群は SU(2) で、$s$ が通常のスピンとなる。
 - 質量なし：リトル群は ISO(2) となり、物理的自由度はヘリシティ $h$（運動量方向への角運動量射影）で分類される。
-
-
 
 ## 5. 場の量子論でのスピン
 ### 5.1 場の変換性としてのスピン
@@ -185,8 +192,6 @@ $$
 - 整数スピンはボース統計
 が要請される。これは「スピンは統計性を決める」という強い制約であり、多体系物性の根幹（パウリ原理、フェルミ面、超流動など）につながる。
 
-
-
 ## 6. 多脚場、多脚相関関数、散乱振幅
 ### 6.1 多脚という言葉の二つの意味
 多脚という語は文脈によって少なくとも二通りに解釈できる。
@@ -212,7 +217,6 @@ $$
 
 多脚振幅では、ローレンツ共変性とゲージ不変性が「許されるテンソル構造」を強く制限し、スピンは振幅の形そのものを規定する。近年のスピノル・ヘリシティ形式では、スピンの情報をヘリシティ振幅として整理し、計算を劇的に単純化できる場面が多い。
 
-
 ## 7. 自発的対称性の破れとスピン
 ### 7.1 回転対称性の自発的破れとマグノン
 強磁性体では、交換相互作用によりスピンが整列し、連続回転対称性（近似的に SU(2)）が自発的に破れる。その結果、ゴールドストーン励起としてスピン波（マグノン）が現れる。
@@ -229,7 +233,6 @@ $$
 - Dzyaloshinskii–Moriya 相互作用
 - スピンホール効果などの輸送現象
 が現れ、スピンは内部自由度であると同時に空間と不可分の自由度となる。
-
 
 ## 8. 量子情報としてのスピン
 ### 8.1 スピン1/2とブロッホ球
@@ -249,6 +252,14 @@ P(\pm)=\mathrm{Tr}\left(\rho\,\frac{1}{2}(\mathbb{I}\pm \hat{\mathbf{n}}\cdot\bo
 $$
 で与えられ、測定軸 $\hat{\mathbf{n}}$ の選択が情報抽出を決める。
 
+例えば冒頭の上向きの状態では $\mathbf{r}=(0,0,1)$ である。測定軸と $z$ 軸のなす角を $\theta$ とすると、
+
+$$
+P(+)=\frac{1+\cos\theta}{2},\qquad P(-)=\frac{1-\cos\theta}{2}
+$$
+
+となる。$\theta=0$ では $P(+)=1$、$\theta=\pi/2$ では $P(+)=P(-)=1/2$ である。
+
 ### 8.2 エンタングルメントと角運動量
 二体スピンのシングレットは全スピンがゼロであり、回転不変である：
 $$
@@ -259,62 +270,59 @@ $$
 ### 8.3 対称性と量子回路
 スピンは SU(2) 対称性の表現空間であり、量子回路では SU(2) 操作が単一量子ビットゲートとして実装される。対称性を保存する回路設計は、ノイズの一部を抑制したり、保存量に基づく部分空間（対称性セクタ）で計算を行う際に有効である。
 
-
-
 ## 9. まとめと展望
 スピンは、空間回転の表現としての角運動量であり、相対論ではポアンカレ群の既約表現ラベルとして確立され、場の量子論では場の種類と相互作用の形を決める構造原理となる。さらに多体系では自発的対称性の破れとゴールドストーン励起として現れ、量子情報では最小の二準位自由度として測定・制御・エンタングルメントの基盤になる。
 
 今後の発展としては、(i) スピンと実空間を結ぶスピン軌道相互作用が作る新しい秩序（トポロジカル相、非相反応答、スピンテクスチャ）、(ii) 反強磁性やアルターマグネットのように巨視的磁化に依らない秩序パラメータの操作と読み出し、(iii) スピン系を量子シミュレータとして用いる量子情報的アプローチ、が相互に結びつくことで、スピンは内部自由度という枠を超えて、対称性と情報の共通言語としての役割を一段強めていくと考えられる。
 
-### 参考文献
-#### 量子力学（スピン・角運動量・回転）
+## その他参考文献
+### 量子力学（スピン・角運動量・回転）
 - J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics (2nd ed.), Addison-Wesley / Pearson（英語）
 - J. J. Sakurai（著）, 井上健（監訳）ほか（訳）, 現代の量子力学（日本語版）
-- C. Cohen-Tannoudji, B. Diu, F. Laloë, Quantum Mechanics, Wiley（英語） 
+- C. Cohen-Tannoudji, B. Diu, F. Laloë, Quantum Mechanics, Wiley（英語）
 - D. J. Griffiths and D. F. Schroeter, Introduction to Quantum Mechanics (3rd ed.), Cambridge University Press（英語）
-- J. J. Messiah, Quantum Mechanics, Dover（英語）
+- A. Messiah, Quantum Mechanics, Dover（英語）
 - L. D. Landau and E. M. Lifshitz, Quantum Mechanics: Non-Relativistic Theory (Course of Theoretical Physics, Vol. 3), Pergamon / Butterworth-Heinemann（英語）
 
-#### 角運動量の数学（Wigner D、3j/6j/9j、CG係数）
-- A. R. Edmonds, Angular Momentum in Quantum Mechanics, Princeton University Press（英語） 
-- D. A. Varshalovich, A. N. Moskalev, V. K. Khersonskii, Quantum Theory of Angular Momentum, World Scientific（英語） 
+### 角運動量の数学（Wigner D、3j/6j/9j、CG係数）
+- A. R. Edmonds, Angular Momentum in Quantum Mechanics, Princeton University Press（英語）
+- D. A. Varshalovich, A. N. Moskalev, V. K. Khersonskii, Quantum Theory of Angular Momentum, World Scientific（英語）
 School of Mathematics
 
-#### 群論・表現論（SU(2)、SO(3)、ローレンツ群、内部自由度）
-- A. Zee, Group Theory in a Nutshell for Physicists, Princeton University Press（英語） 
+### 群論・表現論（SU(2)、SO(3)、ローレンツ群、内部自由度）
+- A. Zee, Group Theory in a Nutshell for Physicists, Princeton University Press（英語）
 - W.-K. Tung, Group Theory in Physics, World Scientific（英語）
 - H. Georgi, Lie Algebras in Particle Physics, Westview Press（英語）
 - B. C. Hall, Lie Groups, Lie Algebras, and Representations, Springer（英語）
 
-#### 相対論・場の量子論（スピノル、多脚場、角運動量、Poincaré表現）
-- S. Weinberg, The Quantum Theory of Fields, Vol. 1: Foundations, Cambridge University Press（英語） 
-- M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory, Westview Press（英語） 
-- M. D. Schwartz, Quantum Field Theory and the Standard Model, Cambridge University Press（英語） 
-- M. Srednicki, Quantum Field Theory（英語） 
+### 相対論・場の量子論（スピノル、多脚場、角運動量、Poincaré表現）
+- S. Weinberg, The Quantum Theory of Fields, Vol. 1: Foundations, Cambridge University Press（英語）
+- M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory, Westview Press（英語）
+- M. D. Schwartz, Quantum Field Theory and the Standard Model, Cambridge University Press（英語）
+- M. Srednicki, Quantum Field Theory（英語）
 - R. F. Streater and A. S. Wightman, PCT, Spin and Statistics, and All That, Princeton University Press（英語）
 
-#### Wigner分類・小群（little group）と「スピン」の定義域
-- E. P. Wigner, “On Unitary Representations of the Inhomogeneous Lorentz Group,” Annals of Mathematics 40 (1939). 
-- N. Straumann, “On the Wigner little group in quantum mechanics,” arXiv:0809.4942（英語） 
+### Wigner分類・小群（little group）と「スピン」の定義域
+- E. P. Wigner, “On Unitary Representations of the Inhomogeneous Lorentz Group,” Annals of Mathematics 40 (1939).
+- N. Straumann, “On the Wigner little group in quantum mechanics,” arXiv:0809.4942（英語）
 
-#### スピン統計定理（Spin–Statistics）
-- W. Pauli, “The Connection Between Spin and Statistics,” Physical Review 58 (1940). 
-- G. Lüders and B. Zumino, “Connection between Spin and Statistics,” Physical Review 110 (1958). 
+### スピン統計定理（Spin–Statistics）
+- W. Pauli, “The Connection Between Spin and Statistics,” Physical Review 58 (1940).
+- G. Lüders and B. Zumino, “Connection between Spin and Statistics,” Physical Review 110 (1958).
 
-#### 自発的対称性の破れ（SSB）とGoldstone、低エネルギー励起
+### 自発的対称性の破れ（SSB）とGoldstone、低エネルギー励起
 - J. Goldstone, “Field Theories with ‘Superconductor’ Solutions,” Il Nuovo Cimento 19 (1961).
 - J. Goldstone, A. Salam, S. Weinberg, “Broken Symmetries,” Physical Review 127 (1962).
 - S. R. Coleman, “There are no Goldstone bosons in two dimensions,” Communications in Mathematical Physics 31 (1973).
 
-#### 量子磁性・スピン系（多体・準粒子・内部自由度の実例）
+### 量子磁性・スピン系（多体・準粒子・内部自由度の実例）
 - A. Auerbach, Interacting Electrons and Quantum Magnetism, Springer（英語）
 - P. W. Anderson, “Plasmons, Gauge Invariance, and Mass,” Physical Review 130 (1963).
 - T. Holstein and H. Primakoff, “Field Dependence of the Intrinsic Domain Magnetization of a Ferromagnet,” Physical Review 58 (1940).
 
-#### 量子情報（量子ビット、測定、エンタングルメント）
-- M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information (10th Anniversary ed.), Cambridge University Press（英語） 
-- ニールセン／チュアン（著）, 木村達也（訳）, 量子コンピュータと量子通信 I（日本語版；オーム社） 
-- J. Preskill, Lecture Notes for Physics 219/229/230（Quantum Information / Quantum Field Theory 講義ノート） 
+### 量子情報（量子ビット、測定、エンタングルメント）
+- M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information (10th Anniversary ed.), Cambridge University Press（英語）
+- ニールセン／チュアン（著）, 木村達也（訳）, 量子コンピュータと量子通信 I（日本語版；オーム社）
+- J. Preskill, Lecture Notes for Physics 219/229/230（Quantum Information / Quantum Field Theory 講義ノート）
 - 日本語の講義ノート（スピン・角運動量の導入）
 - 兵頭俊夫, 量子力学 講義ノート（スピン・角運動量を含む）
- 

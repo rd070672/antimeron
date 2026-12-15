@@ -4,7 +4,7 @@ layout: home
 
 hero:
   text: "antimeron"
-  tagline: 材料科学と物性物理の基礎から実験・計算・データ解析まで
+  tagline: "材料科学と物性物理の基礎から、<br>実験・計算・データ解析の手法と応用まで"
   actions:
     - theme: brand
       text: Wikiについて
@@ -92,8 +92,7 @@ features:
 - [配位子場論](calc/ligand-field-theory)
 - [バンドアンフォールディング](calc/dft-unfolding)
 - [ブリルアンゾーン積分のテトラヘドロン法](calc/tetrahedron)
-- [ワニエ関数の基礎と局在軌道](calc/wannier)
-- [最局在ワニエ関数による電子物性計算](calc/wannier-2)
+- [ワニエ関数と局在軌道からの電子物性計算](calc/wannier)
 - [ベリー位相とトポロジカル応答](calc/berry)
 - [ベリー曲率に基づく異常ホール効果・異常ネルンスト効果](calc/ahe-ane-calc)
 - [線形応答理論とKubo–Greenwood法](calc/kkr-kubo)
@@ -121,8 +120,7 @@ features:
 <details>
 <summary id="磁性">磁性・スピントロニクス</summary>
 
-- [スピン入門：回転と量子状態](calc/spin-easy)
-- [スピンの発展理論：回転群と場の量子論](calc/spin)
+- [スピンの基礎と量子状態の回転](calc/spin)
 - [局在電子系の磁性](calc/localized-electron-magnetism)
 - [遍歴電子系の磁性](calc/itinerant-electron-magnetism)
 - [遍歴電子系のストーナー条件](calc/stoner)
@@ -143,8 +141,7 @@ features:
 - [電子論に基づく磁気弾性定数の導出](calc/magnetoelastic-constant)
 - [磁気弾性効果の定式化](calc/magneto-elasticity)
 - [二次摂動理論にもとづく磁歪定数の導出](calc/perturbation-maelas)
-- [四重極応答理論と感受率](calc/quadrupole-theory)
-- [四重極応答と磁気弾性の結合](calc/quadrupole)
+- [四重極応答理論と磁気弾性](calc/quadrupole)
 - [四重極子モーメントと磁歪の統一的記述](calc/quadrupole-maelas)
 - [立方晶 (cubic I) 磁性体の弾性・磁気弾性定数](calc/maelas-cubic)
 - [六方晶 (Hexagonal I) 磁性体の弾性・磁気弾性定数](calc/maelas-hexagonal)
@@ -164,8 +161,7 @@ features:
 - [虚数時間発展法（ITE）の基礎](calc/dft-imarginary)
 - [仮想結晶近似とコヒーレントポテンシャル近似](calc/vca-cpa)
 - [密度汎関数摂動論](calc/dfpt)
-- [時間依存密度汎関数理論（TDDFT）の基礎と導出](calc/tddft-easy)
-- [TDDFTによる光応答と励起状態の計算](calc/dft-td)
+- [時間依存密度汎関数理論（TDDFT）と光応答](calc/dft-td)
 - [フォノン物性の基礎](calc/phonon)
 - [非調和フォノン理論と有限温度物性](calc/self-consistent-phonon)
 - [核量子効果（NQE）と量子統計](calc/nuclear-quantum-effects)
@@ -709,6 +705,30 @@ features:
 
 </div>
 
+## ノーベル賞 {#ノーベル賞}
+
+物理学賞と化学賞の受賞研究を、発見の背景と材料科学へのつながりから解説します。
+
+<div class="topic-grid">
+
+<details>
+<summary id="ノーベル物理学賞">物理学賞</summary>
+
+- [2025年　巨視的量子トンネル効果](other/nobel2025-phys)
+- [2024年　人工ニューラルネットワーク](other/nobel2024-phys)
+
+</details>
+
+<details>
+<summary id="ノーベル化学賞">化学賞</summary>
+
+- [2025年　金属有機構造体（MOF）](other/nobel2025-chem)
+- [2024年　タンパク質の設計と構造予測](other/nobel2024-chem)
+
+</details>
+
+</div>
+
 ## 読み物・その他 {#その他}
 
 研究と社会の関わり、科学の歴史、未解決の問いを取り上げます。
@@ -745,16 +765,6 @@ features:
 - [物理学-2025](other/problems-physics-2025)
 - [化学-2025](other/problems-chemistry-2025)
 - [材料科学-2025](other/problems-materials-2025)
-
-</details>
-
-<details>
-<summary id="ノーベル賞">ノーベル賞</summary>
-
-- [物理学賞2025-巨視的量子トンネル](other/nobel2025-phys)
-- [化学賞2025-金属有機構造体（MOF）](other/nobel2025-chem)
-- [物理学賞2024-人工ニューラルネットワーク](other/nobel2024-phys)
-- [化学賞2024-タンパク質設計と構造予測](other/nobel2024-chem)
 
 </details>
 

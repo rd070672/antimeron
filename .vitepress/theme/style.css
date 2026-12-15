@@ -213,6 +213,35 @@
  * Hero Area
  * -------------------------------------------------------------------------- */
 
+/* タブレットでは検索をアイコンにして、分野名の横幅を確保する。 */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .VPNavBar .DocSearch-Button .DocSearch-Button-Placeholder,
+  .VPNavBar .DocSearch-Button .DocSearch-Button-Keys {
+    display: none;
+  }
+
+  .VPNavBar .DocSearch-Button .DocSearch-Search-Icon {
+    margin-right: 0;
+  }
+
+  .VPNavBar .VPNavBarMenuLink {
+    padding-inline: 8px;
+  }
+}
+
+/* 見出しの文字サイズに合わせて上に1行分の余白をとる。 */
+.VPHero.VPHomeHero .heading .text {
+  padding-top: 1lh;
+}
+
+/* 紹介文の長い行は全角19文字。狭い画面で末尾だけが折り返さないようにする。 */
+@media (max-width: 639px) {
+  .VPHero.VPHomeHero .tagline {
+    font-size: clamp(14px, calc((100vw - 48px) / 19.2), 18px);
+    line-height: 1.6;
+  }
+}
+
 .home-hero-background {
   background-image: url("./images/crystal.jpg"); /* https://www.photo-ac.com/main/detail/27752540 */
   background-size: cover;
