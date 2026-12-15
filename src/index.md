@@ -3,6 +3,7 @@
 layout: home
 
 recent:
+  other/nobel2026-phys: "2026-12-16"
   exp/magnetic-torque: "2026-12-14"
   data/ml-potential-basis: "2026-12-14"
   data/fracture-mechanics: "2026-12-14"
@@ -14,7 +15,6 @@ recent:
   other/student-movement: "2026-03-03"
   other/university-corporation: "2026-03-03"
   exp/semiconductor-spintronics: "2026-03-03"
-  other/lecture-large-scale-computing: "2026-03-03"
 
 hero:
   text: "antimeron"
@@ -724,6 +724,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 <summary id="ノーベル物理学賞">物理学賞</summary>
 
 - [2025年　巨視的量子トンネル効果](other/nobel2025-phys)
+- [2026年ノーベル物理学賞](other/nobel2026-phys)
 - [2024年　人工ニューラルネットワーク](other/nobel2024-phys)
 
 </details>

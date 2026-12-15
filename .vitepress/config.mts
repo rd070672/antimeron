@@ -67,7 +67,7 @@ export default defineConfig({
     nav: [
       { text: 'ホーム', link: '/' },
       ...catalog.nav.slice(0, 3),
-      { text: '分野別目次', items: catalog.nav },
+      { text: '分野別目次', items: catalog.nav.slice(3) },
       { text: '更新履歴', link: '/changelog' },
     ],
 
@@ -79,6 +79,7 @@ export default defineConfig({
     ],
 
     socialLinks: [
+      { icon: 'x', link: 'https://x.com/antimeron' },
       { icon: 'github', link: 'https://github.com/rd070672/antimeron' }
     ],
 
