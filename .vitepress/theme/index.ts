@@ -1,4 +1,11 @@
+import { h } from 'vue'
 import DefaultTheme from 'vitepress/theme'
+import RelatedReading from './components/RelatedReading.vue'
 import './style.css'
 
-export default DefaultTheme
+export default {
+  extends: DefaultTheme,
+  Layout: () => h(DefaultTheme.Layout, null, {
+    'doc-before': () => h(RelatedReading)
+  })
+}

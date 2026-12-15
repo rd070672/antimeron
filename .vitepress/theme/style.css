@@ -121,21 +121,93 @@
   --docsearch-primary-color: var(--vp-c-brand-1) !important;
 }
 
-/* Home（index.md）だけ検索フォームを非表示にする */
-body:has(.VPHome) .VPNavBarSearch.search {
-  display: none !important;
+/* トップページの検索と目次 */
+.VPNavBar.home.top:not(.screen-open) .DocSearch-Button {
+  background-color: var(--vp-c-bg-soft);
 }
 
-/* 検索ボタンの「Ctrl K」キー表示を消す */
-/* .DocSearch-Button-Keys {
-  display: none !important;
-} */
+.VPHome .vp-doc #新着記事 + ul {
+  padding: 0;
+  list-style: none;
+}
 
-/* 検索ボタンの幅を調整 */
-/* .VPNavBarSearch .DocSearch-Button {
-  width: 300px;
-  justify-content: flex-start;
-} */
+.VPHome .vp-doc #新着記事 + ul li {
+  break-inside: avoid;
+  margin: 0;
+  padding: 6px 0;
+  line-height: 1.65;
+}
+
+.VPHome .vp-doc #新着記事 + ul + p {
+  text-align: right;
+}
+
+.topic-grid {
+  display: grid;
+  align-items: start;
+  column-gap: 32px;
+}
+
+.topic-grid details {
+  min-width: 0;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.topic-grid summary {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 4px;
+  line-height: 1.5;
+  font-weight: 600;
+  cursor: pointer;
+  scroll-margin-top: 84px;
+  list-style: none;
+}
+
+.topic-grid summary::-webkit-details-marker {
+  display: none;
+}
+
+.topic-grid summary::after {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: 0 8px 4px;
+  border: solid var(--vp-c-text-2);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.topic-grid details[open] summary::after {
+  transform: rotate(225deg);
+  margin: 4px 8px 0;
+}
+
+.topic-grid summary:hover,
+.topic-grid summary:focus-visible,
+.topic-grid details[open] summary {
+  color: var(--vp-c-brand-1);
+}
+
+.VPHome .vp-doc .topic-grid ul {
+  margin-top: 0;
+  padding-left: 1.5em;
+}
+
+@media (min-width: 860px) {
+  .VPHome .vp-doc #新着記事 + ul {
+    columns: 2;
+    column-gap: 32px;
+  }
+
+  .topic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
 /**
  * Hero Area
