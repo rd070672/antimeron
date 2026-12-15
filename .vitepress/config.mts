@@ -68,6 +68,7 @@ export default defineConfig({
       { text: 'ホーム', link: '/' },
       ...catalog.nav.slice(0, 3),
       { text: '分野別目次', items: catalog.nav.slice(3) },
+      { text: 'このサイトについて', link: '/about' },
       { text: '更新履歴', link: '/changelog' },
     ],
 

@@ -208,6 +208,14 @@
   }
 }
 
+@media (min-width: 768px) and (max-width: 859px) {
+  .VPNavBar .VPNavBarMenuLink,
+  .VPNavBar .VPNavBarMenu .VPFlyout > .button {
+    padding-inline: 5px;
+    font-size: 13px;
+  }
+}
+
 /* 見出しの文字サイズに合わせて上に1行分の余白をとる。 */
 .VPHero.VPHomeHero .heading .text {
   padding-top: 1lh;
