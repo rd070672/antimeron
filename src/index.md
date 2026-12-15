@@ -3,9 +3,8 @@
 layout: home
 
 hero:
-  name: "wiki"
   text: "antimeron"
-  tagline: 材料科学と物性物理の基礎から、実験・計算・データ解析まで
+  tagline: 材料科学と物性物理の基礎から実験・計算・データ解析まで
   actions:
     - theme: brand
       text: Wikiについて
@@ -32,19 +31,6 @@ features:
     linkText: データサイエンスの目次へ
 
 ---
-
-## よく読まれている記事
-
-- [LLG方程式にもとづくマイクロ磁化シミュレーション](calc/llg)<br>
-  磁界を加えると、薄膜のどこから磁化が反転するのか。平均磁化の時間変化と磁区の分布を照らし合わせて調べます。
-- [RKKY相互作用と磁気秩序](calc/rkky)<br>
-  スピン間の距離が変わると、なぜ安定な向きが平行から反平行に変わるのか。二つのスピンの結合から、結晶全体の磁気秩序までを考えます。
-
-## テーマから読む
-
-- 磁化の動きを式から追う　[LLG方程式の導出](calc/llg-derivation) · [有限要素法での計算](calc/fem-llg) · [電磁場・弾性場との連成](calc/comsol-llg)
-- 材料の測定値を読み解く　[実験計画](data/statistics) · [少数試料の推定](data/bayes) · [データサイエンスと物理](other/essay-data-science)
-- 結晶中のスピンを考える　[ディラック方程式](calc/dirac-derivation) · [ラシュバ効果](calc/rashba) · [マグノンとフォノンの結合](calc/magnon-phonon)
 
 ## 2026年に追加した記事（2） {#最近追加した項目-2-2026}
 
