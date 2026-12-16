@@ -25,6 +25,10 @@ Google のパーソナライズド広告は、[マイ アド センター](https
 
 Google 以外の配信事業者については、[Google が認定する広告配信事業者](https://support.google.com/adsense/answer/94149?hl=ja)から各社の情報を確認できます。[WebChoices](https://optout.aboutads.info/) では、参加事業者による興味・関心に基づく広告を無効にできます。
 
+## Amazon アソシエイト
+
+Amazonのアソシエイトとして、Bussei.wikiは適格販売により収入を得ています。記事末尾の「関連書籍」で広告と表示したリンクには、紹介元を識別するための ID が含まれます。リンクを開いた後の情報の取り扱いについては、[Amazon.co.jp のプライバシー規約](https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=201909010)をご覧ください。
+
 ## Cookie の管理
 
 ブラウザの設定で、Cookie の保存を制限したり、保存済みの Cookie を削除したりできます。複数の端末やブラウザを使用している場合は、それぞれの設定をご確認ください。

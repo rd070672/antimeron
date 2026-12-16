@@ -1,3 +1,19 @@
+---
+relatedBooks:
+  - asin: '4621076531'
+    cover: /images/books/9784621076538.jpg
+    title: キッテル 固体物理学入門
+    edition: 第8版（上）
+    credit: Charles Kittel 著　丸善出版
+    description: 回折と逆格子は第2章、エネルギーバンドは第7章、超伝導は第10章で扱う。
+  - asin: '462107654X'
+    cover: /images/books/9784621076545.jpg
+    title: キッテル 固体物理学入門
+    edition: 第8版（下）
+    credit: Charles Kittel 著　丸善出版
+    description: 第11章で反磁性と常磁性、第12章で強磁性と反強磁性を比較し、第13章で磁気共鳴を学ぶ。
+---
+
 # 固体物理学入門 (Kittel, 2005)
 
 本ページは、C. Kittel『Introduction to Solid State Physics（固体物理学入門）』を軸に、固体物理の主要概念を式とともに体系化した技術文書である。章題と概念の対応、重要式の物理的意味、周辺文献との関係を一体で整理する。
