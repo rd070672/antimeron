@@ -31,7 +31,7 @@ const favorites = computed(() => articles.flatMap(article => {
       </ul>
       <div v-else class="empty">
         <p role="status">まだお気に入りはありません。<br>記事のタイトル下にある「♡ お気に入りに追加」を押すと、ここに表示されます。</p>
-        <a :href="withBase('/#最近の記事')">最近の記事を見る →</a>
+        <a :href="withBase('/#最新記事')">最新記事を見る →</a>
       </div>
       <p class="note">お気に入りはこのブラウザに保存されます。サイトデータを消去すると一覧も消えます。</p>
     </template>

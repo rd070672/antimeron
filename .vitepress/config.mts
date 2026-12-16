@@ -106,7 +106,7 @@ export default defineConfig({
 
     nav: [
       { text: 'ホーム', link: '/' },
-      { text: '最近の記事', link: '/#最近の記事' },
+      { text: '最新記事', link: '/#最新記事' },
       { text: '分野別記事', items: catalog.nav },
       { text: '♡ お気に入り', link: '/favorites' },
       { text: 'bussei.jp', link: 'https://bussei.jp/' },

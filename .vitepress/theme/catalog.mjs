@@ -61,7 +61,7 @@ export function readCatalog(file) {
   // 新着欄の題名とカテゴリは、保存フォルダではなく分野別目次から取得する。
   function recent(entries) {
     const rows = Object.entries(entries ?? {})
-    if (!rows.length || rows.length > 30) throw new Error('最近の記事は1〜30件です。')
+    if (!rows.length || rows.length > 30) throw new Error('最新記事は1〜30件です。')
     return rows.map(([id, date]) => {
       if (!labels.has(id)) throw new Error('新着記事が分野別目次にありません: ' + id)
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) ||

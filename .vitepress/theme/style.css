@@ -121,7 +121,7 @@
   --docsearch-primary-color: var(--vp-c-brand-1) !important;
 }
 
-/* 「このサイトについて」と「最近の記事」の下線は同じアクセント色を使う。 */
+/* 「このサイトについて」と「最新記事」の下線は同じアクセント色を使う。 */
 .VPHomeHero {
   --vp-button-brand-bg: var(--vp-c-brand-1);
   --vp-button-brand-text: var(--vp-c-bg);
