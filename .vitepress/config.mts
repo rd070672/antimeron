@@ -109,7 +109,7 @@ export default defineConfig({
       { text: '最新記事', link: '/#最新記事' },
       { text: '分野別記事', items: catalog.nav },
       { text: '♡ お気に入り', link: '/favorites' },
-      { text: 'ランキング', link: '/ranking' },
+      { text: '人気記事', link: '/ranking' },
       { text: 'bussei.jp', link: 'https://bussei.jp/' },
       {
         text: 'その他',
