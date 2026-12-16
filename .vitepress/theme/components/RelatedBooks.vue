@@ -5,7 +5,6 @@ import { useData, withBase } from 'vitepress'
 type Book = {
   asin: string
   title: string
-  description: string
   edition?: string
   cover?: string
   credit?: string
@@ -29,13 +28,11 @@ const trackingId = 'bussei-22'
           <div class="details">
             <h3>{{ book.title }} <span v-if="book.edition">{{ book.edition }}</span></h3>
             <p v-if="book.credit" class="credit">{{ book.credit }}</p>
-            <p>{{ book.description }}</p>
           </div>
           <span class="amazon">Amazonで見る <span aria-hidden="true">↗</span></span>
         </a>
       </li>
     </ul>
-    <p class="disclosure">Amazonのアソシエイトとして、Bussei.wikiは適格販売により収入を得ています。</p>
   </section>
 </template>
 
@@ -66,7 +63,10 @@ h2 span {
   color: var(--vp-c-text-2);
 }
 li {
-  padding: 20px 0;
+  padding-top: 16px;
+}
+li:not(:last-child) {
+  padding-bottom: 16px;
   border-bottom: 1px solid var(--vp-c-divider);
 }
 a {
@@ -96,11 +96,7 @@ h3 span {
 .credit {
   margin-top: 2px;
   font-size: 13px;
-}
-p {
-  margin-top: 6px;
   color: var(--vp-c-text-2);
-  font-size: 14px;
   line-height: 1.7;
 }
 .amazon {
@@ -134,9 +130,5 @@ a:hover .amazon, a:focus-visible .amazon {
     margin: 10px 0 0;
     padding: 5px 12px;
   }
-}
-.disclosure {
-  margin-top: 14px;
-  font-size: 13px;
 }
 </style>

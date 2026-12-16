@@ -429,6 +429,12 @@ html:not(.dark) {
   --vp-home-hero-name-background: none;
 }
 
+.amazon-disclosure {
+  margin-top: 24px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
 /* サイドバーのある記事でも、共通フッターからプライバシーポリシーを開けるようにする。 */
 .Layout .VPFooter.has-sidebar {
   display: block;
