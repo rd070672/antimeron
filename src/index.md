@@ -43,12 +43,12 @@ hero:
       link: /about
 
     - theme: alt
-      text: ♡ お気に入り
+      text: お気に入り
       link: /favorites
 
     - theme: alt
-      text: GitHub
-      link: https://github.com/rd070672/bussei-wiki
+      text: 人気記事
+      link: /ranking
 
 features:
   - title: 理論・計算
