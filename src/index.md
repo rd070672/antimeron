@@ -35,16 +35,16 @@ recent:
   data/machine-learning-history: "2026-03-03"
 
 hero:
-  text: "materia.wiki"
+  text: "Bussei.wiki"
   tagline: "材料科学と物性物理の基礎から、<br>実験・計算・データ解析の手法と応用まで"
   actions:
     - theme: brand
-      text: Wikiについて
+      text: このサイトについて
       link: /about
 
     - theme: alt
       text: GitHub
-      link: https://github.com/rd070672/antimeron
+      link: https://github.com/rd070672/bussei-wiki
 
 features:
   - title: 理論・計算

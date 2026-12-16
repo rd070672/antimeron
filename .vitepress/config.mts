@@ -3,19 +3,22 @@ import { defineConfig } from 'vitepress'
 import { mathRendering } from './math-cache.mjs'
 import { readCatalog } from './theme/catalog.mjs'
 
-const siteName = 'materia.wiki'
+const siteName = 'Bussei.wiki'
+const siteOrigin = 'https://bussei.wiki'
 const catalog = readCatalog(new URL('../src/index.md', import.meta.url))
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
 
-  base: '/antimeron/',
+  base: '/',
+  lang: 'ja-JP',
+  sitemap: { hostname: siteOrigin },
   srcDir: 'src',
   // 小分類を移動しても記事 ID と公開 URL は「分野/ファイル名」のままにする。
   rewrites: catalog.rewrites,
   buildConcurrency: 8,
   title: siteName,
-  description: "材料科学と物理の基礎を理論・計算・実験・データ解析の視点から紹介する Wiki です。",
+  description: "材料科学と物性物理の基礎から、理論・計算・実験・データ解析の手法と応用までを解説します。",
 
   lastUpdated: {text: '最終更新', formatOptions: {dateStyle: 'short', timeStyle: 'medium'}},
 
@@ -28,6 +31,17 @@ export default defineConfig({
     }
   },
 
+  // page には小分類のフォルダ名を除いた公開用のパスが渡される。
+  transformHead({ page }) {
+    if (page === '404.md') return []
+    const path = page === 'index.md' ? '/' : '/' + page.replace(/\.md$/, '')
+    const url = new URL(path, siteOrigin).href
+    return [
+      ['link', { rel: 'canonical', href: url }],
+      ['meta', { property: 'og:url', content: url }]
+    ]
+  },
+
   head: [
 
     ['script', {}, `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -37,9 +51,9 @@ export default defineConfig({
       })(window,document,'script','dataLayer','GTM-P94M7K39');`
     ],
 
-    ["link", { rel: "icon", type: "image/png", href: "/antimeron/images/favicon.png?v=6d335f78" }],
+    ["link", { rel: "icon", type: "image/png", href: "/images/favicon.png?v=6d335f78" }],
 
-    ["meta", { property: "og:image", content: "https://rd070672.github.io/antimeron/images/crystal.jpg" }],
+    ["meta", { property: "og:image", content: siteOrigin + '/images/crystal.jpg' }],
     ["meta", { property: "og:site_name", content: siteName }],
   ],
 
@@ -78,13 +92,13 @@ export default defineConfig({
     sidebar: [
       ...catalog.sidebar,
       { text: 'ホーム', link: '/' },
-      { text: 'Wikiについて', link: '/about' },
+      { text: 'このサイトについて', link: '/about' },
       { text: '更新履歴', link: '/changelog' },
     ],
 
     socialLinks: [
       { icon: 'x', link: 'https://x.com/antimeron' },
-      { icon: 'github', link: 'https://github.com/rd070672/antimeron' }
+      { icon: 'github', link: 'https://github.com/rd070672/bussei-wiki' }
     ],
 
     footer: {

@@ -12,7 +12,6 @@ const previewCount = 12
 const expanded = ref(false)
 const section = ref<HTMLElement>()
 const filtered = computed(() => articles.value.filter(a => !selected.value || selected.value === a.field))
-const remaining = computed(() => filtered.value.length - previewCount)
 const visible = computed(() => expanded.value ? filtered.value : filtered.value.slice(0, previewCount))
 watch(selected, () => { expanded.value = false })
 
@@ -71,9 +70,9 @@ function formatDate(date: string) {
       このカテゴリの最近の記事はありません。
       <a :href="withBase(fieldLink)">{{ selected }}の目次を見る</a>
     </p>
-    <button v-if="remaining > 0" type="button" class="toggle"
+    <button v-if="filtered.length > previewCount" type="button" class="toggle"
       :aria-expanded="expanded" @click="toggleArticles">
-      {{ expanded ? '折りたたむ' : 'もっと見る（残り' + remaining + '件）' }}
+      {{ expanded ? '折りたたむ' : 'もっと見る' }}
     </button>
     <div class="history"><a :href="withBase('/changelog')">更新履歴を見る</a></div>
   </section>

@@ -1,7 +1,7 @@
 # 深層学習の基礎と概念 (Bishop, 2024)
 **Deep Learning: Foundations and Concepts（Bishop & Bishop, データサイエンス技術文書, 2024）**
 
-本Wikiは、Bishop & Bishop による Deep Learning: Foundations and Concepts の章立てに沿って、深層学習を「確率・最適化・表現・分布」の観点から一貫した体系として整理するものである。予測と生成、推定とサンプリング、アーキテクチャと学習則の接続を、数式骨格を中心にまとめる。
+本稿は、Bishop & Bishop による Deep Learning: Foundations and Concepts の章立てに沿って、深層学習を「確率・最適化・表現・分布」の観点から一貫した体系として整理するものである。予測と生成、推定とサンプリング、アーキテクチャと学習則の接続を、数式骨格を中心にまとめる。
 
 ## 参考ドキュメント
 - BishopBook（公式サイト）  

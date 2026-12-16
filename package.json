@@ -1,4 +1,5 @@
 {
+  "name": "bussei-wiki",
   "devDependencies": {
     "markdown-it-mathjax3": "^4.3.2",
     "vitepress": "^1.6.3"

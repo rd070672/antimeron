@@ -336,4 +336,4 @@ NIST の [µMAG 標準問題第4問](https://www.ctcms.nist.gov/~rdm/std4/spec4.
 ## その他参考文献
 
 - C. Abert，[Micromagnetics and spintronics: models and numerical methods](https://doi.org/10.1140/epjb/e2019-90599-6)，Eur. Phys. J. B 92, 120（2019）。
-- 本Wikiの関連記事に[磁気ダンピングの発生メカニズム](./damping-mechanism)と[磁気光学カー効果顕微鏡による磁区観察](../exp/moke)がある。
+- このサイトの関連記事に[磁気ダンピングの発生メカニズム](./damping-mechanism)と[磁気光学カー効果顕微鏡による磁区観察](../exp/moke)がある。
