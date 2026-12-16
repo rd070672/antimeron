@@ -43,6 +43,11 @@ export default defineConfig({
   },
 
   head: [
+    ['script', {
+      async: '',
+      src: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7426633673243107',
+      crossorigin: 'anonymous'
+    }],
 
     ['script', {}, `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
       new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -102,6 +107,7 @@ export default defineConfig({
     ],
 
     footer: {
+      message: '<a href="/privacy">プライバシーポリシー</a>',
       copyright: '© 2026 - ' + siteName,
     },
   },

@@ -397,3 +397,14 @@ html:not(.dark) {
   --vp-home-hero-name-color: #fff;
   --vp-home-hero-name-background: none;
 }
+
+/* サイドバーのある記事でも、共通フッターからプライバシーポリシーを開けるようにする。 */
+.Layout .VPFooter.has-sidebar {
+  display: block;
+}
+
+@media (min-width: 960px) {
+  .Layout .VPFooter.has-sidebar {
+    margin-left: var(--vp-sidebar-width);
+  }
+}
