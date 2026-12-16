@@ -12,7 +12,7 @@ const active = computed(() => saved.value.has(props.link))
 <template>
   <div class="article-favorite">
     <FavoriteButton :active="active" @click="setFavorite(link, !active)" />
-    <a v-if="active" :href="withBase('/favorites')">一覧を見る</a>
+    <a v-if="active" :href="withBase('/favorites')">お気に入りを見る</a>
     <span v-if="error" role="alert">{{ error }}</span>
   </div>
 </template>
@@ -22,8 +22,13 @@ const active = computed(() => saved.value.has(props.link))
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px 14px;
+  gap: 8px 12px;
   margin: 16px 0;
   font-size: 14px;
 }
+.article-favorite a {
+  color: #007580;
+  font-weight: 600;
+}
+:global(.dark .article-favorite a) { color: #61dbe8; }
 </style>
