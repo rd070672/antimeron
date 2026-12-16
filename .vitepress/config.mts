@@ -5,6 +5,7 @@ import { readCatalog } from './theme/catalog.mjs'
 
 const siteName = 'Bussei.wiki'
 const siteOrigin = 'https://bussei.wiki'
+const math = mathRendering()
 const catalog = readCatalog(new URL('../src/index.md', import.meta.url))
 
 // https://vitepress.dev/reference/site-config
@@ -23,11 +24,28 @@ export default defineConfig({
   lastUpdated: {text: '最終更新', formatOptions: {dateStyle: 'short', timeStyle: 'medium'}},
 
   cleanUrls: true,
-  ...mathRendering(),
+  ...math,
+  markdown: {
+    ...math.markdown,
+    preConfig(md) {
+      // 各記事の最初の大見出しの直後に一度だけ挿入する。
+      md.core.ruler.after('block', 'article-favorite', state => {
+        const id = catalog.rewrites(state.env.relativePath ?? '').replace(/\.md$/, '')
+        const article = catalog.articles.get(id)
+        if (!article) return
+        const heading = state.tokens.findIndex(t => t.type === 'heading_close' && t.tag === 'h1')
+        const button = new state.Token('html_block', '', 0)
+        button.content = '<ArticleFavorite link="' + article.link + '" />\n'
+        state.tokens.splice(heading + 1, 0, button)
+      })
+    }
+  },
   transformPageData({ relativePath, frontmatter }) {
     if (relativePath === 'index.md') {
       frontmatter.recent = catalog.recent(frontmatter.recent)
       frontmatter.fields = catalog.nav
+    } else if (relativePath === 'favorites.md') {
+      frontmatter.articles = Array.from(catalog.articles.values())
     }
   },
 
@@ -90,6 +108,7 @@ export default defineConfig({
       { text: 'ホーム', link: '/' },
       { text: '最近の記事', link: '/#最近の記事' },
       { text: '分野別記事', items: catalog.nav },
+      { text: '♡ お気に入り', link: '/favorites' },
       { text: 'bussei.jp', link: 'https://bussei.jp/' },
       {
         text: 'その他',

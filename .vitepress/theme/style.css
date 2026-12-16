@@ -229,8 +229,8 @@
   }
 }
 
-/* タブレットでは検索をアイコンにして、分野名の横幅を確保する。 */
-@media (min-width: 768px) and (max-width: 1099px) {
+/* サイドバーとお気に入りが並ぶ幅では、検索をアイコンで表示する。 */
+@media (min-width: 768px) and (max-width: 1199px) {
   .VPNavBar .DocSearch-Button .DocSearch-Button-Placeholder,
   .VPNavBar .DocSearch-Button .DocSearch-Button-Keys {
     display: none;
@@ -245,7 +245,11 @@
   }
 }
 
-@media (min-width: 768px) and (max-width: 859px) {
+@media (min-width: 768px) and (max-width: 1019px) {
+  .VPNavBar .VPNavBarSearch {
+    padding-left: 12px;
+  }
+
   .VPNavBar .VPNavBarMenuLink,
   .VPNavBar .VPNavBarMenu .VPFlyout > .button {
     padding-inline: 5px;
@@ -260,6 +264,13 @@
 /* 見出しの文字サイズに合わせて上に1行分の余白をとる。 */
 .VPHero.VPHomeHero .heading .text {
   padding-top: 1lh;
+}
+
+/* 狭い画面でも「このサイトについて」と「お気に入り」を隣に置く。 */
+@media (max-width: 419px) {
+  .VPHomeHero .actions .VPButton {
+    padding-inline: 10px;
+  }
 }
 
 /* 紹介文の長い行は全角19文字。狭い画面で末尾だけが折り返さないようにする。 */

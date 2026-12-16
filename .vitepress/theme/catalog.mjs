@@ -76,6 +76,7 @@ export function readCatalog(file) {
   elements.items.sort((a, b) => (parseInt(a.text) || 0) - (parseInt(b.text) || 0))
   return {
     recent,
+    articles: labels,
     rewrites: articleRoutes(file, labels),
     nav: sections.map(({ text, anchor }) => ({ text, link: '/#' + anchor })),
     sidebar: sections.map(({ text, items }) => ({ text, collapsed: true, items }))
