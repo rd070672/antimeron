@@ -10,6 +10,8 @@ export default defineConfig({
 
   base: '/antimeron/',
   srcDir: 'src',
+  // 小分類を移動しても記事 ID と公開 URL は「分野/ファイル名」のままにする。
+  rewrites: catalog.rewrites,
   buildConcurrency: 8,
   title: "antimeron.wiki",
   description: "材料科学と物理の基礎を理論・計算・実験・データ解析の視点から紹介する Wiki です。",

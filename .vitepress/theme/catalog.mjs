@@ -1,4 +1,28 @@
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
+import { dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+// 目次・検索・相互リンクには小分類を含めない。上書きや掲載漏れはビルド前に検出する。
+function articleRoutes(index, labels) {
+  const root = dirname(index instanceof URL ? fileURLToPath(index) : index)
+  const routes = new Map()
+  const ids = new Set()
+  for (const entry of readdirSync(root, { recursive: true })) {
+    const path = entry.replaceAll('\\', '/')
+    if (!path.endsWith('.md') || !path.includes('/') || path.startsWith('public/')) continue
+    const match = path.match(/^([^/]+)\/[^/]+\/([^/]+)\.md$/)
+    if (!match) throw new Error('小分類フォルダに記事を保存してください: ' + path)
+    const id = match[1] + '/' + match[2]
+    if (ids.has(id)) throw new Error('記事IDの重複: ' + id)
+    if (!labels.has(id)) throw new Error('分野別記事に未登録: ' + path)
+    ids.add(id)
+    routes.set(path, id + '.md')
+  }
+  for (const id of labels.keys()) {
+    if (!ids.has(id)) throw new Error('原稿がありません: ' + id)
+  }
+  return path => routes.get(path) ?? path
+}
 
 // 分野別目次をサイドバーの原本にする。コメント内のリンクは分類に含めない。
 export function readCatalog(file) {
@@ -52,6 +76,7 @@ export function readCatalog(file) {
   elements.items.sort((a, b) => (parseInt(a.text) || 0) - (parseInt(b.text) || 0))
   return {
     recent,
+    rewrites: articleRoutes(file, labels),
     nav: sections.map(({ text, anchor }) => ({ text, link: '/#' + anchor })),
     sidebar: sections.map(({ text, items }) => ({ text, collapsed: true, items }))
   }

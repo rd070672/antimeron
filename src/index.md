@@ -3,6 +3,7 @@
 layout: home
 
 recent:
+  exp/j-parc: "2026-12-16"
   other/nobel2026-chem: "2026-12-16"
   other/nobel2026-phys: "2026-12-16"
   exp/magnetic-torque: "2026-12-14"
@@ -14,7 +15,6 @@ recent:
   data/neural-entropy: "2026-03-03"
   other/industry5: "2026-03-03"
   other/student-movement: "2026-03-03"
-  other/university-corporation: "2026-03-03"
 
 hero:
   text: "antimeron"
@@ -420,7 +420,14 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 </details>
 
 <details>
-<summary id="中性子散乱">中性子散乱</summary>
+<summary id="大型研究施設">大型研究施設</summary>
+
+- [大強度陽子加速器施設J-PARC](exp/j-parc)
+
+</details>
+
+<details id="中性子散乱">
+<summary id="中性子科学">中性子科学</summary>
 
 - [中性子ビームの基本](exp/neutron)
 - [中性子回折・小角中性子散乱の基礎と応用](exp/neutron-diff-scat)
@@ -532,8 +539,8 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 
 </details>
 
-<details>
-<summary id="生成-ai">言語モデルと生成AI</summary>
+<details id="生成-ai">
+<summary id="生成AI">言語モデルと生成AI</summary>
 
 - [Transformer](data/transformer)
 - [PHOTON](data/photon)
