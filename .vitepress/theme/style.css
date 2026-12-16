@@ -303,9 +303,44 @@
   }
 }
 
-.home-hero-background {
+.home-hero-background,
+.article-page .VPContent::before {
   background-image: url("./images/crystal.jpg"); /* https://www.photo-ac.com/main/detail/27752540 */
   background-size: cover;
+}
+
+/* 本文の背後に画像だけを固定し、印刷時には表示しない。 */
+@media screen {
+  .article-page .VPContent {
+    isolation: isolate;
+  }
+
+  .article-page .VPContent::before {
+    content: "";
+    position: fixed;
+    inset: var(--vp-nav-height) 0 0;
+    z-index: -1;
+    pointer-events: none;
+    background-position: center 80%;
+    opacity: 0.04;
+  }
+
+  .dark .article-page .VPContent::before {
+    opacity: 0.08;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .article-page .VPContent::before {
+    opacity: 0.02;
+  }
+
+  .dark .article-page .VPContent::before {
+    opacity: 0.04;
+  }
+}
+
+.home-hero-background {
   background-position: left 80%;
   padding-bottom: 48px;
   margin-bottom: -48px;
