@@ -121,6 +121,16 @@
   --docsearch-primary-color: var(--vp-c-brand-1) !important;
 }
 
+/* 「Wikiについて」と「最近の記事」の下線は同じアクセント色を使う。 */
+.VPHomeHero {
+  --vp-button-brand-bg: var(--vp-c-brand-1);
+  --vp-button-brand-text: var(--vp-c-bg);
+  --vp-button-brand-hover-bg: color-mix(in srgb, var(--vp-c-brand-1) 90%, var(--vp-c-text-1));
+  --vp-button-brand-hover-text: var(--vp-c-bg);
+  --vp-button-brand-active-bg: color-mix(in srgb, var(--vp-c-brand-1) 80%, var(--vp-c-text-1));
+  --vp-button-brand-active-text: var(--vp-c-bg);
+}
+
 /* トップページの検索と目次 */
 .VPNavBar.home.top:not(.screen-open) .DocSearch-Button {
   background-color: var(--vp-c-bg-soft);

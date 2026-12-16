@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { useData, withBase } from 'vitepress'
 
 type Article = { date: string; text: string; link: string; field: string }
@@ -8,7 +8,25 @@ const { frontmatter } = useData()
 const articles = computed<Article[]>(() => frontmatter.value.recent)
 const fields = computed<Field[]>(() => frontmatter.value.fields)
 const selected = ref('')
-const visible = computed(() => articles.value.filter(a => !selected.value || selected.value === a.field))
+const previewCount = 12
+const expanded = ref(false)
+const section = ref<HTMLElement>()
+const filtered = computed(() => articles.value.filter(a => !selected.value || selected.value === a.field))
+const remaining = computed(() => filtered.value.length - previewCount)
+const visible = computed(() => expanded.value ? filtered.value : filtered.value.slice(0, previewCount))
+watch(selected, () => { expanded.value = false })
+
+async function toggleArticles(event: MouseEvent) {
+  const button = event.currentTarget as HTMLButtonElement
+  expanded.value = !expanded.value
+  await nextTick()
+  if (expanded.value) {
+    section.value?.querySelectorAll<HTMLAnchorElement>('.day li a')[previewCount]?.focus({ preventScroll: true })
+  } else {
+    button.scrollIntoView({ block: 'nearest' })
+  }
+}
+
 const groups = computed(() => {
   const days = new Map<string, Article[]>()
   for (const article of visible.value) {
@@ -25,7 +43,7 @@ function formatDate(date: string) {
 </script>
 
 <template>
-  <section class="recent" aria-labelledby="最近の記事">
+  <section ref="section" class="recent" aria-labelledby="最近の記事">
     <div id="新着記事" class="recent-header">
       <h2 id="最近の記事">最近の記事</h2>
       <label class="filter">
@@ -53,6 +71,10 @@ function formatDate(date: string) {
       このカテゴリの最近の記事はありません。
       <a :href="withBase(fieldLink)">{{ selected }}の目次を見る</a>
     </p>
+    <button v-if="remaining > 0" type="button" class="toggle"
+      :aria-expanded="expanded" @click="toggleArticles">
+      {{ expanded ? '折りたたむ' : 'もっと見る（残り' + remaining + '件）' }}
+    </button>
     <div class="history"><a :href="withBase('/changelog')">更新履歴を見る</a></div>
   </section>
 </template>
@@ -148,23 +170,47 @@ function formatDate(date: string) {
   text-underline-offset: 4px;
 }
 .badge {
-  --ink: var(--vp-c-brand-1);
   justify-self: start;
   padding: 2px 9px;
   border-radius: 5px;
-  background: color-mix(in srgb, var(--ink) 11%, transparent);
-  color: var(--ink);
+  background: color-mix(in srgb, var(--vp-c-text-1) 8%, var(--vp-c-bg));
+  color: color-mix(in srgb, var(--vp-c-text-1) 80%, var(--vp-c-bg));
   font-size: 13px;
   font-weight: 600;
   line-height: 22px;
   white-space: nowrap;
 }
-.badge[data-field="実験"] { --ink: var(--vp-c-green-1); }
-.badge[data-field="データサイエンス"] { --ink: var(--vp-c-purple-1); }
-.badge[data-field="情報基盤"], .badge[data-field="その他"] { --ink: var(--vp-c-text-2); }
-.badge[data-field="基礎・講義資料"], .badge[data-field="ノーベル賞"] { --ink: var(--vp-c-yellow-1); }
-.badge:hover, .badge[aria-pressed="true"] { box-shadow: inset 0 0 0 1px currentColor; }
+.badge:hover, .badge:focus-visible {
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+.badge[aria-pressed="true"] {
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-bg);
+}
 .recent :is(button, select, a):focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px auto 0;
+  padding: 8px 22px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 20px;
+  color: var(--vp-c-brand-1);
+  font-size: 14px;
+  font-weight: 600;
+}
+.toggle:hover { background: var(--vp-c-brand-soft); }
+.toggle::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: translateY(-2px) rotate(45deg);
+}
+.toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
 .history {
   margin-top: 14px;
   text-align: right;
