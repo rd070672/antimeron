@@ -290,20 +290,24 @@
 }
 
 .home-hero-background {
-  background-image: url("./images/crystal.jpg"); /* https://www.photo-ac.com/main/detail/27752540 */
+  background-color: #02071b;
+  background-image:
+    linear-gradient(to bottom, rgba(1, 5, 22, .65), transparent 120px),
+    linear-gradient(to right, rgba(1, 5, 22, .58) 25%, transparent 62%),
+    url("./images/network-ring.png");
   background-size: cover;
-  background-position: left 80%;
+  background-position: left 30%;
   padding-bottom: 48px;
   margin-bottom: -48px;
 }
 
-.dark .home-hero-background::before{
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  content: ' ';
+@media (max-width: 959px) {
+  .home-hero-background {
+    background-image:
+      linear-gradient(to bottom, rgba(1, 5, 22, .75) 0, rgba(1, 5, 22, .60) 255px, transparent 445px),
+      url("./images/network-ring.png");
+    background-position: 58% center;
+  }
 }
 
 /* 横幅が1080px以上の時 */
