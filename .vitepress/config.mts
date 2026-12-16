@@ -44,7 +44,7 @@ export default defineConfig({
     if (relativePath === 'index.md') {
       frontmatter.recent = catalog.recent(frontmatter.recent)
       frontmatter.fields = catalog.nav
-    } else if (relativePath === 'favorites.md') {
+    } else if (relativePath === 'favorites.md' || relativePath === 'ranking.md') {
       frontmatter.articles = Array.from(catalog.articles.values())
     }
   },
@@ -109,6 +109,7 @@ export default defineConfig({
       { text: '最新記事', link: '/#最新記事' },
       { text: '分野別記事', items: catalog.nav },
       { text: '♡ お気に入り', link: '/favorites' },
+      { text: 'ランキング', link: '/ranking' },
       { text: 'bussei.jp', link: 'https://bussei.jp/' },
       {
         text: 'その他',

@@ -28,8 +28,10 @@ export function useFavorites(links: string[]) {
       if (save) localStorage.setItem(prefix + link, String(Date.now()))
       else localStorage.removeItem(prefix + link)
       refresh()
+      return !error.value
     } catch {
       error.value = 'お気に入りを変更できません。ブラウザの保存設定や空き容量をご確認ください。'
+      return false
     }
   }
 

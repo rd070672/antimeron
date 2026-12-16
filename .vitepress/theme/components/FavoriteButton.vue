@@ -1,12 +1,12 @@
 <script setup lang="ts">
-defineProps<{ active: boolean; articleTitle?: string }>()
+defineProps<{ active: boolean; count?: number | null; articleTitle?: string }>()
 </script>
 
 <template>
   <button
     type="button" class="favorite-button" :class="{ compact: articleTitle }"
     :aria-pressed="active"
-    :aria-label="articleTitle ? articleTitle + 'をお気に入りから外す' : 'いいね'"
+    :aria-label="articleTitle ? articleTitle + 'をお気に入りから外す' : 'いいね' + (count == null ? '' : ' ' + count + '件')"
     :title="active ? 'お気に入りから外す' : 'いいねしてお気に入りに追加'"
   >
     <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor"
@@ -14,7 +14,7 @@ defineProps<{ active: boolean; articleTitle?: string }>()
       <path d="M12 21 3.8 13C-2 7.1 6.5-.8 12 5.5 17.5-.8 26 7.1 20.2 13Z" />
     </svg>
     <template v-if="!articleTitle">
-      いいね <span aria-hidden="true">{{ active ? 1 : 0 }}</span>
+      いいね <span aria-hidden="true">{{ count?.toLocaleString('ja-JP') ?? '—' }}</span>
     </template>
   </button>
 </template>

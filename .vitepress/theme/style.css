@@ -229,8 +229,8 @@
   }
 }
 
-/* サイドバーとお気に入りが並ぶ幅では、検索をアイコンで表示する。 */
-@media (min-width: 768px) and (max-width: 1199px) {
+/* メニューが長くなる幅では検索をアイコンで表示する。 */
+@media (min-width: 768px) and (max-width: 1299px) {
   .VPNavBar .DocSearch-Button .DocSearch-Button-Placeholder,
   .VPNavBar .DocSearch-Button .DocSearch-Button-Keys {
     display: none;
@@ -245,7 +245,15 @@
   }
 }
 
-@media (min-width: 768px) and (max-width: 1019px) {
+@media (min-width: 768px) and (max-width: 859px),
+       (min-width: 960px) and (max-width: 1019px) {
+  .VPNavBar .content-body .appearance::before,
+  .VPNavBar .content-body .social-links::before { display: none; }
+  .VPNavBar .VPNavBarSocialLinks.social-links { margin-left: 6px; }
+  .VPNavBar .VPNavBarMenu .VPNavBarMenuLink { padding-inline: 4px; }
+}
+
+@media (min-width: 768px) and (max-width: 1099px) {
   .VPNavBar .VPNavBarSearch {
     padding-left: 12px;
   }
