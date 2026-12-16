@@ -3,6 +3,7 @@ import { defineConfig } from 'vitepress'
 import { mathRendering } from './math-cache.mjs'
 import { readCatalog } from './theme/catalog.mjs'
 
+const siteName = 'materia.wiki'
 const catalog = readCatalog(new URL('../src/index.md', import.meta.url))
 
 // https://vitepress.dev/reference/site-config
@@ -13,7 +14,7 @@ export default defineConfig({
   // 小分類を移動しても記事 ID と公開 URL は「分野/ファイル名」のままにする。
   rewrites: catalog.rewrites,
   buildConcurrency: 8,
-  title: "antimeron.wiki",
+  title: siteName,
   description: "材料科学と物理の基礎を理論・計算・実験・データ解析の視点から紹介する Wiki です。",
 
   lastUpdated: {text: '最終更新', formatOptions: {dateStyle: 'short', timeStyle: 'medium'}},
@@ -39,7 +40,7 @@ export default defineConfig({
     ["link", { rel: "icon", type: "image/png", href: "/antimeron/images/favicon.png?v=6d335f78" }],
 
     ["meta", { property: "og:image", content: "https://rd070672.github.io/antimeron/images/crystal.jpg" }],
-    ["meta", { property: "og:site_name", content: "antimeron" }],
+    ["meta", { property: "og:site_name", content: siteName }],
   ],
 
   // https://vitepress.dev/reference/default-theme-config
@@ -87,7 +88,7 @@ export default defineConfig({
     ],
 
     footer: {
-      copyright: '© 2026 - antimeron',
+      copyright: '© 2026 - ' + siteName,
     },
   },
 

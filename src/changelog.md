@@ -1,6 +1,7 @@
 # 更新履歴
 
 ### 2026-12-16
+- サイト名を materia.wiki に変更。
 - [大強度陽子加速器施設J-PARC](exp/j-parc) を公開。
 - [2026年ノーベル化学賞](other/nobel2026-chem) を公開。
 - [2026年ノーベル物理学賞](other/nobel2026-phys) を公開。
@@ -23,4 +24,4 @@
 
 ### 2025-11-19
 
-- antimeron Wiki を公開。
+- Wiki を公開。
