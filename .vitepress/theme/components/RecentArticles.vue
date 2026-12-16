@@ -25,11 +25,11 @@ function formatDate(date: string) {
 </script>
 
 <template>
-  <section class="recent" aria-labelledby="新着記事">
-    <div class="recent-header">
-      <h2 id="新着記事">新着記事<span aria-live="polite">（{{ visible.length }}件）</span></h2>
+  <section class="recent" aria-labelledby="最近の記事">
+    <div id="新着記事" class="recent-header">
+      <h2 id="最近の記事">最近の記事</h2>
       <label class="filter">
-        <select v-model="selected" aria-label="新着記事をカテゴリで絞り込む">
+        <select v-model="selected" aria-label="最近の記事をカテゴリで絞り込む">
           <option value="">すべてのカテゴリ</option>
           <option v-for="field in fields" :key="field.text" :value="field.text">{{ field.text }}</option>
         </select>
@@ -50,7 +50,7 @@ function formatDate(date: string) {
       </ul>
     </div>
     <p v-if="!visible.length && fieldLink" class="empty">
-      直近{{ articles.length }}件に該当する記事はありません。
+      このカテゴリの最近の記事はありません。
       <a :href="withBase(fieldLink)">{{ selected }}の目次を見る</a>
     </p>
     <div class="history"><a :href="withBase('/changelog')">更新履歴を見る</a></div>
@@ -77,6 +77,8 @@ function formatDate(date: string) {
   border: 0;
   font-size: 22px;
   line-height: 1.5;
+}
+.recent-header, .recent h2 {
   scroll-margin-top: 90px;
 }
 .filter {

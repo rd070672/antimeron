@@ -60,14 +60,14 @@ export default defineConfig({
       }
     },
     returnToTopLabel: 'ページ上部へ',
-    sidebarMenuLabel: '分野別目次',
+    sidebarMenuLabel: '分野別記事',
     outline: { label: 'この記事の目次' },
     docFooter: { prev: '前の記事', next: '次の記事' },
 
     nav: [
       { text: 'ホーム', link: '/' },
-      ...catalog.nav.slice(0, 3),
-      { text: '分野別目次', items: catalog.nav.slice(3) },
+      { text: '最近の記事', link: '/#最近の記事' },
+      { text: '分野別記事', items: catalog.nav },
       { text: 'このサイトについて', link: '/about' },
       { text: '更新履歴', link: '/changelog' },
     ],
