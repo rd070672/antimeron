@@ -69,8 +69,7 @@ defineEmits<{
   position: absolute;
   width: 16px;
   height: 2px;
-  /* background-color: var(--vp-c-text-1); */
-  background-color: #f0f0ec;
+  background-color: currentColor;
   transition: top .25s, background-color .5s, transform .25s;
 }
 

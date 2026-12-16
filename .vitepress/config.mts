@@ -90,8 +90,15 @@ export default defineConfig({
       { text: 'ホーム', link: '/' },
       { text: '最近の記事', link: '/#最近の記事' },
       { text: '分野別記事', items: catalog.nav },
-      { text: 'このサイトについて', link: '/about' },
-      { text: '更新履歴', link: '/changelog' },
+      { text: 'bussei.jp', link: 'https://bussei.jp/' },
+      {
+        text: 'その他',
+        items: [
+          { text: 'このサイトについて', link: '/about' },
+          { text: '変更履歴', link: '/changelog' },
+          { text: 'プライバシーポリシー', link: '/privacy' },
+        ],
+      },
     ],
 
     sidebar: [

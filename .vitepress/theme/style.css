@@ -198,9 +198,36 @@
   }
 }
 
-/**
- * Hero Area
- * -------------------------------------------------------------------------- */
+/* PCでは末尾の「その他」を三点で示し、読み上げとモバイルには項目名を残す。 */
+.VPNavBarMenu .VPNavBarMenuGroup:last-child .button .text {
+  font-size: 0;
+}
+
+.VPNavBarMenu .VPNavBarMenuGroup:last-child .button .text-icon {
+  display: none;
+}
+
+.VPNavBarMenu .VPNavBarMenuGroup:last-child .button .text::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  margin-inline: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: -7px 0, 7px 0;
+}
+
+/* タブレットでは標準の三点メニューと重複しないよう、表示切替とSNSを直接表示する。 */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .VPNavBar .VPNavBarExtra {
+    display: none;
+  }
+
+  .VPNavBar :is(.VPNavBarAppearance, .VPNavBarSocialLinks) {
+    display: flex;
+    align-items: center;
+  }
+}
 
 /* タブレットでは検索をアイコンにして、分野名の横幅を確保する。 */
 @media (min-width: 768px) and (max-width: 1099px) {
@@ -225,6 +252,10 @@
     font-size: 13px;
   }
 }
+
+/**
+ * Hero Area
+ * -------------------------------------------------------------------------- */
 
 /* 見出しの文字サイズに合わせて上に1行分の余白をとる。 */
 .VPHero.VPHomeHero .heading .text {
@@ -337,8 +368,8 @@
   /* font-weight: bold; */
 }
 
-/* 横幅が1080px未満の時 */
-@media (min-width: 1280px) {
+/* ヘッダーに並ぶSNSアイコンも他の項目と同じ色にする。 */
+@media (min-width: 768px) {
   .VPNavBar.home.top .VPSocialLinks .VPNavBarSocialLinks .social-links,
   .VPNavBar.home.top .VPSocialLink {
     color: var(--vp-c-gray-2);
