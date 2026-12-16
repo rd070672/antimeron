@@ -724,7 +724,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 <summary id="ノーベル物理学賞">物理学賞</summary>
 
 - [2025年　巨視的量子トンネル効果](other/nobel2025-phys)
-- [2026年ノーベル物理学賞](other/nobel2026-phys)
+- [2026年　高エネルギーニュートリノの発見](other/nobel2026-phys)
 - [2024年　人工ニューラルネットワーク](other/nobel2024-phys)
 
 </details>
@@ -733,7 +733,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 <summary id="ノーベル化学賞">化学賞</summary>
 
 - [2025年　金属有機構造体（MOF）](other/nobel2025-chem)
-- [2026年ノーベル化学賞](other/nobel2026-chem)
+- [2026年　不斉有機合成における非線形効果と自己触媒作用の発見](other/nobel2026-chem)
 - [2024年　タンパク質の設計と構造予測](other/nobel2024-chem)
 
 </details>
