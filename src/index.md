@@ -3,6 +3,8 @@
 layout: home
 
 recent:
+  data/materials-informatics: "2026-12-17"
+  data/materials-informatics-frontiers: "2026-12-17"
   sys/auto-posting: "2026-12-17"
   sys/github-pages-ads: "2026-12-17"
   sys/website-domain: "2026-12-17"
@@ -13,7 +15,6 @@ recent:
   data/ml-potential-basis: "2026-12-14"
   data/fracture-mechanics: "2026-12-14"
   data/kalman-filter: "2026-12-14"
-  data/materials-informatics: "2026-06-02"
   data/analysis: "2026-06-02"
   data/neural-entropy: "2026-03-03"
   other/industry5: "2026-03-03"
@@ -32,7 +33,6 @@ recent:
   data/transformer: "2026-03-03"
   calc/thermodynamics-calc: "2026-03-03"
   sys/mcp-2: "2026-03-03"
-  exp/specific-heat: "2026-03-03"
 
 hero:
   text: "Bussei.wiki"
@@ -574,7 +574,8 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 <details>
 <summary id="マテリアルズ・インフォマティクス">マテリアルズ・インフォマティクス</summary>
 
-- [マテリアルズ・インフォマティクスの基礎と最前線](data/materials-informatics)
+- [マテリアルズ・インフォマティクスの基礎](data/materials-informatics)
+- [マテリアルズ・インフォマティクスの最前線](data/materials-informatics-frontiers)
 - [AI for Science（AI4S）](data/info-ai4science)
 - [マテリアルズ・インフォマティクスの動向と将来展望](data/info)
 - [材料インフォマティクスの研究手順と応用例](data/info-materials)
