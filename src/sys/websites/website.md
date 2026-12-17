@@ -127,7 +127,7 @@ GitHubにログインしていないブラウザでも公開URLを開く。タ�
 - サンプルの氏名、写真、所属、連絡先を調べる。ページの本文だけでなく、ブラウザのタブや検索結果に使われるタイトルも確認する。
 - 公開方法を配布元の説明と照合する。テーマに専用の公開処理が含まれていれば、第2節のブランチ設定をそのまま適用できるとは限らない。
 
-個人サイトをひな型にする場合は、元の所有者の計測・広告コードも確認する。別記事「[AdSenseとAmazonアソシエイトの導入](/sys/github-pages-ads#_3-全ページに一度だけ入れる)」の第3節にあるように、共通設定に追加したコードが全ページに反映される。研究室で使わない設定は公開前に外しておく。
+個人サイトをひな型にする場合は、元の所有者の計測・広告コードも確認する。関連記事「[AdSenseとAmazonアソシエイトの導入](/sys/github-pages-ads#_3-全ページに一度だけ入れる)」の第3節にあるように、共通設定に追加したコードが全ページに反映される。研究室で使わない設定は公開前に外しておく。
 
 ## 4. HTMLとCSSを調整する {#_4-html-cssのカスタマイズ要点}
 
@@ -197,15 +197,7 @@ GitHubにログインしていないブラウザでも公開URLを開く。タ�
 | `main` と `/docs` | `docs/index.html` | リポジトリ直下のファイルだけ変更した |
 | GitHub Actions | 配信するフォルダー直下の `index.html` | 生成したHTMLの親フォルダーを渡した |
 
-<aside class="article-reference">
-
-別記事
-
-[VitePressで研究室Wikiを構築](/sys/website-wiki#_5-github-pagesへのデプロイ-github-actions方式)
-
-MarkdownからHTMLを作る場合は、第5節の例で、ビルドの出力先とGitHub Pagesに渡すフォルダーを照合できる。
-
-</aside>
+MarkdownをHTMLに変換する場合は、[VitePressの公開設定](/sys/website-wiki#_5-github-pagesへのデプロイ-github-actions方式)でビルドの出力先とGitHub Pagesに渡すフォルダーを照合する。
 
 ### 6.2 独自ドメインとHTTPS
 
@@ -213,7 +205,7 @@ MarkdownからHTMLを作る場合は、第5節の例で、ビルドの出力先�
 
 <aside class="article-reference">
 
-別記事
+関連記事
 
 [独自ドメインの取得とDNS設定](/sys/website-domain#_4-githubでドメインを確認する)
 
@@ -244,7 +236,7 @@ MarkdownからHTMLを作る場合は、第5節の例で、ビルドの出力先�
 
 <aside class="article-reference">
 
-別記事
+関連記事
 
 [GA4とGTMによるアクセス解析](/sys/access-analysis#_7-2-レポートの見方)
 
@@ -254,15 +246,7 @@ MarkdownからHTMLを作る場合は、第5節の例で、ビルドの出力先�
 
 引き継ぎ用のREADMEには、編集するファイル、公開結果を確かめるURL、ドメイン更新の担当者を記録する。パスワードや認証情報は書き込まない。
 
-<aside class="article-reference">
-
-別記事
-
-[記事の自動投稿と公開前の検証](/sys/auto-posting#verify)
-
-執筆から公開までを自動化する場合は、GitHubに送った版と読者に届いた版を照合する。第10節ではBussei.wikiでの確認方法を紹介する。
-
-</aside>
+GitHub Actionsで公開する場合は、引き継ぎの際に担当者と一緒に更新を試す。変更が反映されないときは、[Wikiの更新が反映されないときの確認表](/sys/website-wiki#_8-留意点)に沿って、ビルドと公開のどの段階で更新が止まったかを調べる。
 
 ## まとめと展望
 

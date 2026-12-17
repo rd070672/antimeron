@@ -1,54 +1,35 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed } from 'vue'
 import { useData } from 'vitepress'
 
 const { frontmatter, page } = useData()
 const enabled = computed(() =>
   page.value.relativePath === 'index.md' || frontmatter.value.pageClass === 'article-page'
 )
-const scrollable = ref(false)
-const goUp = ref(false)
-const label = computed(() => goUp.value ? 'ページの先頭へ' : 'ページの末尾へ')
-let observer: ResizeObserver
+const controls = [
+  { direction: 'up', label: 'ページの先頭へ' },
+  { direction: 'down', label: 'ページの末尾へ' }
+] as const
 
-function update() {
-  const distance = document.documentElement.scrollHeight - window.innerHeight
-  scrollable.value = distance > 1
-  // 短いページでも末尾では必ず上向きにする。
-  goUp.value = window.scrollY >= Math.min(160, distance / 2)
-}
-
-function jump() {
+function jump(direction: 'up' | 'down') {
   window.scrollTo({
-    top: goUp.value ? 0 : document.documentElement.scrollHeight,
+    top: direction === 'up' ? 0 : document.documentElement.scrollHeight,
     behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
   })
 }
-
-onMounted(() => {
-  update()
-  window.addEventListener('scroll', update, { passive: true })
-  window.addEventListener('resize', update)
-  observer = new ResizeObserver(update)
-  observer.observe(document.body)
-})
-watch(() => page.value.relativePath, update, { flush: 'post' })
-onUnmounted(() => {
-  observer.disconnect()
-  window.removeEventListener('scroll', update)
-  window.removeEventListener('resize', update)
-})
 </script>
 
 <template>
-  <button v-if="enabled && scrollable" type="button" class="page-scroll"
-    :aria-label="label" :title="label" @click="jump">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
-      :class="{ up: goUp }">
-      <path d="M12 4v16m-7-7 7 7 7-7" />
-    </svg>
-  </button>
+  <div v-if="enabled" class="page-scroll" role="group" aria-label="ページ内の移動">
+    <button v-for="{ direction, label } in controls" :key="direction" type="button"
+      :aria-label="label" :title="label" @click="jump(direction)">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+        :class="direction">
+        <path d="M12 4v16m-7-7 7 7 7-7" />
+      </svg>
+    </button>
+  </div>
 </template>
 
 <style scoped>
@@ -58,17 +39,28 @@ onUnmounted(() => {
   bottom: calc(20px + env(safe-area-inset-bottom));
   z-index: 10;
   display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--vp-c-brand-1);
-  color: var(--vp-c-bg);
-  box-shadow: var(--vp-shadow-2);
+  gap: 10px;
+  pointer-events: none;
 }
-.page-scroll:hover { background: var(--vp-c-brand-2); }
-.page-scroll:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
+.page-scroll button {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #3451b2;
+  color: #fff;
+  box-shadow: var(--vp-shadow-2);
+  pointer-events: auto;
+}
+.page-scroll button:hover { background: #3a5ccc; }
+.page-scroll button:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
 .up { transform: rotate(180deg); }
+@media (max-width: 639px) {
+  .page-scroll { right: calc(8px + env(safe-area-inset-right)); gap: 8px; }
+  .page-scroll button { width: 44px; height: 44px; }
+  .page-scroll svg { width: 24px; height: 24px; }
+}
 @media print {
   .page-scroll { display: none; }
 }

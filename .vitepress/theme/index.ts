@@ -11,10 +11,10 @@ export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
     app.component('ArticleFavorite', ArticleFavorite)
+    app.component('RelatedReading', RelatedReading)
   },
   Layout: () => h(DefaultTheme.Layout, null, {
     'layout-bottom': () => h(PageScroll),
-    'doc-before': () => h(RelatedReading),
     'doc-footer-before': () => h(RelatedBooks)
   })
 } satisfies Theme

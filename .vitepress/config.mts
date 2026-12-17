@@ -3,11 +3,13 @@ import { spawnSync } from 'node:child_process'
 import { defineConfig } from 'vitepress'
 import { mathRendering } from './math-cache.mjs'
 import { readCatalog } from './theme/catalog.mjs'
+import { relatedArticles } from './theme/related.mjs'
 
 const siteName = 'Bussei.wiki'
 const siteOrigin = 'https://bussei.wiki'
 const math = mathRendering()
 const catalog = readCatalog(new URL('../src/index.md', import.meta.url))
+const related = relatedArticles(catalog.sources, new URL('../src/', import.meta.url))
 
 // 小分類の導入前も含め、公開 URL ごとに最初に原稿が追加された日を拾う。
 function readWritingDates() {
@@ -64,6 +66,15 @@ export default defineConfig({
           return button
         }
         state.tokens.splice(heading + 1, 0, favoriteButton('top'))
+        // 冒頭の資料欄が h3 の旧稿や、資料欄のない講義録・周期表も対象。
+        const sections = state.tokens.flatMap((token, index) =>
+          token.type === 'heading_open' && token.level === 0 && index > heading ? [index] : [])
+        const refs = sections.slice(0, 2).find(i =>
+          /^(?:\d+\.\s*)?参考(?:にした)?(?:ドキュメント|リンク|文献)/.test(state.tokens[i + 1].content))
+        const start = sections.find(i => i > (refs ?? heading) && state.tokens[i].tag === 'h2')
+        const card = new state.Token('html_block', '', 0)
+        card.content = '<RelatedReading />\n'
+        state.tokens.splice(start ?? heading + 2, 0, card)
         state.tokens.push(favoriteButton('bottom'))
       })
     }
@@ -78,6 +89,7 @@ export default defineConfig({
       frontmatter.articles = Array.from(catalog.articles.values())
     } else if (article) {
       frontmatter.pageClass = 'article-page'
+      frontmatter.relatedReading = related.get(article.link.slice(1))
       frontmatter.writtenOn = writingDates.get(article.link)
       const share = new URL('https://x.com/intent/tweet')
       share.searchParams.set('text', page.title.replace(/\s*\{#[^}]+\}\s*$/, ''))

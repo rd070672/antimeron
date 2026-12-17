@@ -218,6 +218,18 @@ function Get-CheckedDraft([string]$body) {
 
 
 function Invoke-DraftReview([string]$body, [string]$output, [string]$previousIssues) {
+    # 通常査読でも、カードに使う最初の内部リンクは本文全体と照合する。
+    $link = [regex]::Match($body, '\]\((\.\.?/[^)]+)\)')
+    $cardReview = ''
+    if ($link.Success) {
+        $path = $link.Groups[1].Value
+        $target = if ($path.StartsWith('../')) { $path.Substring(3) } else { $id.Split('/')[0] + '/' + $path.Substring(2) }
+        $reference = $catalog | Where-Object Id -CEQ $target
+        $cardReview = "関連記事 $target と投稿候補を照合し、引用の誤り、条件不足、曖昧な表現を具体的に指摘する。参照先自体に訂正が必要なら該当箇所を notes に記す。"
+        if (!$Strict -or $target -notin $ids) {
+            $cardReview += [Environment]::NewLine + $reference.Text
+        }
+    }
     if ($Strict) {
         $audit = $brief + @"
 
@@ -226,6 +238,7 @@ function Invoke-DraftReview([string]$body, [string]$output, [string]$previousIss
 Web 検索を必ず実施。原稿の出典を原典で確認し、書誌、主張、式の符号・係数・単位と計算例を再検証。sources は確認できた文献の原稿中の URL そのもの。
 未確認・誤り・根拠の不足、不適切な記述、数式やリンクの不具合、埋め込みがあれば verified=false。notes に日本語で根拠と不備を具体的に記載。不確かな場合は不合格。
 $comparison
+$cardReview
 --- 投稿候補 ---
 $body
 "@
@@ -241,6 +254,7 @@ sources は実際に照合できた原稿中の出典URLをそのまま記載。
 notes は日本語で簡潔に。承認時は根拠を、修正が必要な場合は誤りと修正根拠をまとめて列挙し、任意の提案と区別する。
 --- 既存記事の抜粋 ---
 $comparison
+$cardReview
 --- 前回の指摘（対象原稿を優先して独立に判断） ---
 $previousIssues
 --- 投稿候補 ---
@@ -405,6 +419,7 @@ $titles
     }
     $rulesFile = Join-Path $root 'AGENTS.md'
     $rules = if (Test-Path -LiteralPath $rulesFile) { ([IO.File]::ReadAllText($rulesFile) -split '## 確認と公開')[0] }
+    $rules += [Environment]::NewLine + '新規記事の本文は6,000～10,000字が目安。参考資料の直後にはテーマが関連記事を1件表示する。本文で最初にリンクするサイト内記事には最も関連の深い記事を選び、その内容を正確に紹介する。カード自体は原稿に書かない。'
     $near = ($hits | Select-Object -First 10 -ExpandProperty Id) -join ', '
     $brief += [Environment]::NewLine + '関連する目次・小見出し抜粋' + [Environment]::NewLine
     foreach ($hit in ($hits | Select-Object -First 8)) {

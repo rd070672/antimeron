@@ -12,7 +12,7 @@
 
 ウェブサイトを開くときに入力する `https://bussei.wiki/sys/website` には、通信方式、ドメイン名、記事へのパスが含まれる。ムームードメインで取得するのはこのうち `bussei.wiki` の部分である。記事を一つ追加するたびにドメインを取得したり、DNSの設定を増やしたりする必要はない。
 
-ドメイン名と接続先を対応付ける仕組みをDNS（Domain Name System）という。ブラウザが `bussei.wiki` の接続先を調べると、DNSからGitHub PagesのIPアドレスが返る。GitHub Pagesは、アクセスされたドメイン名に対応するサイトから、指定したパスのページを返す。
+ドメイン名と接続先を対応付ける仕組みをDNS（Domain Name System）という。ブラウザが `bussei.wiki` の接続先を調べると、DNSからGitHub PagesのIPアドレスが返る。問い合わせに使うのはホスト名であり、記事のパス `/sys/website` は含めない。GitHub Pagesは、アクセスされたドメイン名に対応するサイトから、指定したパスのページを返す。
 
 | 管理するもの | Bussei.wikiで使う場所 | 設定する内容 |
 | --- | --- | --- |
@@ -40,15 +40,7 @@
 
 独自ドメインに切り替える前に、GitHubが用意したURLからトップページと記事を一つ開いておく。既定のURLでも開けない場合は、先に公開元を調べる。
 
-<aside class="article-reference">
-
-別記事
-
-[GitHub Pagesで研究室サイトを開設](/sys/website#_2-立ち上げ手順)
-
-第2節で最初のページを公開できる。すでに原稿がある場合は、第6節の表で、編集したファイルと公開元が合っているかを確認する。
-
-</aside>
+[公開元の設定](/sys/website#_2-立ち上げ手順)がブランチの場合は、選択したブランチとフォルダーに目的のファイルがあるかを調べる。GitHub Actionsの場合は、公開用に渡した成果物の直下に `index.html` があるかを確かめる。
 
 DNSの設定に使うのはホスト名である。例えば `https://USERNAME.github.io/lab-wiki/` なら、`www` の接続先に指定する値は `USERNAME.github.io` である。末尾の `/lab-wiki/` は記事を置くパスなので含めない。`USERNAME` は公開元のGitHubユーザー名または組織名に置き換える。
 
@@ -124,7 +116,17 @@ DNSが決めるのは接続先であり、ブラウザのアドレス欄を `www
 
 HTTPSでトップページを開けても、画像やCSSだけが読み込めないことがある。ブラウザの開発者ツールで、取得に失敗したファイルのURLに移行前のリポジトリ名が残っていないかを調べる。
 
-Bussei.wikiでは独自ドメインの直下に公開するため、`.vitepress/config.mts` で `base: '/'`、サイトマップには `sitemap: { hostname: 'https://bussei.wiki' }` を指定した。原稿・配布資料と公開URLの対応は、別記事「[VitePressで研究室Wikiを構築](/sys/website-wiki#_5-2-vitepressの-base-設定-重要)」の第5.2節にまとめた。
+Bussei.wikiでは独自ドメインの直下に公開するため、`.vitepress/config.mts` で `base: '/'`、サイトマップには `sitemap: { hostname: 'https://bussei.wiki' }` を指定した。
+
+<aside class="article-reference">
+
+関連記事
+
+[VitePressで研究室Wikiを構築](/sys/website-wiki#_5-2-vitepressの-base-設定-重要)
+
+第5.2節で、リポジトリ名を含むURLと独自ドメイン直下のURLを比較する。画像や配布資料を開けない場合は、公開先と `base` の組合せを確かめる。
+
+</aside>
 
 変更後は、トップページから記事に移動し、その記事を再読み込みする。画像も表示されれば、記事のURLを直接開いた読者にも同じ内容が届く。
 
@@ -149,15 +151,23 @@ Search Consoleでドメインを登録すると、GitHubでの確認とは別の
 
 <aside class="article-reference">
 
-別記事
+関連記事
 
 [GA4とGTMによるアクセス解析](/sys/access-analysis#_1-1-ga4-解析・集計の本体)
 
-Search Consoleでの検索結果の表示回数と、GA4が記録する記事の閲覧数は集計する場面が違う。第1.1節の表で目的に合う指標を選べる。
+Search Consoleでの検索結果の表示回数と、GA4が記録する記事の閲覧数は集計する場面が違う。第1.1節の表では検索結果のクリック数、訪問を開始したページ、記事の表示回数を区別している。
 
 </aside>
 
-広告掲載にはAdSenseでの確認も必要になる。別記事「[AdSenseとAmazonアソシエイトの導入](/sys/github-pages-ads#_2-adsenseにサイトを追加する)」の第2節では、DNSに追加したTXTレコードとは用途の異なる三つの確認方法を比較する。
+<aside class="article-reference">
+
+関連記事
+
+[AdSenseとAmazonアソシエイトの導入](/sys/github-pages-ads#_2-adsenseにサイトを追加する)
+
+第2節の表で、AdSenseコード、ads.txt、メタタグを置く場所を比較する。Search Console用のTXTレコードだけでは、AdSenseのサイト確認は完了しない。
+
+</aside>
 
 ## 9. 設定後にどこを調べるか
 
@@ -180,7 +190,15 @@ Resolve-DnsName -Name bussei.wiki -Type TXT
 | トップは開くが画像が消える | 画像のURLと `base` | 以前のリポジトリ名がパスに残っていないか |
 | サイトは開くがGoogleの確認が通らない | ルートのTXT | 発行された値が途中で切れていないか、別の名前に登録していないか |
 
-独自ドメインからサイトは開けるのに本文だけが古い場合は、DNSを変更する前に、別記事「[記事の自動投稿と公開前の検証](/sys/auto-posting#verify)」の第10節で公開された版を調べる。
+<aside class="article-reference">
+
+関連記事
+
+[VitePressで研究室Wikiを構築](/sys/website-wiki#_8-留意点)
+
+独自ドメインでサイトが開くのに本文が古いときは、第8節の表に沿って、変更を取り込んだコミットと直近の公開に成功したコミットを照合する。
+
+</aside>
 
 ## まとめと展望
 

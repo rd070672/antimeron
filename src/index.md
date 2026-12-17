@@ -3,12 +3,21 @@
 layout: home
 
 recent:
+  calc/wien2k: "2026-12-18"
+  calc/bloch: "2026-12-18"
+  data/free-energy-principle: "2026-12-18"
+  elem/15-p: "2026-12-18"
+  exp/softmag-rf-phys: "2026-12-18"
+  sys/good-code: "2026-12-18"
+  sys/python-for: "2026-12-18"
+  sys/access-analysis: "2026-12-18"
+  sys/github-pages-ads: "2026-12-18"
+  sys/website-domain: "2026-12-18"
+  sys/website-wiki: "2026-12-18"
+  sys/website: "2026-12-18"
   data/materials-informatics-frontiers: "2026-12-17"
   data/materials-informatics: "2026-12-17"
   sys/masamune: "2026-12-17"
-  sys/auto-posting: "2026-12-17"
-  sys/github-pages-ads: "2026-12-17"
-  sys/website-domain: "2026-12-17"
   exp/j-parc: "2026-12-16"
   other/nobel2026-chem: "2026-12-16"
   other/nobel2026-phys: "2026-12-16"
@@ -24,15 +33,6 @@ recent:
   exp/semiconductor-spintronics: "2026-03-03"
   other/lecture-large-scale-computing: "2026-03-03"
   exp/mcd-mld-dipole-sum-rule: "2026-03-03"
-  exp/osciloscope-measurement: "2026-03-03"
-  exp/b-h-analyzer: "2026-03-03"
-  exp/lcr-measurement: "2026-03-03"
-  exp/vna-measurement: "2026-03-03"
-  calc/ligand-field-theory: "2026-03-03"
-  data/linear-algebra-data-science: "2026-03-03"
-  data/photon: "2026-03-03"
-  data/transformer: "2026-03-03"
-  calc/thermodynamics-calc: "2026-03-03"
 
 hero:
   text: "Bussei.wiki"
@@ -663,7 +663,6 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 
 - [GitHub Pagesで研究室サイトを開設](sys/website)
 - [VitePressで研究室Wikiを構築](sys/website-wiki)
-- [記事の自動投稿と公開前の検証](sys/auto-posting)
 - [独自ドメインの取得とDNS設定](sys/website-domain)
 - [GA4とGTMによるアクセス解析](sys/access-analysis)
 - [AdSenseとAmazonアソシエイトの導入](sys/github-pages-ads)

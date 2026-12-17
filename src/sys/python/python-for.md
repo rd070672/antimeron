@@ -1,17 +1,17 @@
 # Python の for 文を速くする
 
-Python の for 文が遅く感じる場面の多くは、1 要素ずつ Python インタプリタが処理していることが原因である。速度を上げる本質は、ループ回数そのものを減らし、低レベル実装（NumPy / pandas / JIT など）へ「塊で渡す」ことである。
+Pythonのループで各要素を処理すると、演算そのものに加えて反復や型判定の時間がかかる。NumPyの配列演算とNumbaのコンパイルを例に、計算結果を保ちながら実行時間を短くする方法を比較する。
 
 ### 参考ドキュメント
 - Python 公式ドキュメント（日本語） timeit — 小さなコード断片の実行時間計測  
   https://docs.python.org/ja/3/library/timeit.html
 - Numba Documentation: Performance Tips  
-  https://numba.pydata.org/numba-doc/latest/user/performance-tips.html
+  https://numba.readthedocs.io/en/stable/user/performance-tips.html
 - Zenn: Numbaで科学技術計算を高速化する（日本語）  
   https://zenn.dev/keita69/articles/8c9cbbff122418
 
 ## 1. for 文が遅くなりやすい理由
-Python のループは、各反復でバイトコード実行、型判定、属性参照、関数呼び出し、例外処理の準備などのオーバーヘッドを背負う。要素数 N が大きいと、計算そのものよりオーバーヘッドが支配的になる。
+通常のCPythonで短い演算を繰り返すと、次の要素を取り出す処理や演算対象の型に応じた処理が反復ごとに必要になる。要素数を増やすと演算の時間も増えるため、高速化の余地は一要素あたりの処理内容によって異なる。
 
 簡略化した時間モデルを置く：
 
@@ -53,7 +53,7 @@ import timeit
 
 setup = """
 import numpy as np
-x = np.random.rand(1_000_000)
+x = np.random.default_rng(0).random(1_000_000)
 """
 
 stmt1 = "y = [v*v for v in x]"           # Python で回してしまう例（xはndarrayだが反復はPython）
@@ -63,7 +63,9 @@ print(timeit.timeit(stmt1, setup=setup, number=10))
 print(timeit.timeit(stmt2, setup=setup, number=10))
 ```
 
-- 重要なのは「同じ入力」「同じ回数」「複数回」である。
+同じ乱数シードで配列を作り、初期化を計測区間から外している。出力は各式を10回実行した合計秒数である。前者はリスト、後者は配列を返すため、後続処理に配列が必要なら変換時間を含めた比較も行う。
+
+- 同じ入力と反復回数で計測を複数回行う。
 - JIT（Numba）を使う場合は、初回コンパイルを除いて測る工夫がいる。
 
 ### 2.2 全体像の把握
@@ -185,9 +187,9 @@ for row in df.itertuples(index=False):
     pass
 ```
 
-## 6. ループを残して速くする：Numba（JIT）で C にする
+## 6. Numbaでループを機械語にコンパイルする {#_6-ループを残して速くする-numba-jit-で-c-にする}
 
-NumPy に落とせない独自ロジック（複雑な条件分岐、状態を持つ更新、DP、逐次更新など）は Numba が効きやすい。Python 構文の一部を機械語へ JIT コンパイルし、「ループだけ」高速化できる。
+分岐や逐次更新を含む計算は、ループを保ったまま高速化できる場合がある。[NumbaのJITコンパイル](https://numba.readthedocs.io/en/stable/user/5minguide.html)では、引数の型に応じて関数を機械語に変換する。初回呼び出しにはコンパイル時間が加わるため、一度だけ実行する場合の総時間と、同じ型で繰り返し実行するときの時間を分けて測る。
 
 ### 6.1 例：条件つき二乗和（Numba）
 
@@ -269,7 +271,7 @@ def relu_square_sum(double[:] x):
 
 ## 8. 並列化：スレッドかプロセスか（GIL を理解する）
 
-CPython では GIL のため、Python バイトコードを同時に実行できるスレッドは基本 1 つである。CPU 計算でスレッド並列を狙うなら、(1) NumPy のように内部で GIL を解放する処理を使う、(2) multiprocessing / ProcessPoolExecutor を使う、のどちらかが基本である。
+GILが有効なCPythonでは、同じインタプリタ内でPythonバイトコードを同時に実行できるスレッドは一つである。スレッドを使う場合は、対象の処理がGILを解放するかを確認する。複数のプロセスを使う場合はデータの受け渡しも計測に含める。CPython 3.13以降には[GILを無効化できるビルド](https://docs.python.org/ja/3/howto/free-threading-python.html)もあるため、性能を報告するときは実行環境を併記する。
 
 ### 8.1 I/O 処理は ThreadPoolExecutor が有効
 

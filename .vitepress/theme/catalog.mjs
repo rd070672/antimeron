@@ -21,7 +21,7 @@ function articleRoutes(index, labels) {
   for (const id of labels.keys()) {
     if (!ids.has(id)) throw new Error('原稿がありません: ' + id)
   }
-  return path => routes.get(path) ?? path
+  return routes
 }
 
 // 分野別目次をサイドバーの原本にする。コメント内のリンクは分類に含めない。
@@ -74,10 +74,12 @@ export function readCatalog(file) {
   // ランタノイドなど、表の表示順と原子番号順が異なる元素を並べ直す。
   const elements = sections.find(s => s.text === '周期表')
   elements.items.sort((a, b) => (parseInt(a.text) || 0) - (parseInt(b.text) || 0))
+  const routes = articleRoutes(file, labels)
   return {
     recent,
     articles: labels,
-    rewrites: articleRoutes(file, labels),
+    rewrites: path => routes.get(path) ?? path,
+    sources: new Map(Array.from(routes, ([path, page]) => [page.slice(0, -3), path])),
     nav: sections.map(({ text, anchor }) => ({ text, link: '/#' + anchor })),
     sidebar: sections.map(({ text, items }) => ({ text, collapsed: true, items }))
   }

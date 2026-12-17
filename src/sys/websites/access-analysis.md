@@ -21,17 +21,9 @@
 | 手順書が何回表示されたか | GA4のページとスクリーン | 手順書のパスに対応する表示回数 |
 | CSVへのリンクが押されたか | GA4のイベントやデータ探索 | 対象ファイルに絞った `file_download` の回数 |
 
-[Search Consoleの検索パフォーマンス](https://support.google.com/webmasters/answer/7576553?hl=ja)はGoogle検索上の表示とクリックを集計する。GA4には研究室内のリンクやブックマークからの訪問も含まれ、検索結果をクリックしても計測タグが動かなければ、その訪問をブラウザから記録できない。両者の件数が一致するとは限らない。
+[Search Consoleの検索パフォーマンス](https://support.google.com/webmasters/answer/7576553?hl=ja)はGoogle検索上の表示とクリックを集計する。GA4には研究室内のリンクやブックマークからの訪問も含まれ、検索結果をクリックしても計測タグが動かなければ、その訪問をブラウザから記録できない。一度の検索クリックの後に読者が関連記事へ移れば、サイト内では複数のページが表示される。比較する際は日付範囲と対象ページをそろえ、各指標が数える操作を区別する。
 
-<aside class="article-reference">
-
-別記事
-
-[独自ドメインの取得とDNS設定](/sys/website-domain#_8-search-consoleのtxtレコードを加える)
-
-Search Consoleへの登録は第8節で扱う。所有権の確認用に追加するTXTレコードと、サイトマップの送信先を示した。
-
-</aside>
+[Search Consoleへの登録手順](/sys/website-domain#_8-search-consoleのtxtレコードを加える)の第8節で、ドメインの所有権を確認するためのTXTレコードと、サイトマップの送信先を確認できる。
 
 ### 1.2 GTMで決めること {#_1-2-gtm-タグ配信・管理の本体}
 
@@ -58,7 +50,7 @@ GoogleタグはブラウザからGA4などの送信先にデータを送る。�
 
 <aside class="article-reference">
 
-別記事
+関連記事
 
 [VitePressで研究室Wikiを構築](/sys/website-wiki#_3-3-ページ単位設定)
 
@@ -92,7 +84,7 @@ GTMでウェブ用コンテナを作り、コンテナIDを選択すると設置
 
 Bussei.wikiでは `.vitepress/config.mts` の `head` からGTMのスクリプトを読み込む。`<noscript>` の挿入先は本文側なので、スクリプトと一緒に `head` に入れない。
 
-HTMLを直接編集する場合は、別記事「[GitHub Pagesで研究室サイトを開設](/sys/website#_2-2-最初のページを置く)」の `index.html` を例に、二つの挿入位置を確認できる。
+HTMLを直接編集する場合は、関連記事「[GitHub Pagesで研究室サイトを開設](/sys/website#_2-2-最初のページを置く)」の `index.html` を例に、二つの挿入位置を確認できる。
 
 ## 5. GTMからGoogleタグを配信する {#_5-gtmでga4計測を動かす-基本}
 
@@ -147,11 +139,11 @@ GitHub Pagesで公開するのはコンテナを読み込むHTMLであり、GTM�
 
 <aside class="article-reference">
 
-別記事
+関連記事
 
-[記事の自動投稿と公開前の検証](/sys/auto-posting#verify)
+[GitHub Pagesで研究室サイトを開設](/sys/website#_6-1-ブランチ公開-vs-actions公開の見分け)
 
-計測コードを追加しても公開ページのソースが古い場合は、第10節でGitHubに送った版と配信中の版を照合する。
+計測コードが公開ページのHTMLに見当たらないときは、第6.1節の表で、編集したファイルがGitHub Pagesの公開対象に含まれるかを調べる。
 
 </aside>
 
@@ -223,7 +215,7 @@ GA4で分かるのはリンクが選ばれたところまでである。紹介�
 
 <aside class="article-reference">
 
-別記事
+関連記事
 
 [AdSenseとAmazonアソシエイトの導入](/sys/github-pages-ads#_9-公開後に照合した結果)
 

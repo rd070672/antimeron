@@ -28,15 +28,7 @@ VitePressはMarkdownで書いた原稿を、ブラウザで読めるHTMLに変�
 
 研究室の紹介ページを残したまま教材を作るため、教材専用のリポジトリを `lab-wiki` とする。公開先は `https://USERNAME.github.io/lab-wiki/` である。`USERNAME` は公開元のGitHubユーザー名または組織名に置き換える。
 
-<aside class="article-reference">
-
-別記事
-
-[GitHub Pagesで研究室サイトを開設](/sys/website#_2-1-公開用のリポジトリを作る)
-
-リポジトリを初めて作る場合は第2.1節を参照する。名前を `lab-wiki` とし、READMEを追加して `main` ブランチを用意したら、ここへ戻る。
-
-</aside>
+[リポジトリの作成手順](/sys/website#_2-1-公開用のリポジトリを作る)に沿って、名前を `lab-wiki` とし、READMEを追加して `main` ブランチを用意する。
 
 ### 2.2 GitHub Pagesの公開元 {#_2-2-公開方式-github-pagesのsource}
 
@@ -219,15 +211,7 @@ npm run docs:dev
 
 共同執筆では、変更を `main` に取り込む前に、別の学生が手順書だけを見て冷却曲線を描けるか試す。ファイルに記録した温度と、実験条件として記した室温を区別できるかが確認点である。
 
-<aside class="article-reference">
-
-別記事
-
-[記事の自動投稿と公開前の検証](/sys/auto-posting#register)
-
-記事が増えて目次への転記が負担になったら、第7節のように記事IDから保存先と掲載位置を決め、本文・目次・履歴を一緒に更新できる。
-
-</aside>
+記事を追加したら、トップページとサイドバーの両方から新しい手順書を開けるか確認する。記事名を一か所で管理し、分野別目次からサイドバーを生成する方法は[第7.1節](#_7-1-変更効果が大きい項目)で紹介する。
 
 ### 4.3 目次の見出しを決める {#_4-3-ナビゲーションの設計}
 
@@ -266,7 +250,7 @@ npm run docs:preview
 
 <aside class="article-reference">
 
-別記事
+関連記事
 
 [独自ドメインの取得とDNS設定](/sys/website-domain#_7-httpsと記事の表示を確かめる)
 
@@ -378,7 +362,7 @@ git push origin main
 
 例えば、この記事の原稿は `src/sys/websites/website-wiki.md` である。公開時には小分類の `websites` をURLから外し、`/sys/website-wiki` で読めるようにしている。これは当サイトの設定によるものである。第3節の構成に同じフォルダーを作っても、途中の階層が自動で省かれることはない。
 
-記事ごとに末尾の表示を変える応用例は、別記事「[AdSenseとAmazonアソシエイトの導入](/sys/github-pages-ads#_8-一記事で試してから広げる)」の第8節にある。Markdownの冒頭に書誌情報がある記事だけに書籍欄を表示する。
+記事ごとに末尾の表示を変える応用例は、関連記事「[AdSenseとAmazonアソシエイトの導入](/sys/github-pages-ads#_8-一記事で試してから広げる)」の第8節にある。Markdownの冒頭に書誌情報がある記事だけに書籍欄を表示する。
 
 ### 7.2 画像やPDFを配布する {#_7-2-画像・pdfの置き方}
 
@@ -388,7 +372,7 @@ git push origin main
 
 <aside class="article-reference">
 
-別記事
+関連記事
 
 [GA4とGTMによるアクセス解析](/sys/access-analysis#_6-動作確認)
 

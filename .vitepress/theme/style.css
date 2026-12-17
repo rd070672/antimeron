@@ -497,7 +497,7 @@ html:not(.dark) {
   --vp-home-hero-name-background: none;
 }
 
-/* 手順を別記事に引き継ぐ箇所だけ、枠全体から移動できるようにする。 */
+/* 冒頭と本文中の関連記事は、枠全体から移動できるようにする。 */
 .vp-doc .article-reference {
   position: relative;
   margin: 24px 0;
