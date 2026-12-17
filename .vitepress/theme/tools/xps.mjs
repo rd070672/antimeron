@@ -39,13 +39,14 @@ export function references(symbol) {
     orbital,rows:rows.map(([name,low,high=low])=>({name,low,high,orbital}))
   }
 }
+export const gasReference=s=>['H','He','N','O','F','Ne','Cl','Ar','Kr','Xe','Rn'].includes(s)
 export function levels(table,symbol,energy) {
   return Object.entries(table[symbol]??{}).filter(([,v])=>v<energy)
-    .map(([i,v])=>({orbital:orbitals[i],low:v,high:v,name:'単体表'})).sort((a,b)=>b.low-a.low)
+    .map(([i,v])=>({orbital:orbitals[i],low:v,high:v,name:gasReference(symbol)?'気体・真空準位基準':'単体表'})).sort((a,b)=>b.low-a.low)
 }
 export function search(atoms,value,tolerance,photon) {
   if(!Number.isFinite(value)||value<=0||value>=photon||!Number.isFinite(tolerance)||tolerance<0||tolerance>10) return null
-  return atoms.flatMap(({symbol,z,lines,chemical})=>[...lines,...chemical.rows]
+  return atoms.filter(a=>a.z>2).flatMap(({symbol,z,lines,chemical})=>[...lines,...chemical.rows]
     .map(r=>({...r,symbol,z,delta:Math.max(r.low-value,value-r.high,0)})))
     .filter(r=>r.delta<=tolerance+1e-9)
     .sort((a,b)=>a.delta-b.delta || a.z-b.z)

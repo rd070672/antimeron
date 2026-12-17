@@ -55,7 +55,8 @@ export function powder({base,atoms},{wave,low,high,width}) {
       last.intensity+=p.intensity
       last.count+=2
       // Prefer a conventional positive representative when the line is degenerate.
-      if(p.hkl.every(v=>v>=0) && (last.hkl.some(v=>v<0)||p.hkl[0]>=last.hkl[0]))last.hkl=p.hkl
+      const [h,k,l]=p.hkl, [a,b,c]=last.hkl
+      if(p.hkl.every(v=>v>=0) && (last.hkl.some(v=>v<0)||h>a||h===a&&(k>b||k===b&&l>c)))last.hkl=p.hkl
     }
   }
   const strongest=lines.reduce((s,p)=>Math.max(s,p.intensity),0)

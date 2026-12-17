@@ -1,6 +1,6 @@
 <script setup>
-import { useData, withBase } from 'vitepress'
-import { tools } from './menu.mjs'
+import { useData } from 'vitepress'
+import ToolFooter from './ToolFooter.vue'
 const { frontmatter }=useData()
 </script>
 
@@ -16,10 +16,7 @@ const { frontmatter }=useData()
     <main class="tool-wrap tool-body">
       <slot />
       <div class="vp-doc notes"><slot name="notes" /></div>
-      <nav aria-label="他のツール">
-        <a v-for="item in tools.filter(t=>t.link!==frontmatter.toolPath)" :key="item.link"
-           :href="withBase(item.link)">{{ item.text }} <span aria-hidden="true">→</span></a>
-      </nav>
+      <ToolFooter />
     </main>
   </div>
 </template>

@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { useData, withBase } from 'vitepress'
-import { tools } from './menu.mjs'
+import { useData } from 'vitepress'
+import ToolFooter from './ToolFooter.vue'
 import PeriodicTable from './PeriodicTable.vue'
 import data from './xray-data.json'
 import { elementData, energyText, selection } from './xray.mjs'
@@ -127,7 +127,8 @@ function selectRay(item) {
               <p v-else class="empty">{{ edge.label }} の空孔を埋める線は、この表にはありません。</p>
             </figure>
           </div>
-          <p class="key">● 電子　○ 空孔　／　棒の長さは共通の尺度でエネルギーを示します。図の準位間隔は模式的です。</p>
+          <p v-if="ray && ray.energy>=edge.energy" class="key">異なる資料の代表値が近接または逆転しています。エネルギー差から準位を推定しないでください。</p>
+          <p class="key">● 電子　○ 空孔　吸収端は内殻電子を取り出すしきい値、蛍光線は空孔を埋める際に放出される光子のエネルギーです。棒の長さは共通の尺度で、準位間隔は模式的です。</p>
           <p class="tip">下の表で吸収端または蛍光線を選ぶと、図と対応する行が変わります。</p>
           <div class="lists">
             <div class="absorb">
@@ -149,10 +150,7 @@ function selectRay(item) {
         </template>
       </section>
       <div class="vp-doc notes"><slot /></div>
-      <nav aria-label="他のツール">
-        <a v-for="item in tools.filter(t=>t.link!=='/tools/xray')" :key="item.link"
-          :href="withBase(item.link)" :target="item.target" :rel="item.rel">{{ item.text }} <span aria-hidden="true">{{ item.target ? '↗' : '→' }}</span></a>
-      </nav>
+      <ToolFooter />
     </main>
   </div>
 </template>

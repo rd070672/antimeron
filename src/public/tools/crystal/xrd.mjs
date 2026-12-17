@@ -57,7 +57,7 @@ function draw() {
 function choose(p) {
   selected=p
   $('xPeak').value=String(pattern.lines.indexOf(p))
-  $('xResult').textContent='d = '+p.d.toFixed(4)+' Å　積分強度 '+Number(p.intensity.toPrecision(4))+'　重なる反射 '+p.count+' 本'
+  $('xResult').textContent='d = '+p.d.toFixed(4)+' Å　相対積分強度 '+Number(p.intensity.toPrecision(4))+'　重なる反射 '+p.count+' 本'
   draw()
 }
 function calculate(){

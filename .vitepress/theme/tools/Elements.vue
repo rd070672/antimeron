@@ -51,7 +51,7 @@ function toggle(n) {
           <tr><th>酸化数の例</th><td v-for="a in columns" :key="a.z">{{ a.oxidation || '—' }}</td></tr>
         </tbody>
       </table>
-      <p class="hint">物性名を選ぶと周期表の配色が変わります。— は収録値のない項目です。温度・圧力・結晶相によって値は変わります。</p>
+      <p class="hint">電子配置の [Ar] はアルゴンと同じ内側の電子配置、3d⁶ は 3d 軌道に電子が6個あることを表します。— は未収録です。密度や輸送特性は温度・圧力・結晶相に依存します。</p>
       <div class="group refs"><a v-for="a in columns" :key="a.z" :href="'https://pubchem.ncbi.nlm.nih.gov/element/'+a.z" target="_blank" rel="noopener">{{ a.symbol }} の PubChem 詳細 ↗</a></div>
     </section>
     <template #notes><slot /></template>

@@ -5,7 +5,7 @@ import PeriodicTable from './PeriodicTable.vue'
 import data from './xray-data.json'
 import binding from './binding.json'
 import { periodicElement } from './xray.mjs'
-import { levels, references, search } from './xps.mjs'
+import { levels, references, search, gasReference } from './xps.mjs'
 
 const z=ref(26), photon=ref(1486.6), peak=ref(''), tolerance=ref(1)
 const focus=ref(null)
@@ -29,7 +29,7 @@ function select(row) {
 const axis=computed(()=>photon.value>1300?1500:1300)
 const ticks=computed(()=>[axis.value,...(axis.value===1500?[1200,900,600,300]:[1000,750,500,250]),0])
 const left=v=>(1-v/axis.value)*100+'%'
-const gas=computed(()=>['H','He','N','O','F','Ne','Cl','Ar','Kr','Xe','Rn'].includes(atom.value.symbol))
+const gas=computed(()=>gasReference(atom.value.symbol))
 </script>
 <template>
   <DatabasePage>
@@ -44,6 +44,7 @@ const gas=computed(()=>['H','He','N','O','F','Ne','Cl','Ar','Kr','Xe','Rn'].incl
         <h2>ピークから逆引き</h2>
         <button class="action" @click="peak=''; tolerance=1; focus=null">クリア</button>
       </div>
+      <p class="hint">許容差はピーク位置の前後に取る幅です。通常の内殻 XPS で識別しにくい H・He は逆引きから除きます。</p>
       <div class="inputs">
         <label>結合エネルギー（eV）<input type="number" v-model.number="peak" min="0" step="any" placeholder="例　710.8"></label>
         <label>許容差 ±（eV）<input type="number" v-model.number="tolerance" min="0" max="10" step="0.1"></label>

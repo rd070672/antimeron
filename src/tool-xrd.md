@@ -34,7 +34,7 @@ $$
 I_{hkl}\propto |F_{hkl}|^2\frac{1+\cos^2(2\theta)}{\sin^2\theta\cos\theta}
 $$
 
-同じ角度に重なる反射は積分強度を合算し、代表の指数と反射数を表示する。指定区間に中心を持つ反射を一定の半値全幅のガウス関数で広げる。単色線を仮定し、Kα₂、配向、熱振動、異常分散、吸収、装置の角度依存性は含めない。半値全幅は表示用の入力であり、結晶子径を自動推定するものではない。
+同じ角度に重なる反射は積分強度を合算し、代表の指数と反射数を表示する。指定区間に中心を持つ反射を一定の半値全幅のガウス関数で広げる。反射一覧は最大の積分強度を、グラフは重ね合わせた曲線の最大高さをそれぞれ 100 とする。隣り合うピークが重なると両者の比は一致しない。条件を変えた図の高さから絶対強度の変化は求められない。単色線を仮定し、Kα₂、配向、熱振動、異常分散、吸収、装置の角度依存性は含めない。半値全幅は表示用の入力であり、結晶子径を自動推定するものではない。
 
 [粉末回折の計算手順（pymatgen）](https://pymatgen.org/pymatgen.analysis.diffraction.html) ・ [特性X線波長の比較表](https://tigpnano.rcas.sinica.edu.tw/Course/2025_Fall/note/SSP_reciprocal%20lattice%282025%29.pdf#page=24) ・ [XrayDB の Waasmaier 表（H〜Cf）](https://xraypy.github.io/XrayDB/dbschema.html)
 

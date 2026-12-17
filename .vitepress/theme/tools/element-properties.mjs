@@ -1,8 +1,9 @@
 import { weights } from './weights.mjs'
 import { periodicElement } from './xray.mjs'
 
-// elements.json fields 0–10 from PubChem PUG periodic table, fields 11–12 from
-// pymatgen-core 2026.12.15 periodic_table.json (see /tools/pymatgen-license.txt).
+// elements.json fields 0–10 from PubChem PUG periodic table with one exception.
+// Lr configuration and first ionization energy from NIST (see tool-elements.md).
+// Fields 11–12 from pymatgen-core 2026.12.15 periodic_table.json (see /tools/pymatgen-license.txt).
 export const properties = [
   ['mass','標準原子量',''], ['density','密度','g/cm³'], ['melt','融点','K'], ['boil','沸点','K'],
   ['rho','電気抵抗率','Ω·m'], ['heat','熱伝導率','W/(m·K)'],
@@ -13,7 +14,10 @@ export function readElements(data) {
   return Object.entries(data).map(([s,row],i)=>{
     const [english,config,chi,radius,ion,affinity,oxidation,state,melt,boil,density,rho,heat]=row
     const phase={Solid:'固体',Gas:'気体',Liquid:'液体','Expected to be a Gas':'気体（予測）','Expected to be a Solid':'固体（予測）'}[state]
-    return {...periodicElement(s,i),english,phase,oxidation,config:config.replace('(predicted)','（予測）').replace('(calculated)','（計算）'),
+    return {...periodicElement(s,i),english,phase,oxidation,config:config
+        .replace(/\]/,'] ')
+        .replace(/([spdf])(\d+)/g,(_,orbital,n)=>orbital+n.replace(/\d/g,i=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[i]))
+        .replace('(predicted)','（予測）').replace('(calculated)','（計算）'),
       mass:weights[s]??null,chi,radius,ion,affinity,density,rho,heat,
       // C and As sublime at ambient pressure. Helium requires pressure to solidify.
       melt:['C','As','He'].includes(s)?null:melt,boil:['C','As'].includes(s)?null:boil}

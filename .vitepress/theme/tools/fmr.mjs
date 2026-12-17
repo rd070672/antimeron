@@ -6,7 +6,9 @@ export function resonance({geometry,meff,byFrequency,field,frequency,gamma}) {
   if (byFrequency) {
     f=positive(frequency,'周波数')
     const r=f/g
-    b=geometry==='in' ? (Math.hypot(m,2*r)-m)/2 : r+m
+    const h=Math.hypot(m,2*r)
+    // 正の有効磁化で低周波のときは差の桁落ちを避ける。
+    b=geometry==='in' ? (m>0 ? 2*r*r/(h+m) : (h-m)/2) : r+m
     if (b<0) throw Error('この周波数は垂直飽和の正磁場側の範囲外です。')
   } else {
     b=number(field,'磁場',0)/1000
@@ -37,8 +39,9 @@ export function damping({data,shape,unit,gamma}) {
   const residual=sum((x,y)=>(y-offset-slope*x)**2)
   const alpha=slope*g/2000
   const fit=x=>offset+slope*x
-  const rows=[['ダンピング定数 α',alpha],['不均一線幅 Δ₀',offset,'mT'],['傾き',slope,'mT/GHz'],
-    ['決定係数 R²',points.every(p=>p[1]===points[0][1])?'定義なし':1-residual/yy],['測定点数',n,'点']]
-  if(n>2) rows.push(['α の標準誤差',g/2000*Math.sqrt(residual/(n-2)/xx)])
-  return {rows,points,fit,alpha,offset}
+  const frequencies=new Set(points.map(([x])=>x)).size
+  const rows=[['有効ダンピング定数 α',alpha],['不均一線幅 W₀（半値全幅）',offset,'mT'],['傾き',slope,'mT/GHz'],
+    ['決定係数 R²',frequencies<3?'判定保留':points.every(p=>p[1]===points[0][1])?'定義なし':1-residual/yy],['測定点数',n,'点']]
+  if(frequencies>2) rows.push(['α の標準誤差',g/2000*Math.sqrt(residual/(n-2)/xx)])
+  return {rows,points,fit,alpha,offset,frequencies}
 }

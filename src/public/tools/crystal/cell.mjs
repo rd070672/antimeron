@@ -145,7 +145,10 @@ export function supercell(input, ns) {
   const atoms=[]
   for(let i=0;i<ns[0];i++)for(let j=0;j<ns[1];j++)for(let k=0;k<ns[2];k++)
     for(const a of input.atoms)atoms.push({...a,p:add(a.p,[i,j,k]).map((v,d)=>v/ns[d])})
-  return {...input,atoms,base:input.base.map((v,i)=>scale(v,ns[i])),note:'入力セルの '+ns.join(' × ')+' 倍。方位は入力格子基準です。'}
+  return {...input,atoms,base:input.base.map((v,i)=>scale(v,ns[i])),note:'入力セルの '+ns.join(' × ')+' 倍。方位・面指数は表示中のセルが基準です。'}
+}
+export function indicesOf(text) {
+  return text.trim().replaceAll('−','-').split(/\s*,\s*|\s+/).map(x=>/^[+-]?\d+$/.test(x)?Number(x):NaN)
 }
 export function viewDirection(base,indices,normal) {
   if(indices.length!==3||indices.some(n=>!Number.isInteger(n)||Math.abs(n)>999)||!indices.some(Boolean))throw Error('方位は 0 だけにならないよう、整数を3つ指定してください。')

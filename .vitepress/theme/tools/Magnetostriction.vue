@@ -23,7 +23,7 @@ function reverse(inverse) {
   <LabPanel label="結晶と材料定数" :result="r" @reset="reset()">
     <template #input>
       <div class="switch">
-        <button v-for="(s,id) in crystals" :key="id" :aria-pressed="v.system===id" @click="reset(id)">{{ s.text }}</button>
+        <button v-for="(s,id) in crystals" :key="id" :aria-pressed="v.system===id" @click="v.system!==id && reset(id)">{{ s.text }}</button>
       </div>
       <div class="switch">
         <button v-for="mode in [false,true]" :key="String(mode)" :disabled="!!toggle.error" :aria-pressed="v.inverse===mode" @click="reverse(mode)">
@@ -50,8 +50,9 @@ function reverse(inverse) {
         <button class="action" v-for="dir in ['1 0 0','0 0 1','1 1 0','1 1 1']" :key="dir"
           @click="v.magnet=v.axis=dir">{{ dir }}</button>
       </div>
-      <p class="hint">直交座標 x, y, z の成分を指定します。ボタンで両方を同じ方向に設定できます。六方晶では x を a 軸、z を c 軸とします。</p>
-      <p class="hint">外部応力ゼロでの平衡値です。方向に依存しない体積磁歪を除いています。</p>
+      <p class="hint">直交座標 x, y, z の成分を指定します。ボタンで両方を同じ方向に設定できます。結晶方向の指数 [uvw] は、立方晶以外では直交座標に換算します。</p>
+      <p v-if="v.system==='hex'" class="hint">六方晶では x を a 軸、z を c 軸とします。b 軸は a 軸から120°の方向なので「−0.5 0.8660254 0」と入力します。</p>
+      <p class="hint">外部応力ゼロでの平衡値です。体積磁歪を除いた測定方向の伸びを正、縮みを負で示します。</p>
     </template>
     <slot />
   </LabPanel>

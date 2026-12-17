@@ -11,7 +11,7 @@ const targets=computed(()=>{
   try{return Object.keys(composition(v.value.formula)).filter(s=>edgeOptions(s).length)}
   catch{return []}
 })
-const choices=computed(()=>edgeOptions(v.value.target))
+const choices=computed(()=>targets.value.includes(v.value.target)?edgeOptions(v.value.target):[])
 const line=computed(()=>fluorescenceLine(v.value.target,v.value.edge))
 watch(targets,ts=>{if(ts.length&&!ts.includes(v.value.target))v.value.target=ts[0]})
 watch(choices,cs=>{if(cs.length&&!cs.includes(v.value.edge))v.value.edge=cs[0]})
@@ -36,8 +36,8 @@ function example(formula,density,target,edge){
       </div>
       <div class="fields">
         <label class="wide">試料の化学式<input v-model="v.formula" maxlength="180" spellcheck="false"></label>
-        <label>対象元素<select v-model="v.target"><option v-for="s in targets" :key="s">{{ s }}</option></select></label>
-        <label>吸収端<select v-model="v.edge"><option v-for="e in choices" :key="e">{{ e }}</option></select></label>
+        <label>対象元素<select :disabled="!targets.length" v-model="v.target"><option v-for="s in targets" :key="s">{{ s }}</option></select></label>
+        <label>吸収端<select :disabled="!choices.length" v-model="v.edge"><option v-for="e in choices" :key="e">{{ e }}</option></select></label>
         <label>試料密度（g/cm³）<input type="number" step="any" v-model="v.density"></label>
         <label>直径（mm）<input type="number" step="any" v-model="v.diameter"></label>
         <template v-if="!fluorescence">
@@ -46,8 +46,8 @@ function example(formula,density,target,edge){
           <label>希釈材 BN（mg）<input type="number" step="any" v-model="v.bn"></label>
         </template>
         <template v-else>
-          <label>入射角（°）<input type="number" step="any" v-model="v.incidence"></label>
-          <label>出射角（°）<input type="number" step="any" v-model="v.exit"></label>
+          <label>試料面からの入射角（°）<input type="number" step="any" v-model="v.incidence"></label>
+          <label>試料面からの出射角（°）<input type="number" step="any" v-model="v.exit"></label>
           <label>蛍光線 {{ line?.energy===v.line?line.label:'' }}（eV）<input type="number" step="any" v-model="v.line" placeholder="手入力"></label>
           <label>飽和強度の何 % か<input type="number" step="any" v-model="v.signal"></label>
           <label>BN の質量分率（%）<input type="number" step="any" v-model="v.percent"></label>
@@ -55,16 +55,17 @@ function example(formula,density,target,edge){
         <label>充填率（%）<input type="number" step="any" v-model="v.packing"></label>
         <label v-if="fluorescence?v.percent>0:v.bn>0">BN 密度（g/cm³）<input type="number" step="any" v-model="v.bnDensity"></label>
       </div>
-      <p class="hint">化学式を変えたら密度も指定してください。箔は BN 0、充填率 100 % です。粉末の充填率は空隙を除く体積の割合です。</p>
+      <p class="hint">化学式を変えたら試料単体の密度も変更します。充填率は体積のうち固体が占める割合です。箔は BN 0、充填率 100 % とします。</p>
     </template>
     <template #output>
-      <p v-if="fluorescence" class="hint">試料面からの入射・出射角を使い、同じ組成で十分厚い試料の {{ v.signal }} % の蛍光強度となる厚さを求めます。飽和に近いほど自己吸収による歪みに注意してください。</p>
+      <p v-if="fluorescence" class="hint">同じ組成で十分厚い試料の {{ v.signal }} % の蛍光強度となる厚さです。「薄膜近似に対する蛍光強度」は、減衰を無視した同じ厚さの試料を 100 % とした値です。</p>
       <p v-else-if="r.limited" class="hint problem" role="status">目標 Δμt を保つと総吸収の目安を超えます。{{ r.bnMax>=0?'BN を約 '+Number(r.bnMax.toPrecision(4))+' mg 以下に減らしてください。':'BN がなくても超えるため、目標値の調整か蛍光法を検討してください。' }}</p>
       <p v-else class="hint">同じ直径で BN を増やすと、目標 Δμt と試料の質量を保ったまま混合後の厚さが増し、透過率が下がります。</p>
-      <details><summary>試料の質量減弱係数（cm²/g）</summary>端直前 {{ r.below.toPrecision(5) }}　端直後 {{ r.above.toPrecision(5) }}</details>
+      <p v-if="v.target==='Cr' && v.edge==='K'" class="hint" role="status">Cr の K 端直後は資料によって差があります。純 Cr の質量減弱係数は、この計算の Elam 表で約 516 cm²/g、<a href="https://physics.nist.gov/PhysRefData/XrayMassCoef/ElemTab/z24.html" target="_blank" rel="noopener">NIST 表</a>で約 598 cm²/g です。6.000 keV ではともに約 516 cm²/g です。試料量は予備測定で確認してください。</p>
+      <details><summary>試料の質量減弱係数（cm²/g、Elam 表）</summary>端直前 {{ r.below.toPrecision(5) }}　端直後 {{ r.above.toPrecision(5) }}</details>
     </template>
     <slot />
   </LabPanel>
 </template>
 <style scoped src="./tools.css"></style>
-<style scoped>details{font-size:14px;margin-top:18px}summary{color:var(--accent);cursor:pointer}.hint.problem{color:var(--vp-c-danger-1)}</style>
+<style scoped>details{font-size:14px;margin-top:18px}summary,.hint a{color:var(--accent);cursor:pointer}.hint a{text-decoration:underline}.hint.problem{color:var(--vp-c-danger-1)}</style>

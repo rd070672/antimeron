@@ -2,10 +2,12 @@
 import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 import DatabasePage from './DatabasePage.vue'
 import table from './janaf.json'
-import { families, presets, formula, reaction, bounds, series, csv, unit } from './ellingham.mjs'
+import { families, presets, formula, reaction, bounds, series, csv, unit, compare } from './ellingham.mjs'
 
 const chosen=ref([...presets['鉄の C・O・N']])
 const basis=ref('atom'), temperature=ref(800)
+const reference=ref(chosen.value[0]), notice=ref('')
+const fmt=v=>Number(v.toPrecision(13)).toLocaleString('ja-JP',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false})
 const graph=ref(), width=ref(720)
 const dash=['','10 4','4 3','13 4 3 4','2 4','8 3 2 3 2 3']
 const reactions=computed(()=>chosen.value.map(id=>reaction(table,id)))
@@ -16,13 +18,15 @@ const small=computed(()=>width.value<525)
 const end=computed(()=>width.value-19)
 const height=computed(()=>small.value?272:340)
 const ticks=computed(()=>{
-  const n=small.value?3:6
-  return Array.from({length:n+1},(_,i)=>i===n?limit.value:Math.round((300+(limit.value-300)*i/n)/50)*50)
+  if(limit.value===2000)return small.value?[300,800,1400,2000]:[300,500,750,1000,1250,1500,1750,2000]
+  const step=small.value?200:100
+  return Array.from({length:1+(limit.value-300)/step},(_,i)=>300+i*step)
 })
 const x=t=>48+(end.value-48)*(t-300)/(limit.value-300)
 const y=g=>12+(range.value.high-g)*(height.value-12)/(range.value.high-range.value.low)
 const paths=computed(()=>lines.value.map(r=>r.points.map(([t,g])=>x(t).toFixed(2)+','+y(g).toFixed(2)).join(' ')))
-const legend=computed(()=>lines.value.map(r=>({...r,g:r.value(temperature.value,basis.value)})))
+const legend=computed(()=>compare(lines.value,basis.value,temperature.value,reference.value))
+const refRow=computed(()=>legend.value.find(r=>r.id===reference.value))
 const caption=computed(()=>[...new Set(lines.value.map(r=>unit(r.kind,basis.value)))].join('・'))
 let observer
 onMounted(()=>{
@@ -33,18 +37,24 @@ onBeforeUnmount(()=>observer?.disconnect())
 
 function change(ids) {
   chosen.value=[...ids]
-  temperature.value=Math.min(limit.value,temperature.value)
+  if(!ids.includes(reference.value))reference.value=ids[0]
+  setT(temperature.value)
 }
 function toggle(id) {
   change(chosen.value.includes(id)?chosen.value.filter(k=>k!==id):[...chosen.value,id])
 }
-function setT(t) {
+function setT(t,pointer=false) {
+  if(!Number.isFinite(t)){
+    notice.value='温度を入力してください。前の温度を表示しています。'
+    return
+  }
   temperature.value=Math.max(300,Math.min(limit.value,Math.round(t)))
+  notice.value=pointer || temperature.value===t ? '' : '表示範囲は 300～'+limit.value+' K（1 K 刻み）です。'+temperature.value+' K を表示しています。'
 }
 function inspect(event) {
   if(event.type==='pointermove' && !event.buttons) return
   const px=event.clientX-graph.value.getBoundingClientRect().left
-  setT(300+(px-48)/(end.value-48)*(limit.value-300))
+  setT(300+(px-48)/(end.value-48)*(limit.value-300),true)
 }
 function download() {
   const a=document.createElement('a')
@@ -69,8 +79,8 @@ function download() {
       <div class="bar scale">
         <label>基準量
           <select v-model="basis" aria-label="基準量">
-            <option value="atom">原子 1 mol（C・O・N）</option>
-            <option value="gas">C・O₂・N₂ 各 1 mol</option>
+            <option value="atom">原子 1 mol（C・O・N・B）</option>
+            <option value="gas">C・O₂・N₂・B 各 1 mol</option>
           </select>
         </label>
         <span>ΔG°（kJ/mol {{ caption }}）</span>
@@ -95,22 +105,35 @@ function download() {
       </svg>
       <div class="temperature">
         <label><input type="number" aria-label="温度（K）" min="300" :max="limit" :value="temperature"
-          @change="setT($event.target.valueAsNumber || temperature); $event.target.value=temperature"> K</label>
+          @change="setT($event.target.valueAsNumber); $event.target.value=temperature"> K</label>
         <span>{{ (temperature-273.15).toFixed(2) }} °C</span>
-        <input type="range" min="300" :max="limit" step="1" v-model.number="temperature" aria-label="温度を選択">
+        <input type="range" min="300" :max="limit" step="1" :value="temperature" @input="setT($event.target.valueAsNumber)" aria-label="温度を選択">
+      </div>
+      <p v-if="notice" role="status" class="hint">{{ notice }}</p>
+      <div class="bar comparison">
+        <label>差の基準
+          <select v-model="reference">
+            <option v-for="r in lines" :key="r.id" :value="r.id">{{ r.product }}</option>
+          </select>
+        </label>
+        <span>{{ temperature }} K での ΔG° と基準との差（kJ/mol）</span>
       </div>
       <div class="readout" aria-live="polite">
         <div v-for="r in legend" :key="r.id">
           <span><svg width="36" height="10" aria-hidden="true"><path d="M0 5H36" stroke-width="3" :stroke="r.color" :stroke-dasharray="r.dash"/></svg>{{ r.product }}</span>
-          <strong>{{ r.g==null?'範囲外':r.g.toFixed(2) }}</strong>
+          <strong>{{ r.g==null?'範囲外':fmt(r.g) }}</strong>
+          <small v-if="r.g==null">上限 {{ r.limit }} K</small>
+          <small v-else-if="r.id===reference">比較の基準</small>
+          <small v-else-if="r.delta!=null">差 {{ r.delta>0?'+':'' }}{{ fmt(r.delta) }}</small>
+          <small v-else>{{ r.kind===refRow.kind?'基準が範囲外':'基準量が異なる' }}</small>
         </div>
       </div>
-      <p class="hint">グラフを押すか、スライダーで温度を選べます。縦軸と各数値は同じ基準量です。異なる反応の線の上下だけでは生成相は決まりません。</p>
-      <p v-if="lines.some(r=>r.limit<2000)" class="hint">Fe₄N・Fe₂N は 900 K、Fe₃C は 1100 K までを表示します。範囲外には延長しません。</p>
+      <p class="hint">グラフを押すかスライダーで温度を選びます。差は同じ軽元素を使う反応について、各値から基準の値を引いて求めます。線の上下だけでは生成相は決まりません。</p>
+      <p v-if="lines.some(r=>r.limit<2000)" class="hint">表示上限は {{ lines.filter(r=>r.limit<2000).map(r=>r.product+' '+r.limit+' K').join('、') }} です。</p>
     </section>
     <section class="panel">
       <div class="bar"><h2>生成物を選ぶ</h2><span>{{ chosen.length }} / 6</span></div>
-      <p>表示例から追加・解除できます。炭素の酸化反応は酸化物の欄にあります。</p>
+      <p>上の表示例で組み合わせを選び、下の化合物を押して追加・解除します。6本選択中は1本外すと別の線を追加できます。</p>
       <div v-for="([label,...ids],kind) in families" :key="kind">
         <h3>{{ kind }}　{{ label }}</h3>
         <div class="group">
@@ -122,10 +145,10 @@ function download() {
       </div>
       <h3>反応式と出典</h3>
       <table>
-        <thead><tr><th>生成物 1 mol の反応式</th><th>図の基準</th><th>出典</th></tr></thead>
+        <thead><tr><th>生成物 1 mol の反応式</th><th>図の基準<br>温度範囲</th><th>出典</th></tr></thead>
         <tbody>
           <tr v-for="r in lines" :key="r.id">
-            <td>{{ r.equation }}</td><td>{{ unit(r.kind,basis) }} 1 mol</td>
+            <td>{{ r.equation }}</td><td>{{ unit(r.kind,basis) }} 1 mol<br><small>300～{{ r.limit }} K</small></td>
             <td><a :href="r.url" target="_blank" rel="noopener">{{ r.source }}</a></td>
           </tr>
         </tbody>
@@ -147,7 +170,9 @@ function download() {
   --curve3:#dca1ff;--curve4:#ff89aa;--curve5:#ead25a
 }
 .scale {margin-top:16px;font-size:14px;font-weight:600}
-.scale label,.temperature label {display:flex;align-items:center;gap:10px;white-space:nowrap;margin:0}
+.comparison {margin-bottom:12px;font-size:14px}
+.comparison select {width:auto}
+.comparison label,.scale label,.temperature label {display:flex;align-items:center;gap:10px;white-space:nowrap;margin:0}
 .scale select {width:auto}
 .graph {display:block;touch-action:pan-y;cursor:crosshair;user-select:none}
 .graph line {stroke:var(--line)}
@@ -157,15 +182,19 @@ function download() {
 .temperature {display:flex;align-items:center;flex-wrap:wrap;gap:8px 15px;margin-block:10px 16px;font-size:14px}
 .temperature input[type=number] {width:94px;font-weight:650}
 .temperature input[type=range] {flex:1;min-width:150px;height:32px;accent-color:var(--accent);padding:0;cursor:pointer;appearance:auto}
-.readout {display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:8px}
+.readout {display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:8px}
 .readout div {background:var(--vp-c-bg-soft);border-radius:9px;padding:10px 12px}
 .readout span {display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}
-.readout strong {font-size:20px;font-weight:600}
+.readout small {display:block;font-size:13px;color:var(--vp-c-text-2)}
+.readout strong {font-variant-numeric:tabular-nums;font-size:20px;font-weight:600}
 @media(max-width:560px){
   .readout {grid-template-columns:repeat(2,minmax(0,1fr))}
   .readout div {padding:8px}
   .readout strong {font-size:17px}
-  .scale select {font-size:14px}
+  .scale select,.comparison select {font-size:14px;max-width:100%}
+  .scale label {white-space:normal;flex-wrap:wrap}
+  .readout span {gap:4px}
+  .readout span svg {width:26px}
   .panel th {font-size:12px}
   table {table-layout:fixed}
   th:first-child {width:50%}

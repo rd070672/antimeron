@@ -81,8 +81,9 @@ export function mixing(rows) {
   const low=rows.map(r=>number(r.low,r.s+' の下限',0,100)/100)
   const high=rows.map(r=>number(r.high,r.s+' の上限',0,100)/100)
   if(low.some((l,i)=>l>high[i]))throw Error('各元素の下限を上限以下にしてください。')
-  const amount=rows.map(r=>number(r.amount,r.s+' の組成',0,100))
+  const amount=rows.map(r=>number(r.amount,r.s+' の原子比',0))
   const total=sum(amount)
+  if(!Number.isFinite(total))throw Error('原子比の桁を小さくしてください。')
   if(!total)throw Error('組成の合計を正にしてください。')
   const x=amount.map(a=>a/total), contributions=[]
   const A=rows.map(({s:a},i)=>rows.map(({s:b},j)=>{
@@ -93,7 +94,8 @@ export function mixing(rows) {
   }))
   const {min,max}=optimize(A,low,high)
   const h=sum(contributions.map(a=>a[2]))
-  return {min,max,h,x,total,contributions,rows:[
+  const outside=x.some((v,i)=>v<low[i]-1e-12 || v>high[i]+1e-12)
+  return {min,max,h,x,total,outside,contributions,rows:[
     ['入力組成の混合エンタルピー',h,'kJ/mol'],
     ['範囲内の最小値',min.h,'kJ/mol'],['範囲内の最大値',max.h,'kJ/mol']
   ]}

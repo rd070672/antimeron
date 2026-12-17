@@ -159,7 +159,7 @@ export default defineConfig({
       { text: 'ホーム', link: '/' },
       { text: '最新記事', link: '/#最新記事' },
       { text: '分野別記事', items: catalog.nav },
-      { text: 'Tools', items: [{ text: '物性計算ツール', link: '/tools/' }, ...toolGroups.map(({text, items}) => ({
+      { text: '物性計算ツール', items: [{ text: '物性計算ツール', link: '/tools/' }, ...toolGroups.map(({text, items}) => ({
         text, items: items.map(({text, link}) => ({text, link}))
       }))] },
       { text: 'お気に入り', link: '/favorites' },

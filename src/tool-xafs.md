@@ -35,7 +35,7 @@ K=\frac{a_{\mathrm{in}}}{\sin\alpha}+\frac{a_{\mathrm{out}}}{\sin\beta},\qquad
 m+b=\frac{-\ln(1-f)}{K}
 $$
 
-初期値の $f=0.10$ は薄膜近似に対して約 95 % の信号となる一例である。絶対計数率やスペクトルの歪みは検出器や濃度にも依存する。両方式とも中性原子の表を質量分率で加重し、白線、粒径、厚さのむらは含めない。
+初期値の $f=0.10$ は薄膜近似に対して約 95 % の信号となる一例である。絶対計数率やスペクトルの歪みは検出器や濃度にも依存する。両方式とも XrayDB の Elam 表を質量分率で加重し、白線、粒径、厚さのむらは含めない。[吸収端近傍では化学状態の影響が大きく](https://pml.nist.gov/PhysRefData/Xcom/Text/intro.html)、算出した厚さは試料調製の出発点である。
 
 [透過法の試料調製](https://titan.nusr.nagoya-u.ac.jp/dokuwiki/lib/exe/fetch.php/tabuchi/xafs-school-20210907-1-001.pdf#page=18) ・ [蛍光法と自己吸収](https://docs.xrayabsorption.org/tutorials/XAFS_Fundamentals.pdf#page=24) ・ [XrayDB](https://xraypy.github.io/XrayDB/dbschema.html) ・ [蛍光線の出典](/tools/xray) ・ [h-BN 密度](https://sshade-2.u-ga.fr/data/solid/SOLID_h-BN)
 

@@ -1,6 +1,6 @@
 <script setup>
-import { useData, withBase } from 'vitepress'
-import { tools } from './menu.mjs'
+import { useData } from 'vitepress'
+import ToolFooter from './ToolFooter.vue'
 const { frontmatter } = useData()
 defineProps({ result: Object, label: String })
 defineEmits(['reset'])
@@ -38,10 +38,7 @@ defineEmits(['reset'])
       </div>
       <p class="local">入力値はブラウザ内で計算します。</p>
       <div class="vp-doc notes"><slot /></div>
-      <nav aria-label="他のツール">
-        <a v-for="item in tools.filter(t => t.link !== frontmatter.toolPath)" :key="item.link"
-          :href="withBase(item.link)">{{ item.text }} <span aria-hidden="true">→</span></a>
-      </nav>
+      <ToolFooter />
     </main>
   </div>
 </template>

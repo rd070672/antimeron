@@ -1,4 +1,5 @@
 import { observeCell, zoneView, microscopyExample } from './app.mjs'
+import { indicesOf } from './cell.mjs'
 import { pdfPanel } from './pdf-panel.mjs'
 import { projection, reflections, phaseImage, field, columnImage, wavelength } from './diffraction.mjs'
 
@@ -50,7 +51,7 @@ function update(){
   $('temError').hidden=true
   $('microscope').hidden=false
   try{
-    if(!parent)throw Error('欠損率または配置番号を確認してください。')
+    if(!parent)throw Error('セルの倍率・欠損率・配置番号を確認し、倍率の変更後は「適用」を押してください。')
     z=projection(parent,current,beam)
     const kv=number('kv'),length=number('length'),radius=number('radius')
     if(auto)$('span').value=Math.min(150,Math.max(12,Math.ceil(1.12*Math.max(...[0,1].map(i=>Math.abs(z.p[i])+Math.abs(z.q[i]))))))
@@ -96,7 +97,7 @@ function schedule(){
 }
 function axis(value){
   $('uvw').value=value
-  beam=value.trim().split(/[\s,]+/).map(Number)
+  beam=indicesOf(value)
   auto=true
   update()
 }

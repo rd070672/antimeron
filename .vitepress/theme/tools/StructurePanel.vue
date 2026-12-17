@@ -1,7 +1,7 @@
 <script setup>
 import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
-import { useData, withBase } from 'vitepress'
-import { tools } from './menu.mjs'
+import { useData } from 'vitepress'
+import ToolFooter from './ToolFooter.vue'
 
 defineProps({ source: String })
 const { frontmatter, isDark } = useData()
@@ -37,10 +37,7 @@ onBeforeUnmount(() => window.removeEventListener('message', fit))
       <iframe v-if="loaded" ref="panel" :srcdoc="source" :height="height" :title="frontmatter.title"
         sandbox="allow-scripts allow-downloads" @load="setTheme"></iframe>
       <div class="vp-doc notes"><slot /></div>
-      <nav aria-label="他のツール">
-        <a v-for="item in tools.filter(t => t.link !== frontmatter.toolPath)" :key="item.link"
-          :href="withBase(item.link)">{{ item.text }} <span aria-hidden="true">→</span></a>
-      </nav>
+      <ToolFooter />
     </main>
   </div>
 </template>

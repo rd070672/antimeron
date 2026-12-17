@@ -261,7 +261,14 @@ $('top').onclick=()=>viewer.orient([0,0,1],[0,1,0])
 $('side').onclick=()=>viewer.orient([0,-1,0])
 for(const id of controls)$(id).oninput=construct
 $('clearEnergy').onclick=clearEnergy
-for(const id of energies)$(id).oninput=()=>{delete $(id).dataset.demo;energy()}
+for(const id of energies)$(id).oninput=()=>{
+  // Keep the edited field, never combine illustrative and user energies.
+  for(const key of energies){
+    if(key!==id && $(key).dataset.demo)$(key).value=''
+    delete $(key).dataset.demo
+  }
+  energy()
+}
 for(const [id,format] of [['cif',exportCIF],['poscar',exportPOSCAR]])$(id).onclick=()=>{
   if(!model)return
   const which=$('which').value,link=document.createElement('a')

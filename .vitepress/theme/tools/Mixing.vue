@@ -44,7 +44,7 @@ function save(){
             <option v-for="s in elements" :key="s">{{ s }}</option>
           </select>
           <input v-for="(name,k) in {amount:'原子比',low:'下限',high:'上限'}" :key="k" v-model="row[k]"
-            type="number" :aria-label="row.s+' '+name" step="any" min="0" max="100">
+            type="number" :aria-label="row.s+' '+name" step="any" min="0" :max="k==='amount' ? undefined : 100">
         </template>
       </div>
       <p class="hint">原子比は合計が 100 at.% になるように換算します。元素数を変更すると等原子比に戻ります。</p>
@@ -52,6 +52,7 @@ function save(){
     </template>
     <template #actions><button class="action" @click="save">CSV 保存</button></template>
     <template #output>
+      <p v-if="r.outside" class="hint">入力組成は探索範囲外です。最小値と最大値は指定した上下限を満たす組成だけで求めています。</p>
       <h3>組成の比較（at.%）</h3>
       <table>
         <thead><tr><th>元素</th><th>入力</th><th>最小時</th><th>最大時</th></tr></thead>

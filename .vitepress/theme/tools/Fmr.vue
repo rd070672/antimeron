@@ -22,7 +22,7 @@ function save(){
 }
 </script>
 <template>
-  <LabPanel label="測定条件" :result="r" @reset="v=defaults()">
+  <LabPanel label="測定条件" :result="r" @reset="v=defaults(); fitMode=true">
     <template #input>
       <div class="switch">
         <button :aria-pressed="fitMode" @click="fitMode=true">線幅から α</button>
@@ -45,8 +45,8 @@ function save(){
           <label class="wide" v-else>磁場 μ₀H（mT）<input type="number" v-model="v.field" step="any"></label>
         </template>
       </div>
-      <p v-if="fitMode" class="hint">初期値は模擬データです。磁場掃引の値を1行に1組、カンマ・タブ・空白で区切って貼り付けます。単位や定義の変更は入力値を読み替えます。</p>
-      <p v-else class="hint">飽和した薄膜を仮定し、面内の磁気異方性は無視します。</p>
+      <p v-if="fitMode" class="hint">初期値は模擬データです。磁場掃引の周波数と線幅を1行に1組、カンマ・タブ・空白で区切って貼り付けます。単位や定義の変更は入力値を読み替えます。|γ|/2π には GHz/T 単位の値を入力します。電子の g 因子（約 2）とは異なります。</p>
+      <p v-else class="hint">飽和した薄膜を仮定し、面内の磁気異方性は無視します。垂直異方性を含む有効磁化は負の値も取ります。</p>
     </template>
     <template #actions><button v-if="fitMode" class="action" @click="save">CSV 保存</button></template>
     <template #output>
@@ -62,6 +62,7 @@ function save(){
           <line x1="52" x2="277" :y1="graph.y(r.fit(graph.xs[0]))" :y2="graph.y(r.fit(graph.xs[2]))" stroke="var(--accent)" stroke-width="2"/>
           <circle v-for="([x,y],i) in r.points" :key="i" :cx="graph.x(x)" :cy="graph.y(y)" r="3.6" fill="currentColor"><title>{{ x }} GHz　{{ tick(y) }} mT</title></circle>
         </svg>
+        <p v-if="r.frequencies===2" class="hint">周波数が2種類では線幅の直線性を検証できません。周波数を追加して傾きの安定性を確認してください。</p>
         <p class="hint">● 入力点（半値全幅に換算）　━ 最小二乗直線</p>
         <p v-if="r.alpha<0 || r.offset < -1e-9" class="problem">負の傾きや切片が出ています。線幅の定義や周波数範囲を確認してください。</p>
       </template>

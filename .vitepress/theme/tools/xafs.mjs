@@ -73,6 +73,7 @@ export function fluorescenceLine(target,edge) {
 export function thickness(v) {
   const {target,edge}=v
   const mass=composition(v.formula)
+  if(!Object.keys(mass).some(s=>edgeOptions(s).length))throw Error('この組成には 500〜120,000 eV で計算できる K・L 吸収端がありません。')
   if(!mass[target]||!edgeOptions(target).includes(edge))throw Error('対象元素と吸収端を選んでください。')
   const E=edges[target][edge]
   const area=Math.PI*(positive(v.diameter,'直径')/20)**2
@@ -112,7 +113,7 @@ export function thickness(v) {
     const tau=-Math.log1p(-f),massArea=tau/k
     const result=mixed(massArea*(1-fraction),massArea*fraction)
     result.rows.push(['蛍光線',line,'eV'],['有効減弱係数',k,'cm²/g'],
-      ['信号が 1/e に減衰する深さ',result.total/tau,'µm'],['薄膜近似に対する蛍光強度',100*f/tau,'%'])
+      ['各層の蛍光寄与が表面の 1/e になる深さ',result.total/tau,'µm'],['薄膜近似に対する蛍光強度',100*f/tau,'%'])
     return {...result,k,tau}
   }
   const bn=number(v.bn,'BN の質量',0)/1000/area

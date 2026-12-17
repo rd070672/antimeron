@@ -1,5 +1,5 @@
 import { groups, standard, systems, systemOf, groupName, element, numeric, parameters,
-  basis, cell, primitive, supercell, det, viewDirection } from './cell.mjs'
+  basis, cell, primitive, supercell, det, indicesOf, viewDirection } from './cell.mjs'
 import { suggest } from './positions.mjs'
 import { samples, metrics } from './samples.mjs'
 import { vacancyGroups, withVacancies } from './vacancy.mjs'
@@ -166,7 +166,13 @@ function sample(i){
   setSampleLabel(i)
 }
 
-let original,pristine,current,kind,listener,version=0
+let original,pristine,current,listener,version=0,cellPending=false
+function suspendCell(error){
+  cellPending=true
+  for(const id of ['png','saveStructure','shuffle'])$(id).disabled=true
+  listener?.(null)
+  showError('cellError',error)
+}
 function vacancyInputs(reset=false){
   const elements=vacancyGroups(pristine)
   const groups=vacancyGroups(pristine,true)
@@ -203,6 +209,7 @@ function vacancyInputs(reset=false){
 }
 
 function updateVacancies(reshuffle=false){
+  if(cellPending)return
   const rates=new Map(Array.from($('rates').querySelectorAll('input'),el=>[el.dataset.key,el.valueAsNumber]))
   const active=[...rates.values()].some(v=>v!==0)
   $('restore').hidden=!active
@@ -277,15 +284,15 @@ function setCell(which,reset=false){
     const next=which==='primitive'?primitive(original):which==='super'?
       supercell(original,['nx','ny','nz'].map(id=>$(id).valueAsNumber)):original
     pristine=next
-    kind=which
-    pressed('cells','kind',kind)
-    $('repeat').hidden=kind!=='super'
+    cellPending=false
+    pressed('cells','kind',which)
+    $('repeat').hidden=which!=='super'
     showError('cellError')
     vacancyInputs(reset)
     updateVacancies()
   }catch(e){
     if(which==='super')$('repeat').hidden=false
-    showError('cellError',e)
+    suspendCell(new Error(e.message+' 直前の構造を表示中です。設定を修正して適用するか、別のセルを選んでください。'))
   }
 }
 function render(){
@@ -330,7 +337,8 @@ async function openFile(file){
 }
 function look(indices,normal=false){
   try{
-    const base=kind==='super'?original.base:current.base
+    if(cellPending)return
+    const base=current.base
     const dir=viewDirection(base,indices,normal)
     viewer.orient(dir,base[2])
     showError('cellError')
@@ -385,7 +393,7 @@ $('allGroups').onchange=()=>{
 $('arity').onchange=changeCount
 $('addSite').onclick=()=>addSite()
 $('apply').onclick=()=>{
-  try{load(readManual())}catch(e){showError('issue',e)}
+  try{load(readManual())}catch(e){showError('issue',new Error(e.message+' 表示・保存対象は直前の構造です。'))}
 }
 $('reset').onclick=$('clear').onclick=()=>{
   source('file')
@@ -399,6 +407,7 @@ $('reset').onclick=$('clear').onclick=()=>{
 }
 for(const b of $('source').children)b.onclick=()=>source(b.dataset.mode)
 for(const b of $('cells').children)b.onclick=()=>setCell(b.dataset.kind)
+for(const id of ['nx','ny','nz'])$(id).oninput=()=>suspendCell(new Error('倍率を変更しました。「適用」で表示と保存対象を更新します。'))
 $('expand').onclick=()=>setCell('super')
 $('file').onchange=e=>openFile(e.target.files[0])
 document.addEventListener('dragover',e=>e.preventDefault())
@@ -410,7 +419,7 @@ for(const b of $('orient').querySelectorAll('button'))b.onclick=()=>{
   const indices=b.textContent.slice(1,-1).split('').map(Number)
   $('orientation').value='axis';$('indices').value=indices.join(' ');look(indices)
 }
-$('align').onclick=()=>look($('indices').value.trim().split(/[\s,]+/).map(Number),$('orientation').value==='normal')
+$('align').onclick=()=>look(indicesOf($('indices').value),$('orientation').value==='normal')
 $('fit').onclick=()=>viewer.reset()
 $('plus').onclick=()=>viewer.magnify(1.2)
 $('minus').onclick=()=>viewer.magnify(1/1.2)

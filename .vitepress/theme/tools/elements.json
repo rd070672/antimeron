@@ -101,7 +101,7 @@
   "Fm":["Fermium","[Rn] 5f12 7s2",1.3,null,6.5,null,"+3","Solid",1800,null,null,null,null],
   "Md":["Mendelevium","[Rn]7s2 5f13",1.3,null,6.58,null,"+3, +2","Solid",1100,null,null,null,null],
   "No":["Nobelium","[Rn]7s2 5f14",1.3,null,6.65,null,"+3, +2","Solid",1100,null,null,null,null],
-  "Lr":["Lawrencium","[Rn]7s2 5f14 6d1",1.3,null,null,null,"+3","Solid",1900,null,null,null,null],
+  "Lr":["Lawrencium","[Rn]5f14 7s2 7p1",1.3,null,4.96,null,"+3","Solid",1900,null,null,null,null],
   "Rf":["Rutherfordium","[Rn]7s2 5f14 6d2",null,null,null,null,"+4","Solid",null,null,null,null,null],
   "Db":["Dubnium","[Rn]7s2 5f14 6d3",null,null,null,null,"5, 4, 3","Solid",null,null,null,null,null],
   "Sg":["Seaborgium","[Rn]7s2 5f14 6d4",null,null,null,null,"6, 5, 4, 3, 0","Solid",null,null,null,null,null],

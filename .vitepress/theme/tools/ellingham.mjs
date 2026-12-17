@@ -2,19 +2,38 @@
 // [T/K, delta-f G] from columns 1 and 7, including the 298.15 K anchor.
 export const families={
   C:['炭化物','Fe3C','TiC','SiC','Cr3C2','Cr7C3','Cr23C6','Al4C3','TaC','ZrC'],
-  O:['酸化物','FeO','Fe3O4','Fe2O3','Cr2O3','Al2O3','TiO2','SiO2','CaO','MgO','Cu2O','CuO','CoO','CO','CO2'],
-  N:['窒化物','Fe4N','Fe2N','TiN','CrN','Cr2N','AlN','Si3N4','BN','VN','ZrN']
+  O:['酸化物','FeO','Fe3O4','Fe2O3','Cr2O3','Al2O3','TiO','Ti2O3','TiO2','ZrO2','Ta2O5','SiO2','CaO','MgO','Cu2O','CuO','CoO','CO','CO2'],
+  N:['窒化物','Fe4N','Fe2N','TiN','CrN','Cr2N','VN','VN0.465','Mn4N','Mn3N2','Mn6N5','MnN','AlN','Si3N4','BN','ZrN'],
+  B:['ホウ化物','FeB','Fe2B','TiB','Ti3B4','TiB2']
 }
 export const presets={
   '鉄の C・O・N':['Fe3C','FeO','Fe4N','Fe2N'],
   '炭化物':['Fe3C','TiC','SiC','Cr3C2','ZrC'],
   '酸化物':['FeO','Cr2O3','Al2O3','MgO','CO','CO2'],
   '窒化物':['Fe4N','Fe2N','CrN','TiN','AlN'],
+  'Ti・Zr・Ta の酸化物':['TiO2','ZrO2','Ta2O5','TiO','Ti2O3'],
+  '3d 金属の窒化物':['TiN','VN','CrN','Mn4N','Fe4N','Fe2N'],
+  'Mn の窒化物':['Mn4N','Mn3N2','Mn6N5','MnN'],
+  'Fe・Ti のホウ化物':['FeB','Fe2B','TiB','Ti3B4','TiB2'],
   'チタンの C・O・N':['TiC','TiO2','TiN']
 }
 export const formula=s=>s.replace(/\d/g,n=>'₀₁₂₃₄₅₆₇₈₉'[n])
 const nitrideSource='https://d-nb.info/1365041573/34#page=3'
+const borides='https://www.imim.pl/files/archiwum/Vol4_2019/06.pdf#page=3'
+const manganese='https://oulurepo.oulu.fi/bitstream/handle/10024/53146/nbnfioulu-202412037033.pdf?sequence=1#page=132'
+// Miettinen & Visuri (2024), Table 50. cbcc Mn + N₂, J per mole of formula units.
+const mn=(a,b,c,d,n=1)=>[900,manganese,t=>(a+t*(b+c*Math.log(t)+d*t))/(1000*n)]
 const models={
+  Mn4N:mn(-118985,173.9562,-19.41763,0.0307283),
+  Mn3N2:mn(-395247,620.2885,-50.26978,0.0472275,2), // Mn₆N₄ in the source
+  Mn6N5:mn(-470074,767.0955,-59.19433,0.0474883),
+  MnN:mn(-61188,143.438,-10.1369,0.0075814),
+  // Miettinen et al. (2019), Table 2. bcc Fe or hcp Ti and β-rhombohedral B.
+  FeB:[1100,borides,t=>-70.300+0.012*t],
+  Fe2B:[1100,borides,t=>-78.783+0.010398*t],
+  TiB:[1100,borides,t=>-163+0.004*t],
+  Ti3B4:[1100,borides,t=>-644+0.025*t],
+  TiB2:[1100,borides,t=>-287+0.005*t],
   Fe4N:[900,nitrideSource,t=>-17.25+0.0586*t],
   Fe2N:[900,nitrideSource,t=>-6.23+0.0446*t],
   Fe3C:[1100,'https://doi.org/10.1016/j.calphad.2010.01.004',cementite]
@@ -48,16 +67,20 @@ function interpolate(rows,t) {
   return b+(y-b)*(t-a)/(x-a)
 }
 export function reaction(table,id) {
-  const [,m,x,kind,y]=id.match(/^([A-Z][a-z]?)(\d*)([CON])(\d*)$/)
+  const [,m,x,kind,y]=id.match(/^([A-Z][a-z]?)(\d*)([CONB])(\d*(?:\.\d+)?)$/)
   const [limit,url,model]=models[id]??[2000,'https://janaf.nist.gov/tables/'+table[id][0]+'.html',t=>interpolate(table[id][1],t)]
   const metal=m==='C'?'C（黒鉛）':m
-  const reactant=kind==='C'?'C（黒鉛）':kind+'₂'
-  const coeff=kind==='C'?1:2
+  const molecular=kind==='O'||kind==='N'
+  const reactant=molecular?kind+'₂':kind==='B'?'B（β）':'C（黒鉛）'
+  const coeff=molecular?2:1
   const count=Number(y||1)
   const gas=id==='CO'||id==='CO2'
   const product=formula(id)+(gas?' (g)':'')
-  return {id,kind,limit,url,product,source:models[id]?(kind==='N'?'Duta ほか':'Hallstedt ほか'):'JANAF',
-    equation:(x||'')+metal+' + '+(count===coeff?'':count%coeff?count+'/'+coeff+' ':count/coeff)+reactant+' → '+product,
+  const source=url===manganese?'Miettinen・Visuri':url===borides?'Miettinen ほか'
+    :url===nitrideSource?'Duta ほか':id==='Fe3C'?'Hallstedt ほか':'JANAF'
+  const ratio=count===coeff?'':Number.isInteger(count)&&count%coeff?count+'/'+coeff+' ':count/coeff+' '
+  return {id,kind,limit,url,product,source,
+    equation:(x||'')+metal+' + '+ratio+reactant+' → '+product,
     value(t,basis='atom') {
       if(!Number.isFinite(t)||t<300||t>limit) return null
       const g=model(t)
@@ -66,7 +89,16 @@ export function reaction(table,id) {
     }
   }
 }
-export const unit=(kind,basis)=>basis==='gas'&&kind!=='C'?kind+'₂':kind
+export const unit=(kind,basis)=>basis==='gas'&&(kind==='N'||kind==='O')?kind+'₂':kind
+export function compare(rows,basis,temp,reference) {
+  const base=rows.find(r=>r.id===reference)
+  const value=base?.value(temp,basis)
+  return rows.map(r=>{
+    const g=r.value(temp,basis)
+    const delta=g!=null && value!=null && r.kind===base.kind ? g-value : null
+    return {...r,g,delta}
+  })
+}
 export function csv(rows,basis,temp) {
   const temps=[...new Set([...Array.from({length:171},(_,i)=>300+10*i),temp])].sort((a,b)=>a-b)
   const header=['T (K)',...rows.map(r=>r.id+' (kJ/mol '+unit(r.kind,basis)+')')]

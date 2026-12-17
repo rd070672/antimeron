@@ -10,8 +10,8 @@ export const crystals={
 }
 
 function direction(s) {
-  const v=s.trim().replaceAll('−','-').split(/[\s,]+/).map(Number)
-  const d=Math.hypot(...v)
+  const v=s.trim().replaceAll('−','-').split(/\s*,\s*|\s+/).map(x=>number(x,'方向成分'))
+  const d=v.length===3 ? Math.hypot(...v) : 0
   if(v.length!==3 || !Number.isFinite(d) || !d) throw Error('方向はゼロベクトル以外の3成分を空白で区切ります。')
   return v.map(x=>x/d)
 }

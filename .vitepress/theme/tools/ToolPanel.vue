@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
-import { useData, withBase } from 'vitepress'
-import { tools } from './menu.mjs'
+import { useData } from 'vitepress'
+import ToolFooter from './ToolFooter.vue'
 import { weights } from './weights.mjs'
 import { units, numberOf, magnetic, wall, skin, composition } from './physics.mjs'
 
@@ -29,6 +29,7 @@ const selected = ref({})
 const rows = ref([])
 const elements = Object.keys(weights).sort()
 function reset() {
+  if (modes) mode.value = Object.keys(modes)[0]
   values.value = { M: '1000', density: '', H: '1000', B: '10000', A: '10', K: '100', Ms: '800',
     f: '1', rho: '1.724', sigma: '58', mur: '1' }
   selected.value = { M: 'emu/cm³', H: 'Oe', B: 'G', density: 'g/cm³',
@@ -47,7 +48,7 @@ const result = computed(() => {
     if (id === 'composition') data = composition(rows.value, mode.value)
     if (id === 'magnetic-units') {
       let density
-      if (mode.value === 'M' && (massInput.value || values.value.density.trim())) {
+      if (mode.value === 'M' && values.value.density.trim()) {
         density = si('density')
       }
       data = magnetic(mode.value, raw(mode.value), selected.value[mode.value], density)
@@ -63,6 +64,18 @@ const result = computed(() => {
     return { error: error.message }
   }
 })
+
+function switchMode(key) {
+  if (key === mode.value) return
+  if (id === 'skin-depth') {
+    const prev = mode.value
+    let input
+    try { input = numberOf(values.value[prev], labels[prev]) } catch { input = NaN }
+    const next = 1 / (input * units[prev][selected.value[prev]] * units[key][selected.value[key]])
+    values.value[key] = next > 0 && Number.isFinite(next) ? String(+next.toPrecision(12)) : ''
+  }
+  mode.value = key
+}
 
 function reverse() {
   rows.value = result.value.data.map(([symbol, value]) => ({ symbol, amount: String(+value.toPrecision(12)) }))
@@ -101,11 +114,11 @@ async function copy() {
           </div>
           <div v-if="modes" class="switch" role="group" aria-label="計算の種類">
             <button v-for="(name, key) in modes" :key="key" type="button"
-              :aria-pressed="mode === key" @click="mode = key">{{ name }}</button>
+              :aria-pressed="mode === key" @click="switchMode(key)">{{ name }}</button>
           </div>
           <div v-for="key in fields" :key="key" class="field">
             <label :for="'val-' + key">{{ labels[key] }}<template v-if="key === 'K'"> K<sub>eff</sub></template>
-              <span v-if="key === 'density' && !massInput">（質量磁化への換算時のみ）</span>
+              <span v-if="key === 'density'">（質量磁化と体積磁化の相互換算時のみ）</span>
             </label>
             <div class="pair">
               <input :id="'val-' + key" v-model="values[key]" type="text"
@@ -135,10 +148,13 @@ async function copy() {
                 @click="rows.push({ symbol: '', amount: '' })">＋ 元素を追加</button>
               <button type="button" class="action" :disabled="!result.data" @click="reverse">結果から逆変換</button>
             </div>
-            <p class="hint">合計が100以外でも、比率を保って100%に換算します。</p>
+            <p class="hint">合計が100以外でも比率を保ちます。上のボタンは入力値の単位を切り替えます。計算した組成を引き継ぐには「結果から逆変換」を使います。</p>
           </template>
-          <p v-if="id === 'skin-depth'" class="hint">入力例は銅（約20 °C）に相当します。</p>
-          <p v-if="id === 'domain-wall'" class="hint">一軸異方性をもつ180°磁壁を仮定します。</p>
+          <p v-if="id === 'magnetic-units'" class="hint">{{ mode === 'M'
+            ? 'emu/g と A·m²/kg は同じ数値です。密度を入力すると体積当たりの値と質量当たりの値を両方表示します。'
+            : 'テスラ表示でも、μ₀H は「磁場 H」、B は「磁束密度 B」を選びます。' }}</p>
+          <p v-if="id === 'skin-depth'" class="hint">銅（約20 °C）の例です。周波数は角周波数 ω を 2π で割った値です。抵抗率と導電率を切り替えると、逆数に換算します。</p>
+          <p v-if="id === 'domain-wall'" class="hint">一軸異方性をもつ180°磁壁を仮定します。Kₑff が正のときに使えます。磁壁幅 δ は幅パラメータ Δ の π 倍です。</p>
         </section>
         <section class="answers" aria-label="計算結果">
           <div class="bar">
@@ -150,7 +166,7 @@ async function copy() {
             <dl v-else>
               <div v-for="([name, n, unit], index) in result.data" :key="name"
                 :class="{ primary: index === 0 && id !== 'composition' }">
-                <dt>{{ !unit && index === 0 ? labels[mode] : name }}</dt>
+                <dt>{{ !unit && index === 0 ? (mode === 'M' && massInput && !values.density.trim() ? '質量磁化 σ' : labels[mode]) : name }}</dt>
                 <dd>{{ format(n) }} <span v-if="unit || index === 0">{{ unit || name }}</span></dd>
               </div>
             </dl>
@@ -159,10 +175,7 @@ async function copy() {
       </div>
       <p class="local">値を変更すると、このブラウザ内で自動計算します。</p>
       <div class="vp-doc notes"><slot /></div>
-      <nav aria-label="他の物性計算ツール">
-        <a v-for="item in tools.filter(t => !t.link.endsWith('/' + id))" :key="item.link"
-          :href="withBase(item.link)" :target="item.target" :rel="item.rel">{{ item.text }} <span aria-hidden="true">{{ item.target ? '↗' : '→' }}</span></a>
-      </nav>
+      <ToolFooter />
     </main>
   </div>
 </template>

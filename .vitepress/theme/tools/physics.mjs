@@ -19,7 +19,7 @@ export const units = {
 }
 
 export function numberOf(input, label) {
-  const s = String(input).trim()
+  const s = String(input).trim().replaceAll('−', '-')
   const n = Number(s)
   if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s) || !Number.isFinite(n)) {
     throw new Error(label + 'に数値を入力してください。')
@@ -35,7 +35,10 @@ function positive(value, label) {
 export function magnetic(kind, value, unit, density) {
   const factors = units[kind]
   if (!Object.hasOwn(factors, unit)) throw new Error('測定量と単位を確認してください。')
-  if (factors[unit] === null || density != null) positive(density, '密度')
+  if (density != null) positive(density, '密度')
+  if (factors[unit] === null && density == null) {
+    return [['emu/g', value], ['A·m²/kg', value]]
+  }
   const scale = factors[unit] ?? density
   const si = value * scale
   return Object.entries(factors)
