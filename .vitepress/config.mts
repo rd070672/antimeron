@@ -55,17 +55,14 @@ export default defineConfig({
   markdown: {
     ...math.markdown,
     preConfig(md) {
-      // タイトル直後は執筆日→いいね、本文末尾はいいね→最終更新の順にする。
+      // タイトル直後に執筆日といいねを置く。末尾は記事フッターで表示する。
       md.core.ruler.after('block', 'article-favorite', state => {
         const article = articleForPath(state.env.relativePath ?? '')
         if (!article) return
         const heading = state.tokens.findIndex(t => t.type === 'heading_close' && t.tag === 'h1')
-        const favoriteButton = (position: 'top' | 'bottom') => {
-          const button = new state.Token('html_block', '', 0)
-          button.content = '<ArticleFavorite link="' + article.link + '" position="' + position + '" />\n'
-          return button
-        }
-        state.tokens.splice(heading + 1, 0, favoriteButton('top'))
+        const button = new state.Token('html_block', '', 0)
+        button.content = '<ArticleFavorite link="' + article.link + '" position="top" />\n'
+        state.tokens.splice(heading + 1, 0, button)
         // 冒頭の資料欄が h3 の旧稿や、資料欄のない講義録・周期表も対象。
         const sections = state.tokens.flatMap((token, index) =>
           token.type === 'heading_open' && token.level === 0 && index > heading ? [index] : [])
@@ -75,7 +72,6 @@ export default defineConfig({
         const card = new state.Token('html_block', '', 0)
         card.content = '<RelatedReading />\n'
         state.tokens.splice(start ?? heading + 2, 0, card)
-        state.tokens.push(favoriteButton('bottom'))
       })
     }
   },
@@ -89,6 +85,7 @@ export default defineConfig({
       frontmatter.articles = Array.from(catalog.articles.values())
     } else if (article) {
       frontmatter.pageClass = 'article-page'
+      frontmatter.articleLink = article.link
       frontmatter.relatedReading = related.get(article.link.slice(1))
       frontmatter.writtenOn = writingDates.get(article.link)
       const share = new URL('https://x.com/intent/tweet')

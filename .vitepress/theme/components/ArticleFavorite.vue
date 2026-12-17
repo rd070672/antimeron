@@ -67,7 +67,7 @@ const updated = computed(() => frontmatter.value.updatedAt && new Date(frontmatt
 .share-x .vpi-social-x { width: 16px; height: 16px; }
 .article-meta .share-x:hover { background: #2a2d31; color: #fff; }
 .share-x:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
-.article-date + .article-favorite { margin-top: 8px; }
+.article-date + .article-favorite { margin: 8px 0 16px; }
 .article-favorite:has(+ .article-date) { margin-bottom: 8px; }
 .article-favorite + .article-date { margin-top: 0; }
 .article-favorite {
@@ -75,7 +75,6 @@ const updated = computed(() => frontmatter.value.updatedAt && new Date(frontmatt
   align-items: center;
   flex-wrap: wrap;
   gap: 8px 12px;
-  margin: 16px 0;
   font-size: 14px;
 }
 .article-favorite a {
