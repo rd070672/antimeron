@@ -89,3 +89,6 @@ th {color:var(--sub);font-size:13px}
 .energies input[data-demo] {border-style:dashed;border-color:var(--film)}
 .surfaces {grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:540px){.step .energies{grid-template-columns:1fr}}
+
+.layers small {display:block;font-size:13px;color:var(--sub);font-weight:400;margin-top:5px;line-height:1.6}
+@media(max-width:440px){.layers label {display:flex;flex-direction:column}.layers :is(input,select){padding-inline:5px}.layers small {font-size:12px}.layers label:nth-child(n+7) {grid-column:1/-1}}

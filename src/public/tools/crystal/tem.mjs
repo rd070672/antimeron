@@ -3,7 +3,7 @@ import { projection, reflections, phaseImage, field, columnImage, wavelength } f
 
 const $=id=>document.getElementById(id)
 const names=['欠損前','欠損後','差分']
-const size=384
+const size=384,height=size+48
 const navy='#101724',cyan='#48c9ff',orange='#ff9d5c'
 const fixed=(x,d=2)=>Number(x.toFixed(d)).toString()
 const signed=x=>(x>0?'+':'')+fixed(x)
@@ -15,7 +15,7 @@ for(const group of ['images','patterns']){
     const fig=document.createElement('figure'),title=document.createElement('figcaption')
     title.textContent=name
     const canvas=document.createElement('canvas')
-    canvas.width=canvas.height=size
+    canvas.width=size;canvas.height=height
     canvas.setAttribute('aria-label',(group==='images'?'実空間像':'電子回折図形')+'・'+name)
     canvas.onclick=e=>pick(group,e)
     fig.append(title,canvas)
@@ -67,7 +67,9 @@ function update(){
     points=field(z,span,2*width)
     images=mode==='column'?columnImage(points,params):phaseImage(z,spots,params)
     selected=null
-    column=points.find(p=>Math.abs(p.x)<span/2&&Math.abs(p.y)<span/2)?.c
+    const visible=points.filter(p=>Math.max(Math.abs(p.x),Math.abs(p.y))<span/2)
+    visible.sort((a,b)=>b.c.loss-a.c.loss||Math.hypot(a.x,a.y)-Math.hypot(b.x,b.y))
+    column=visible[0]
     $('beam').textContent='['+z.uvw.join(' ')+']　波長 '+fixed(wavelength(kv)*100,4)+' pm　投影の奥行き（1周期） '+fixed(z.period)+' Å'
     $('methodNote').textContent=mode==='phase'
       ?'薄い試料を仮定した位相コントラストです。焦点ずれは不足焦点を正とします。空孔でも明るく映る場合があります。'
@@ -97,7 +99,10 @@ function axis(value){
   auto=true
   update()
 }
-$('zoneForm').onsubmit=e=>{e.preventDefault();axis($('uvw').value)}
+$('applyZone').onclick=()=>axis($('uvw').value)
+$('uvw').onkeydown=e=>{
+  if(e.key==='Enter'){e.preventDefault();axis($('uvw').value)}
+}
 for(const b of $('zones').children)b.onclick=()=>axis(b.dataset.zone)
 function method(value){
   mode=value
@@ -119,11 +124,11 @@ function scaleBar(c,range,unit){
   const w=Math.round(mag*size/range)
   const caption=fixed(mag,4)+' '+unit
   c.font='600 23px system-ui'
-  c.fillStyle='#0a101ee6'
-  c.fillRect(0,size-65,Math.max(c.measureText(caption).width,w)+36,65)
+  c.fillStyle=navy
+  c.fillRect(0,size,size,height-size)
   c.fillStyle='#fff'
-  c.fillText(caption,16,size-31)
-  c.fillRect(16,size-19,w,5)
+  c.fillText(caption,24+w,size+33)
+  c.fillRect(14,size+22,w,4)
 }
 function ring(c,x,y,r,broken){
   c.save()
@@ -159,14 +164,15 @@ function drawImages(){
       }
     }
     if(column){
-      const p=points.find(p=>p.c===column&&Math.max(Math.abs(p.x),Math.abs(p.y))<params.span/2)
-      if(p)ring(c,size*(.5+p.x/params.span),size*(.5-p.y/params.span),Math.min(33,Math.max(13,size*.85/params.span)),false)
+      const p=column
+      ring(c,size*(.5+p.x/params.span),size*(.5-p.y/params.span),Math.min(33,Math.max(13,size*.85/params.span)),false)
     }
     scaleBar(c,params.span,'Å')
   }
   const lost=z.columns.filter(c=>c.lost.length).length
-  const detail=column?'緑の円　'+column.total+' 個中 '+column.lost.length+' 個欠損'+(column.lost.length?'（'+[...new Set(column.lost)].join('、')+'）':'')+
-    '　原子列の寄与低下 '+fixed(100*column.loss)+' %':'視野内に原子列がありません。'
+  const col=column?.c
+  const detail=col?'緑の円　'+col.total+' 個中 '+col.lost.length+' 個欠損'+(col.lost.length?'（'+[...new Set(col.lost)].join('、')+'）':'')+
+    '　原子列の寄与低下 '+fixed(100*col.loss)+' %':'視野内に原子列がありません。'
   $('columnInfo').textContent='1周期の '+z.columns.length+' 列中 '+lost+' 列に空孔\n'+detail+(phase?'（HAADF近似）':'')
 }
 const diffractionScale=()=>size*.45/params.radius
@@ -204,12 +210,14 @@ function patterns(){
 }
 function pick(group,e){
   const area=e.target.getBoundingClientRect()
-  const x=e.offsetX/area.width-.5,y=.5-e.offsetY/area.height
+  if(e.offsetY>=area.width)return
+  const x=e.offsetX/area.width-.5,y=.5-e.offsetY/area.width
   let best=Infinity
   if(group==='images'){
     for(const p of points){
+      if(Math.max(Math.abs(p.x),Math.abs(p.y))>=params.span/2)continue
       const d=(p.x-params.span*x)**2+(p.y-params.span*y)**2
-      if(d<best){best=d;column=p.c}
+      if(d<best){best=d;column=p}
     }
     drawImages()
   }else{
@@ -263,7 +271,7 @@ $('csv').onclick=()=>{
 }
 $('imageSave').onclick=()=>{
   const page=document.createElement('canvas')
-  page.width=3*(size+16)+16;page.height=2*size+222
+  page.width=3*(size+16)+16;page.height=2*height+222
   const c=page.getContext('2d')
   c.fillStyle='#192130';c.fillRect(0,0,page.width,page.height)
   c.font='600 22px system-ui';c.fillStyle='white'
@@ -273,12 +281,12 @@ $('imageSave').onclick=()=>{
     const x=16+i*(size+16)
     c.fillStyle='white';c.fillText(names[i],x,78)
     c.drawImage($('images').children[i].lastChild,x,92)
-    c.drawImage($('patterns').children[i].lastChild,x,144+size)
+    c.drawImage($('patterns').children[i].lastChild,x,144+height)
   }
-  c.fillText('電子回折　半径上限 '+params.radius+' Å⁻¹　カメラ長 '+params.length+' mm',16,size+129)
+  c.fillText('電子回折　半径上限 '+params.radius+' Å⁻¹　カメラ長 '+params.length+' mm',16,height+129)
   c.font='20px system-ui'
-  c.fillText('差分は欠損後 − 欠損前　青は低下、橙は増加。行ごとに差分の絶対値の最大で規格化。',16,2*size+174)
-  c.fillText('緑の円は選択位置、破線は空孔の投影位置。薄い試料を想定した相対比較。',16,2*size+204)
+  c.fillText('差分は欠損後 − 欠損前　青は低下、橙は増加。行ごとに差分の絶対値の最大で規格化。',16,2*height+174)
+  c.fillText('緑の円は選択位置、破線は空孔の投影位置。薄い試料を想定した相対比較。',16,2*height+204)
   page.toBlob(blob=>save('tem.png',blob))
 }
 function reset(){

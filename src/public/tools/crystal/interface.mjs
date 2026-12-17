@@ -1,4 +1,4 @@
-import { materials, planes, compare, direction, terminations, translations, join, adhesion } from './surface.mjs'
+import { materials, filmGroups, films, planes, compare, direction, terminations, translations, join, adhesion } from './surface.mjs'
 import { supercell } from './cell.mjs'
 import { Viewer } from './render.mjs'
 import { exportCIF, exportPOSCAR } from './export.mjs'
@@ -18,8 +18,8 @@ const button=(text,action)=>{
 const viewer=new Viewer($('view'))
 let matches,active,model,fixed=false,expanded=false
 const faceName=g=>g.surface.material.name+' ('+g.surface.hkl+')'
-const sample=k=>materials.find(m=>m.name===$('mat'+k).value)
-const read=k=>({...sample(k),a:value('a'+k),c:value('c'+k)})
+const sample=k=>(k==='S'?materials:films).find(m=>m.name===$('mat'+k).value)
+const read=k=>({...sample(k),a:value('a'+k),c:sample(k).c?value('c'+k):undefined})
 const filters=m=>!fixed || m.s.surface.hkl===$('faceS').value
 
 function material(k) {
@@ -238,7 +238,13 @@ function reset(){
   energy()
 }
 for(const k of ['S','F']){
-  options('mat'+k,materials.map(m=>[m.name,m.name+'　'+m.type]))
+  if(k==='S')options('matS',materials.map(m=>[m.name,m.name+'　'+m.type]))
+  else for(const [label,items] of filmGroups){
+    const group=document.createElement('optgroup')
+    group.label=label
+    for(const m of items)group.append(new Option(m.name+'　'+m.type,m.name))
+    $('matF').append(group)
+  }
   $('mat'+k).onchange=()=>{material(k);search()}
   $('face'+k).onchange=()=>{if($('result').hidden)search();else select()}
   $('a'+k).oninput=$('c'+k).oninput=search

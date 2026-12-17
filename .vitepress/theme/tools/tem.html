@@ -5,10 +5,10 @@
 <button data-zone="0 0 1">[001]</button><button data-zone="1 0 0">[100]</button>
 <button data-zone="0 1 0">[010]</button><button data-zone="1 1 0">[110]</button><button data-zone="1 1 1">[111]</button>
 </div>
-<form class="toolbar" id="zoneForm">
+<div class="toolbar">
 <label for="uvw">任意の [uvw]</label><input id="uvw" value="0 0 1" autocomplete="off" spellcheck="false">
-<button>方位を適用</button>
-</form>
+<button id="applyZone">方位を適用</button>
+</div>
 <p class="hint">表示セルを基準に、整数3個を空白で区切ります。下の立体図もこの方位に合わせます。</p>
 <div class="settings">
 <label>加速電圧（kV）<input id="kv" type="number" min="20" max="1000" value="200"></label>

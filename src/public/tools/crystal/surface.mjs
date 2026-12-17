@@ -11,6 +11,26 @@ export const materials = [
   ['Mg','hcp',3.209,5.211]
 ].map(([name,type,a,c])=>({ name,type,a,c }))
 
+// Sort each film group by the atomic number of the metal.
+// Mn and MnN use face-centred tetragonal axes.
+const lookup=name=>materials.find(m=>m.name===name)
+export const filmGroups=[
+  ['金属',[
+    lookup('Cr'),{name:'Mn',type:'γ・面心正方',a:3.796,c:3.592},
+    ...['Fe','Co','Ni','Cu'].map(lookup)
+  ]],
+  ['二元系',[
+    {name:'ScN',type:'岩塩',a:4.440},{name:'TiN',type:'岩塩',a:4.238},
+    {name:'VN',type:'岩塩',a:4.137},{name:'MnN',type:'θ・正方晶岩塩',a:4.256,c:4.189},
+    {name:'Fe4N',type:'γ′・逆ペロブスカイト',a:3.795},{name:'NiO',type:'岩塩',a:4.177}
+  ]],
+  ['その他の薄膜',[
+    ...['Al','Ti','Pd'].map(lookup),{name:'Ta',type:'bcc',a:3.306},
+    lookup('W'),lookup('Pt')
+  ]]
+]
+export const films=filmGroups.flatMap(([,items])=>items)
+
 const identity=[[1,0,0],[0,1,0],[0,0,1]]
 const face=[[0,.5,.5],[.5,0,.5],[.5,.5,0]]
 const body=[[-.5,.5,.5],[.5,-.5,.5],[.5,.5,-.5]]
@@ -20,18 +40,19 @@ const wrap=x=>Math.abs(x-Math.round(x))<1e-8 ? 0 : x-Math.floor(x)
 const degrees=180/Math.PI
 const integerRange=n=>Array.from({length:n},(_,i)=>i)
 
-export const planes = m => m.type==='hcp' ? ['001','100','110','101','102'] : ['001','110','111','211','113']
+export const planes = m => m.type==='hcp' ? ['001','100','110','101','102'] : m.c ? ['001','100','110','101','111'] : ['001','110','111','211','113']
 function crystal(m) {
   const {a,c,name,type}=m
   const hex=type==='hcp'
-  if (![a,...(hex?[c]:[])].every(v=>Number.isFinite(v)&&v>=1&&v<=30))
+  if (![a,...(c!==undefined?[c]:[])].every(v=>Number.isFinite(v)&&v>=1&&v<=30))
     throw Error('格子定数を 1〜30 Å で指定してください。')
-  const conventional=basis([a,a,hex?c:a,90,90,hex?120:90])
-  const p=type==='bcc' ? body : (hex || name==='SrTiO3') ? identity : face
+  const conventional=basis([a,a,c??a,90,90,hex?120:90])
+  const p=type==='bcc' ? body : (hex || name==='SrTiO3' || name==='Fe4N') ? identity : face
   const [s,t]=name.match(/[A-Z][a-z]?/g)
   const sites=[[s,0,0,0]]
-  if(type==='岩塩')sites.push([t,.5,.5,.5])
+  if(type==='岩塩'||name==='MnN')sites.push([t,.5,.5,.5])
   if(type==='ダイヤモンド'||type==='閃亜鉛鉱')sites.push([t||s,.25,.25,.25])
+  if(name==='Fe4N')sites.push(...face.map(f=>['Fe',...f]),['N',.5,.5,.5])
   if(hex)sites.push([s,2/3,1/3,.5])
   if(name==='SrTiO3')sites.push(['Ti',.5,.5,.5],['O',0,.5,.5],['O',.5,0,.5],['O',.5,.5,0])
   return {p,base:p.map(v=>cart(conventional,v)),sites:sites.map(([s,...f])=>({s,p:cart(conventional,f)}))}

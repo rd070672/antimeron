@@ -46,9 +46,9 @@ $$
 
 上下が等価な二面を持つ化学量論的なスラブを用意する。全エネルギーを $E_{\mathrm{slab}}$、同じ面内ひずみのバルクの式単位あたりのエネルギーを $e_{\mathrm{bulk}}$、スラブの式単位数を $N$、片面の面積を $A_{\mathrm{surf}}$ とする。単体では式単位を原子と読み替える。エネルギーを eV、面積を Å² で入れると、表面エネルギーは次式で得られる。
 
-$
+$$
 \gamma=16.02176634\,\frac{E_{\mathrm{slab}}-N e_{\mathrm{bulk}}}{2A_{\mathrm{surf}}}
-$
+$$
 
 二面の終端が異なると、単純な差し引きで分かるのは両面の寄与の和までである。非化学量論表面では各元素の化学ポテンシャルも指定する。[表面スラブの作成と収束](https://ceder.berkeley.edu/publications/2013_Wenhao_Sun_Surface_Slabs.pdf)
 
@@ -56,10 +56,12 @@ $
 
 ## 格子定数の参照先
 
-初期値は室温付近のバルクの概算値である。成長温度での比較や第一原理計算では、実測値や同じ計算条件で最適化した値に置き換える。
+初期値は各構造の参考値である。薄膜は金属、二元系、その他の薄膜に分け、各群を主な金属元素の原子番号順に並べた。Mn は面心正方晶にひずんだ γ 相の推定値、MnN は θ 相の正方晶、Fe₄N は γ′ 相を使う。室温の安定相と異なる場合がある。成長温度での比較や第一原理計算では、実測値や同じ計算条件で最適化した値に置き換える。
 
 - [信光社の MgO 基板](https://www.shinkosha.com/product/epi_substrate/mgo/)・[SrTiO₃ 基板](https://www.shinkosha.com/product/epi_substrate/srtio3/)
 - [WebElements の結晶構造表（Fe）](https://www.webelements.com/iron/crystal_structure_pdb.html)・[Si と Ge の格子定数](https://www.ioffe.ru/SVA/NSM/Semicond/SiGe/basic.html)
 - [半導体の格子定数（北海道大学、表1.2）](https://eprints.lib.hokudai.ac.jp/repo/huscap/all/91024/NEMOTO_Kazuhiro.pdf#page=40)
+- [γ-Mn の格子定数の推定](https://doi.org/10.1103/PhysRevB.75.054419)・[θ-MnN の面心正方晶表示](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=927879)・[γ′-Fe₄N の結晶構造](https://pubs.acs.org/cgdefu/article/22/7/4618/377239/Iron-Nitride-Thin-Films-Growth-Structure-and)
+- [ScN・TiN・VN の格子定数](https://doi.org/10.1016/S0039-6028(03)00927-0)・[NiO の岩塩構造](https://www.sciencedirect.com/science/article/pii/S0040609011000691)・[α-Ta の体心立方構造](https://www.sciencedirect.com/science/article/pii/S1359645416309661)
 
 </StructurePanel>
