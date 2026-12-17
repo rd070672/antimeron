@@ -1,6 +1,7 @@
 import { groups, standard, systems, systemOf, groupName, element, numeric, parameters,
   basis, cell, primitive, supercell, det, viewDirection } from './cell.mjs'
 import { parse } from './parse.mjs'
+import { exportCIF, exportPOSCAR } from './export.mjs'
 import { Viewer } from './render.mjs'
 
 const $=id=>document.getElementById(id)
@@ -166,6 +167,7 @@ function setCell(which){
     const p=parameters(current.base).map(v=>Number(v.toFixed(4)))
     $('measure').textContent='a, b, c = '+p.slice(0,3).join(', ')+' Å　 α, β, γ = '+p.slice(3).join('°, ')+'°'
     showError('cellError')
+    showError('saveError')
     render()
   }catch(e){
     if(which==='super')$('repeat').hidden=false
@@ -255,5 +257,17 @@ $('png').onclick=()=>{
   viewer.draw()
   const link=document.createElement('a')
   link.href=$('view').toDataURL('image/png');link.download='crystal.png';link.click()
+}
+for (const [id, name, serialize] of [['cif','crystal.cif',exportCIF],['poscar','POSCAR',exportPOSCAR]]) {
+  $(id).onclick=()=>{
+    try {
+      const link=document.createElement('a')
+      link.download=name
+      // A text/plain download can gain an unwanted .txt extension on Windows.
+      link.href=URL.createObjectURL(new Blob([serialize(current)],{type:'application/octet-stream'}))
+      try { link.click() } finally { setTimeout(()=>URL.revokeObjectURL(link.href),1000) }
+      showError('saveError')
+    } catch(e) { showError('saveError',e) }
+  }
 }
 sample(0)

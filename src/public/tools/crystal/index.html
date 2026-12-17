@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="CIF・POSCARの読み込み、結晶系と空間群からの手入力、原始胞やスーパーセルの3D表示。ブラウザ内だけで処理します。">
-<title>結晶構造ビューア | Bussei.wiki</title>
+<title>結晶Viewer | Bussei.wiki</title>
 <link rel="icon" href="/images/favicon.png">
 <link rel="stylesheet" href="./viewer.css">
 <script type="module" src="./app.mjs"></script>
@@ -19,10 +19,11 @@
 <a href="/tools/domain-wall">磁壁幅・交換長計算</a>
 <a href="/tools/skin-depth">表皮深さ計算</a>
 <a href="/tools/composition">at.%⇔wt.%変換</a>
+<a href="/tools/xray">X線吸収端・蛍光X線</a>
 </div></details>
 <button id="theme" aria-label="配色を切り替える">明暗切替</button></nav></div></header>
 <div class="hero"><div class="wrap">
-<p>Tools</p><h1>結晶構造ビューア</h1>
+<p>Tools</p><h1>結晶Viewer</h1>
 <p>ファイル名・内容・手入力値は、このブラウザ内だけで処理します。サイト運営者や外部サービスには送信しません。</p>
 </div></div>
 <main class="wrap">
@@ -86,9 +87,15 @@
 <div class="toolbar options">
 <label>原子の大きさ<input id="size" type="range" min="40" max="185" value="100"></label>
 <label>結合距離（Å）<input type="number" min="0.1" step="0.1" id="cutoff" placeholder="自動"></label>
-<button id="png">PNG 保存</button>
 </div>
 <p class="hint">ドラッグで回転、ホイール・ピンチで拡大縮小。方位は整数3個を空白で区切って指定します。</p>
+<div class="toolbar">
+<button id="png">PNG 保存</button>
+<button id="cif">CIF 保存</button>
+<button id="poscar">POSCAR 保存</button>
+</div>
+<p class="hint">PNG は現在の視点の画像です。CIF（P1）と POSCAR（Direct）は表示中のセルの格子と全原子位置を保存します。境界の複製、入力時のコメント、原子の固定条件や速度は含みません。</p>
+<p id="saveError" class="warning" role="alert" hidden></p>
 </section>
 </div>
 <section class="notes">
@@ -98,7 +105,7 @@
 <p>[uvw] は直接格子の方向、(hkl) の法線は逆格子の方向です。指定した側からセルの中心を見ます。原子の大きさは模式的です。結合線は表示原子間の距離を基準に引き、化学結合を判定するものではありません。</p>
 <details><summary>対応形式・データの取り扱い</summary>
 <p>通常の小分子・無機結晶の CIF（分率座標）と VASP の POSCAR・CONTCAR が対象です。CIF は明示された対称操作を優先します。空間群の表記から設定が一意に決まらない場合は、表示された軸・原点の設定を確認してください。部分占有や混合サイト、磁気対称性には対応していません。</p>
-<p>ファイルと手入力データはサーバーに送らず、このページからブラウザの永続ストレージにも書き込みません。ページ表示時の IP アドレスなどは配信元に記録されることがあります。「PNG 保存」で作成した画像はご自身の端末に残ります。</p>
+<p>ファイルと手入力データはサーバーに送らず、このページからブラウザの永続ストレージにも書き込みません。ページ表示時の IP アドレスなどは配信元に記録されることがあります。保存した画像と構造ファイルはご自身の端末に残ります。</p>
 <p>対称操作のデータは <a href="https://spglib.readthedocs.io/en/stable/">spglib</a> に基づきます。<a href="./groups.mjs">データとライセンス</a> ・ <a href="https://vasp.at/wiki/POSCAR">POSCAR 形式</a> ・ <a href="/privacy">プライバシーポリシー</a></p>
 </details></section>
 </main>
