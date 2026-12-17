@@ -2,8 +2,8 @@
 layout: page
 sidebar: false
 aside: false
-title: ツール一覧
-description: 物性値の換算、結晶構造や界面の設計、電子回折、X線分光のツールをブラウザで利用できます。
+title: 物性計算ツール
+description: 単位換算や物性計算、物性データの検索、材料解析や実験設計をブラウザで行えます。
 ---
 
 <script setup>

@@ -70,9 +70,12 @@ features:
 
 <script setup>
 import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
+import HomeTools from '../.vitepress/theme/tools/HomeTools.vue'
 </script>
 
 <RecentArticles />
+
+<HomeTools />
 
 ## 理論・計算 {#計算}
 
