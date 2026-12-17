@@ -5,7 +5,7 @@ export const tools = [
   { text: '磁壁幅・交換長計算', link: '/tools/domain-wall', category: '磁気', summary: '交換スティフネスや異方性から磁壁の幅と交換長を見積もります。' },
   { text: '結晶構造ビューア', link: '/tools/crystal/', category: '結晶構造・回折', summary: 'CIF・POSCAR や手入力から結晶を立体表示し、原子空孔を配置します。' },
   { text: '粉末XRDシミュレーション', link: '/tools/xrd', category: '結晶構造・回折', summary: '結晶構造とX線の波長から粉末回折パターンを描き、ピークの面指数と面間隔を調べます。' },
-  { text: 'TEM像・電子回折', link: '/tools/tem', category: '結晶構造・回折', summary: '入射方位を変え、原子空孔による像と回折強度の変化を比較します。' },
+  { text: 'TEM像・電子回折', link: '/tools/tem', category: '結晶構造・回折', summary: '方位や欠損による像と回折図形の変化を比較し、原子対分布関数（ePDF）を解析します。' },
   { text: 'at.%⇔wt.%変換', link: '/tools/composition', category: '材料設計', summary: '元素の原子量を使い、原子百分率と質量百分率を相互に換算します。' },
   { text: '混合エンタルピー計算', link: '/tools/mixing', category: '材料設計', summary: '合金の混合エンタルピーを見積もり、指定範囲で最小・最大となる組成を提案します。' },
   { text: '結晶界面設計', link: '/tools/interface', category: '材料設計', summary: '基板と薄膜の面を比較して接合セルを作り、界面エネルギーを求めます。' },

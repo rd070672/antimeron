@@ -1,4 +1,5 @@
 import { observeCell, zoneView, microscopyExample } from './app.mjs'
+import { pdfPanel } from './pdf-panel.mjs'
 import { projection, reflections, phaseImage, field, columnImage, wavelength } from './diffraction.mjs'
 
 const $=id=>document.getElementById(id)
@@ -289,7 +290,9 @@ $('imageSave').onclick=()=>{
   c.fillText('緑の円は選択位置、破線は空孔の投影位置。薄い試料を想定した相対比較。',16,2*height+204)
   page.toBlob(blob=>save('tem.png',blob))
 }
+const pdf=pdfPanel(save)
 function reset(){
+  pdf.reset()
   for(const el of document.querySelectorAll('#tem input'))el.value=el.defaultValue
   $('rings').checked=true
   $('sort').value='loss'
@@ -310,6 +313,7 @@ $('reset').onclick=$('clear').onclick=()=>{
 observeCell((model,result)=>{
   if(parent!==model)auto=true
   parent=model;current=result
+  pdf.structure(parent,current)
   schedule()
 })
 reset()
