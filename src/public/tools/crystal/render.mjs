@@ -214,12 +214,25 @@ export class Viewer {
       const len=compact?22:28, projection=Math.hypot(dx,dy)
       ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx*len,y+dy*len);ctx.stroke()
       ctx.beginPath();ctx.arc(x+dx*len,y+dy*len,2.6,0,Math.PI*2);ctx.fill()
-      const gap=len+12/Math.max(.1,projection)
-      const tx=x+dx*gap
-      let ty=y+dy*gap+(projection<.1?12:0)
-      if(axes.some(([a,b])=>Math.abs(a-tx)<11&&Math.abs(b-ty)<14))ty+=ty<y?15:-15
-      axes.push([tx,ty])
-      ctx.fillText('abc'[i],tx,ty)
+      axes.push({dx,dy,projection,len,color:ctx.fillStyle})
+    }
+    const placed=[]
+    for(const [i,{dx,dy,projection,len,color}] of axes.entries()){
+      const angle=projection<.1 ? Math.PI/2 : Math.atan2(dy,dx)
+      const r=len*projection+13
+      // Keep nearly coincident axis labels clear of all three projected lines.
+      for (const offset of [0,.55,-.55,1,-1,1.6,-1.6,2.2,-2.2,Math.PI]) {
+        const tx=r*Math.cos(angle+offset),ty=r*Math.sin(angle+offset)
+        if(placed.some(([a,b])=>Math.abs(a-tx)<13&&Math.abs(b-ty)<16))continue
+        if(axes.some(a=>{
+          const t=Math.min(a.len,Math.max(0,(tx*a.dx+ty*a.dy)/Math.max(.001,a.projection**2)))
+          return Math.hypot(tx-t*a.dx,ty-t*a.dy)<10
+        }))continue
+        placed.push([tx,ty])
+        ctx.fillStyle=color
+        ctx.fillText('abc'[i],x+tx,y+ty)
+        break
+      }
     }
     ctx.restore()
   }

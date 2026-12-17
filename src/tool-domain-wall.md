@@ -13,7 +13,7 @@ import ToolPanel from '../.vitepress/theme/tools/ToolPanel.vue'
 
 <ToolPanel>
 
-## 原理
+## 磁壁幅と交換長の計算式
 
 交換スティフネスを $A$、正の有効一軸異方性定数を $K_{\mathrm{eff}}$、飽和磁化を $M_{\mathrm{s}}$ とする。一次元の180°磁壁で、磁化の傾きに対する交換エネルギーと異方性エネルギーがつり合うとき、磁壁幅パラメータ $\Delta$ と磁壁幅 $\delta$ は次式で与えられる。
 

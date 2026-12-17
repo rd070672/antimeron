@@ -1,17 +1,13 @@
 import { groups, standard, systems, systemOf, groupName, element, numeric, parameters,
   basis, cell, primitive, supercell, det, viewDirection } from './cell.mjs'
+import { suggest, fgat, fgatNote } from './positions.mjs'
 import { parse } from './parse.mjs'
 import { exportCIF, exportPOSCAR } from './export.mjs'
 import { Viewer } from './render.mjs'
 
 const $=id=>document.getElementById(id)
-const root=document.documentElement
-root.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'
 const viewer=new Viewer($('view'))
-$('theme').onclick=()=>{
-  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'
-  viewer.redraw()
-}
+window.addEventListener('palette',()=>viewer.redraw())
 function options(el,items,choice){
   el.replaceChildren(...items.map(([value,label])=>new Option(label,value)))
   if(items.some(([v])=>String(v)===String(choice)))el.value=choice
@@ -41,7 +37,8 @@ const samples=[
   ['閃亜鉛鉱型 ZnS',216,[5.41],[['Zn',0,0,0],['S',.25,.25,.25]]],
   ['ペロブスカイト型 SrTiO₃',221,[3.905],[['Sr',0,0,0],['Ti',.5,.5,.5],['O',.5,.5,0]]],
   ['六方最密 Mg',194,[3.21,5.21],[['Mg','1/3','2/3',.25]]],
-  ['ルチル型 TiO₂',136,[4.59,2.96],[['Ti',0,0,0],['O',.305,.305,0]]]
+  ['ルチル型 TiO₂',136,[4.59,2.96],[['Ti',0,0,0],['O',.305,.305,0]]],
+  ['Fe₃GaTe₂（理想化）',194,[4.0794,16.0904],fgat]
 ]
 const metrics=[
   ['a','b','c','α','β','γ'],['a','b','c',90,'β',90],['a','b','c',90,90,90],
@@ -55,6 +52,7 @@ function updateLengths(values=[]){
     const label=document.createElement('label')
     const el=input('格子定数 '+key,values[i]??defaultValues[key])
     el.id='metric-'+key
+    el.oninput=()=>{el.dataset.edited='true'}
     label.append(key,el)
     return label
   }))
@@ -98,7 +96,7 @@ function species(names){
     const f=input('元素 '+(i+1),name)
     f.placeholder='元素 '+(i+1)
     f.maxLength=2
-    f.oninput=refreshSelectors
+    f.oninput=()=>{refreshSelectors();autoFill()}
     return f
   }))
   refreshSelectors()
@@ -107,8 +105,42 @@ function changeCount(){
   const n=+$('arity').value
   const names=Array.from($('species').children,v=>v.value)
   for(const r of [...$('sites').children])if(+r.firstChild.value>=n)r.remove()
-  species(Array.from({length:n},(_,i)=>names[i]??''))
-  for(let i=names.length;i<n;i++)addSite(i,Array(3).fill(i===1 ? 0.5 : ''))
+  const choices=['O','Ti','Fe','Ga','Te','Si','Al','Mg','Cu','Zn','Ni','C','Na','Cl']
+  while(names.length<n)names.push(choices.find(s=>!names.includes(s)))
+  species(names.slice(0,n))
+  if(!$('auto').checked)for(let i=0;i<n;i++){
+    if(![...$('sites').children].some(r=>+r.firstChild.value===i))addSite(i)
+  }
+  autoFill()
+}
+function arrange(sites,names,note) {
+  $('sites').replaceChildren()
+  sites.forEach(([s,...p])=>addSite(names.indexOf(s),p.map(x=>x===1/3?'1/3':x===2/3?'2/3':x)))
+  $('autoNote').textContent=note
+  lockSites()
+}
+function lockSites(){
+  const active=$('auto').checked
+  for(const el of $('sites').querySelectorAll('button,select,input')) el.disabled=active
+  $('addSite').disabled=active
+  $('autoNote').hidden=!active
+}
+function autoFill(){
+  const g=groups[+$('group').value]
+  $('allGroups').value=g.n
+  if(!$('auto').checked)return
+  const names=Array.from($('species').children,input=>{
+    const value=input.value.trim().toLowerCase()
+    return value.charAt(0).toUpperCase()+value.slice(1)
+  })
+  const {sites,note}=suggest(g,names)
+  if(sites===fgat){
+    for(const [key,v] of [['a',4.0794],['c',16.0904]]){
+      const field=$('metric-'+key)
+      if(!field.dataset.edited)field.value=v
+    }
+  }
+  arrange(sites,names,note)
 }
 function readManual(){
   const g=groups[+$('group').value]
@@ -119,7 +151,8 @@ function readManual(){
     s:names[+row.firstChild.value],p:Array.from(row.querySelectorAll('input'),v=>numeric(v.value))
   }))
   if(!names.every(s=>sites.some(a=>a.s===s)))throw Error('各元素の原子位置を1つ以上入力してください。')
-  return cell(basis(params),sites,g.ops,groupName(g),'空間群の設定は '+groupName(g)+' です。')
+  const note=$('auto').checked?$('autoNote').textContent:'空間群の設定は '+groupName(g)+' です。'
+  return cell(basis(params),sites,g.ops,groupName(g),note)
 }
 function source(mode){
   pressed('source','mode',mode)
@@ -132,13 +165,15 @@ function sample(i){
   $('system').value=systemOf(n)
   updateLengths(params)
   updateGroups(n)
-  $('arity').value=sites.length
-  $('sites').replaceChildren()
-  species(sites.map(([s])=>s))
-  sites.forEach(([, ...p],j)=>addSite(j,p))
+  const names=[...new Set(sites.map(([s])=>s))]
+  $('arity').value=names.length
+  $('allGroups').value=n
+  $('auto').checked=true
+  species(names)
+  arrange(sites,names,sites===fgat?fgatNote:'選択した構造例の座標です。')
   const model=readManual()
   model.name=name
-  model.note=groupName(standard[n-1])+'・格子定数は説明用の近似値です。'
+  model.note=groupName(standard[n-1])+'・'+(sites===fgat?fgatNote:'格子定数は説明用の近似値です。')
   load(model)
   $('sample').value=String(i)
 }
@@ -217,15 +252,27 @@ function look(indices,normal=false){
 options($('system'),systems.map((name,i)=>[i,name]))
 options($('arity'),Array.from({length:12},(_,i)=>[i+1,(i+1)+' 元系']))
 options($('sample'),[['','構造例を選択'],...samples.map(([name],i)=>[i,name])])
-$('system').onchange=()=>{$('center').value='';updateGroups();updateLengths()}
-$('center').onchange=()=>updateGroups()
+$('system').onchange=()=>{$('center').value='';updateGroups();updateLengths();autoFill()}
+options($('allGroups'),standard.map(g=>[g.n,groupName(g)+' ・ '+systems[systemOf(g.n)]]))
+$('center').onchange=()=>{updateGroups();autoFill()}
+$('group').onchange=autoFill
+$('auto').onchange=()=>{lockSites();autoFill()}
+$('allGroups').onchange=()=>{
+  const n=+$('allGroups').value
+  if(+$('system').value!==systemOf(n)){
+    $('system').value=systemOf(n)
+    updateLengths()
+  }
+  updateGroups(n)
+  autoFill()
+}
 $('arity').onchange=changeCount
 $('addSite').onclick=()=>addSite()
 $('apply').onclick=()=>{
   try{load(readManual())}catch(e){showError('issue',e)}
 }
 $('sample').onchange=e=>{if(e.target.value!=='')sample(+e.target.value)}
-$('clear').onclick=()=>{
+$('reset').onclick=$('clear').onclick=()=>{
   source('file')
   for(const id of ['nx','ny','nz'])$(id).value='2'
   $('indices').value='1 1 1'

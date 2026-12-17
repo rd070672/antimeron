@@ -11,9 +11,9 @@ Bussei.wiki は、記事の改善に Google アナリティクスを、広告の
 
 ページを開くと、閲覧したページの URL や IP アドレスなどがブラウザから Google に送信されます。Google は、ブラウザに Cookie を保存したり、保存済みの Cookie を読み取ったりすることがあります。詳しくは [Google による情報の利用方法](https://policies.google.com/technologies/partner-sites?hl=ja)をご覧ください。
 
-## 結晶Viewer
+## 結晶構造ビューア
 
-結晶Viewerは広告やアクセス解析を読み込まない独立ページです。選択したファイルの名前・内容、手入力した結晶構造はブラウザ内だけで処理し、サイト運営者や外部サービスに送信しません。PNG・CIF・POSCAR の保存も端末内で完結します。ページを開いた際の IP アドレスなどは、配信元の [GitHub Pages](https://docs.github.com/ja/pages/getting-started-with-github-pages/what-is-github-pages) に記録されます。
+結晶構造ビューアは、選択したファイルの名前・内容や手入力した結晶構造をブラウザ内で処理し、サイト運営者や外部サービスに送信しません。PNG・CIF・POSCAR の保存も端末内で完結します。
 
 ## アクセス解析
 

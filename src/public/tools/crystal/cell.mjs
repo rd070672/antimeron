@@ -10,7 +10,7 @@ export function element(s) {
 }
 export const systems = ['三斜晶系','単斜晶系','斜方晶系','正方晶系','三方晶系','六方晶系','立方晶系']
 export const systemOf = n => [2,15,74,142,167,194,230].findIndex(last => n <= last)
-export const standard = groups.filter((g,i) => i === 0 || groups[i-1].n !== g.n)
+export const standard = /* @__PURE__ */ groups.filter((g,i) => i === 0 || groups[i-1].n !== g.n)
 export const groupName = g => g.n + '  ' + g.hm + (g.choice ? ' :' + g.choice : '')
 export const add = (a,b) => a.map((v,i) => v+b[i])
 export const sub = (a,b) => a.map((v,i) => v-b[i])

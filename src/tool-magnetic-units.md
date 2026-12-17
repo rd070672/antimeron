@@ -13,7 +13,7 @@ import ToolPanel from '../.vitepress/theme/tools/ToolPanel.vue'
 
 <ToolPanel>
 
-## 原理
+## 磁化・磁場の換算式と係数
 
 入力値に換算係数を掛けて SI 単位に直し、出力単位の係数で割る。磁気モーメントの $1\,\mathrm{emu}$ は $10^{-3}\,\mathrm{A\,m^2}$、体積の $1\,\mathrm{cm^3}$ は $10^{-6}\,\mathrm{m^3}$ である。この比が体積磁化の換算係数 $10^3$ になる。
 

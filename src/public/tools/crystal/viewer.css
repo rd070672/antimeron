@@ -10,11 +10,9 @@
 }
 * {box-sizing:border-box}
 [hidden]{display:none!important}
-body {margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,"Yu Gothic UI",sans-serif}
+body {margin:0;background:transparent;display:flow-root;color:var(--ink);font:15px/1.6 system-ui,"Yu Gothic UI",sans-serif}
 h1,h2,p,fieldset {margin:0}
-h1 {font-size:clamp(25px,3.3vw,38px);line-height:1.35;margin:6px 0 10px}
 h2 {font-size:20px;line-height:1.5}
-a {color:var(--blue);text-underline-offset:3px}
 summary,button,select {cursor:pointer}
 button,select,input {
   background:var(--panel);color:inherit;font:inherit;line-height:1.35;
@@ -24,29 +22,12 @@ button,select,input {
 button {background:var(--soft);font-weight:600;white-space:nowrap;font-size:14px}
 button:hover,select:hover,input:hover {border-color:var(--blue)}
 :focus-visible,#drop:focus-within {outline:2px solid var(--blue);outline-offset:2px}
-.wrap {width:min(1184px,100% - 64px);margin:auto}
-.top,nav,.heading,.toolbar,#repeat,#legend,.zoom,.options label,#legend span {display:flex;align-items:center;gap:10px}
-.top,.heading {justify-content:space-between;flex-wrap:wrap}
-.top {min-height:64px}
-.top a {color:inherit;text-decoration:none}
-.brand {font-weight:700;font-size:17px}
-nav {gap:22px;font-size:14px;font-weight:550}
-nav details {position:relative}
-nav details div {
-  position:absolute;right:0;top:36px;z-index:3;padding:12px;
-  border:1px solid var(--line);border-radius:12px;background:var(--panel);
-  min-width:204px;box-shadow:0 10px 20px #0002
-}
-nav details a {display:block;padding:7px}
-nav details a:hover {color:var(--blue)}
-#theme {border-radius:22px;font-size:12px;padding:6px 10px;min-height:32px}
-.hero {background:linear-gradient(100deg,#07132ceb,#102c4dac),url('/images/crystal.jpg') center 68%/cover;color:white;padding:32px 0 68px}
-.hero p:first-child {font-size:14px;font-weight:600;color:#d2ddff}
-.hero p:last-child {font-size:14px;max-width:900px;line-height:1.8}
-.desk {display:grid;grid-template-columns:350px minmax(0,1fr);gap:20px;align-items:start;margin-top:-38px}
+.heading,.toolbar,#repeat,#legend,.zoom,.options label,#legend span {display:flex;align-items:center;gap:10px}
+.heading {justify-content:space-between;flex-wrap:wrap}
+.desk {display:grid;grid-template-columns:350px minmax(0,1fr);gap:20px;align-items:start;margin-top:0}
 .panel {min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 26px #08152c0d}
 .inputs,.viewer {font-size:14px}
-.viewer {position:sticky;top:10px}
+
 .heading span {font-size:14px;font-variant-numeric:tabular-nums;color:var(--sub)}
 .switch {display:flex;background:var(--soft);border-radius:25px;padding:4px;margin:16px 0}
 .switch button {flex:1;border-radius:22px;border-color:transparent;padding:7px 3px}
@@ -69,14 +50,19 @@ nav details a:hover {color:var(--blue)}
 .text {background:transparent;color:var(--blue);border:0;font-size:13px;padding:4px 0;margin-top:7px}
 .pair,.triple,.species,.sites {display:grid;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0}
 .triple,.species {grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
-.sites {grid-template-columns:1.22fr repeat(3,1fr) 28px;align-items:center;gap:4px;margin:4px 0}
+.sites {grid-template-columns:minmax(46px,.92fr) repeat(3,minmax(0,1fr)) 24px;align-items:center;gap:4px;margin:4px 0}
 .sites :is(input,select,button) {margin:0;padding-inline:3px}
+.heads {grid-template-columns:repeat(4,minmax(0,1fr))}
+.sites input:disabled {font-size:12px;padding-inline:1px;letter-spacing:-.02em}
+#sites .sites:has(button:disabled) {grid-template-columns:1fr repeat(3,minmax(0,1fr))}
+#sites button:disabled {display:none}
+#sites select:disabled {appearance:none;text-align:center}
 .sites button {border:0;font-size:18px}
 .heads {color:var(--sub);font-size:13px}
 fieldset {border:none;border-top:1px solid var(--line);padding:0;min-width:0;margin-top:14px}
 legend {padding:0 8px 0 0;margin:0 0 6px}
 .stage {border-radius:10px;overflow:hidden;position:relative;border:1px solid var(--line)}
-#view {display:block;width:100%;height:clamp(405px,47vh,600px);touch-action:none;cursor:grab}
+#view {display:block;width:100%;height:clamp(405px,43vw,600px);touch-action:none;cursor:grab}
 #view:active {cursor:grabbing}
 .zoom {position:absolute;right:10px;top:10px;gap:4px}
 .zoom button {min-height:34px;background:var(--panel);font-size:13px}
@@ -95,22 +81,24 @@ legend {padding:0 8px 0 0;margin:0 0 6px}
 .options label {gap:6px;cursor:pointer}
 input[type=checkbox],input[type=range] {min-height:0;padding:0;margin:0;accent-color:var(--blue)}
 input[type=checkbox] {width:16px;height:16px}
+.inputs .automatic {display:flex;align-items:center;gap:6px}
+.automatic input[type=checkbox] {margin:0}
+#reset {color:var(--blue);margin-left:auto}
+.all {margin-top:10px}
+#autoNote {margin:4px 0 8px}
+#sites :disabled {opacity:1;color:var(--sub);background:var(--soft)}
+button:disabled {opacity:.5;cursor:default}
+#source button {min-width:0}
 input[type=range] {width:96px}
 #cutoff {width:80px}
-.notes {max-width:840px;margin:42px auto 80px;border-top:1px solid var(--line);padding-top:24px}
-.notes p {line-height:1.85;margin:14px 0}
-.notes summary {color:var(--blue);font-weight:600}
 @media (max-width:1020px) {
-  .wrap {width:calc(100% - 32px)}
   .desk {grid-template-columns:308px minmax(0,1fr);gap:12px}
   .panel {padding:16px}
 }
 @media (max-width:800px) {
   .desk {display:flex;flex-direction:column}
   .panel {width:100%}
-  .top {min-height:56px}
-  .hero {padding:20px 0 54px}
-  .viewer {position:static}
+
   .stage #view {height:clamp(310px,80vw,460px)}
   .inputs:not(:has(#upload[hidden])) {display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
   .inputs h2,#source,#issue {grid-column:1/-1}
@@ -119,10 +107,8 @@ input[type=range] {width:96px}
   #drop {padding:12px 4px;gap:3px}
   .examples {margin:0;padding:0;border:0}
   .inputs input,.inputs select,.custom input {font-size:16px}
-  .notes {margin-top:25px}
 }
 @media (max-width:560px) {
-  .wrap {width:calc(100% - 24px)}
   .inputs:not(:has(#upload[hidden])) {display:block}
   .inputs {padding:14px}
   #source {margin:12px 0}
@@ -130,10 +116,12 @@ input[type=range] {width:96px}
   #drop {display:flex;justify-content:center;flex-wrap:wrap;font-size:12px;gap:8px}
   #drop span:not(.pick) {display:none}
   #drop .pick {padding:7px 9px;font-size:12px}
-  .top nav {gap:14px}
-  .top nav>a {display:none}
   .panel {padding:12px}
   .viewer h2 {font-size:17px}
+  #reset {margin-left:0}
+  .custom select {width:100%;max-width:none}
+  .custom #indices {max-width:none}
+  .sites input:disabled {font-size:11px}
   .heading {gap:4px}
   .switch button {font-size:13px}
   .toolbar {gap:6px}
@@ -144,7 +132,6 @@ input[type=range] {width:96px}
   #repeat input {width:48px;padding-inline:3px}
   .custom select {padding-inline:3px}
   .custom input {min-width:70px}
-  .hero p:last-child {font-size:13px}
   .text {margin-top:3px}
   .stage #view {height:clamp(402px,118vw,476px)}
 }

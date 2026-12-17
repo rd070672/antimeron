@@ -1,0 +1,98 @@
+<section class="panel form">
+<div class="materials">
+  <div class="material sub">
+    <h2>基板</h2>
+    <label>材料<select id="matS"></select></label>
+    <div class="row">
+      <label>結晶面<select id="faceS"></select></label>
+      <label>a（Å）<input id="aS" type="number" min="1" max="30" step="any"></label>
+      <label id="cBoxS">c（Å）<input id="cS" type="number" min="1" max="30" step="any"></label>
+    </div>
+  </div>
+  <div class="material film">
+    <h2>薄膜</h2>
+    <label>材料<select id="matF"></select></label>
+    <div class="row">
+      <label>結晶面<select id="faceF"></select></label>
+      <label>a（Å）<input id="aF" type="number" min="1" max="30" step="any"></label>
+      <label id="cBoxF">c（Å）<input id="cF" type="number" min="1" max="30" step="any"></label>
+    </div>
+  </div>
+</div>
+<div class="toolbar search">
+  <label>面積倍率の上限 <select id="limit"><option value="1">1（面内原始セル）</option><option value="4">4 倍</option><option value="8" selected>8 倍</option><option value="12">12 倍</option></select></label>
+  <button id="best">最小ひずみの面を選択</button>
+  <button id="reset">RESET</button>
+</div>
+</section>
+<p role="alert" id="issue" hidden></p>
+<div id="result">
+<section class="panel">
+<div class="heading"><h2 id="match"></h2><strong id="rank"></strong></div>
+<div class="numbers" aria-live="polite">
+<div>u 方向のずれ<b id="du"></b></div><div>v 方向のずれ<b id="dv"></b></div>
+<div>面内角の差<b id="angle"></b></div><div>主ひずみの最大絶対値<b id="strain"></b></div>
+</div>
+<div class="plots">
+  <div>
+    <div class="plotHead"><h3>整合前の面内格子</h3><label><input id="neighbors" type="checkbox" checked>周辺セル</label></div>
+    <div class="stage"><canvas id="grid" aria-label="基板の実線と薄膜の破線。面内の格子点と選択したセルを同じ尺度で比較"></canvas></div>
+    <p class="key"><b class="sub">● 基板（実線）</b>　<b class="film">◇ 薄膜（破線）</b></p>
+    <p class="hint">u を右向きにそろえた並進格子です。太線は比較セル、点は格子点を示します。</p>
+  </div>
+  <div>
+    <div class="plotHead"><h3>整合後の接合構造</h3><label><input id="box" type="checkbox">真空と格子枠</label></div>
+    <div class="stage">
+      <canvas id="view" aria-label="接合構造の三次元表示。下が基板、上が薄膜"></canvas>
+      <div class="zoom"><button id="oblique">斜め</button><button id="side">側面</button><button id="top">上面</button></div>
+    </div>
+    <div id="legend"></div>
+    <p class="hint" id="viewInfo"></p>
+  </div>
+</div>
+<div class="table">
+  <table><thead><tr><th>面内セル</th><th>u（Å）</th><th>v（Å）</th><th>角度</th><th>面積（Å²）</th></tr></thead><tbody id="vectors"></tbody></table>
+</div>
+<p id="align" class="hint"></p>
+<p id="warning" class="warning" hidden></p>
+</section>
+<section class="panel">
+<div class="heading"><h2>結晶面の比較</h2><button id="scope">基板面を固定</button></div>
+<p class="hint">薄膜に必要な面内主ひずみの絶対値の最大を小さい順に表示します。行を選ぶと接合構造と出力が変わります。</p>
+<div id="rankings"></div>
+<button id="more" class="text">全25組を表示</button>
+</section>
+<section class="panel">
+<h2>接合条件と構造ファイル</h2>
+<div class="layers">
+<label>基板の積層周期数<input id="ns" type="number" min="1" max="24" value="6"></label>
+<label>薄膜の積層周期数<input id="nf" type="number" min="1" max="24" value="6"></label>
+<label>基板の上端<select id="ts"></select></label>
+<label>薄膜の下端<select id="tf"></select></label>
+<label>界面の間隔（Å）<input id="gap" type="number" min="0.5" max="15" value="2.1" step="0.1"></label>
+<label>真空幅（Å）<input id="vacuum" type="number" min="5" max="100" value="15" step="1"></label>
+<label>薄膜の移動（u の倍数）<input id="sx" type="number" min="-1" max="1" value="0" step="0.05"></label>
+<label>薄膜の移動（v の倍数）<input id="sy" type="number" min="-1" max="1" value="0" step="0.05"></label>
+</div>
+<p id="modelError" class="warning" role="alert" hidden></p>
+<p id="summary"></p>
+<p class="hint">終端は界面側の原子面です。積層周期数は面法線方向の並進周期の数で、原子層数とは異なる場合があります。</p>
+<div class="toolbar save">
+  <select id="which" aria-label="保存する構造"><option value="combined">接合構造</option><option value="substrate">基板のみ</option><option value="film">薄膜のみ</option></select>
+  <button id="cif">CIF 保存</button><button id="poscar">POSCAR 保存</button>
+</div>
+<p class="hint">3構造とも同じセルと面内ひずみで出力します。表面の再構成や原子位置の緩和を行う前の初期構造です。</p>
+</section>
+<section class="panel">
+<h2>付着仕事と界面エネルギー</h2>
+<p class="hint">同じセルと計算条件で求めた全エネルギーを入力します。接合条件を変えると入力は消去されます。</p>
+<div class="energies">
+<label>基板のみ（eV）<input type="number" step="any" id="es"></label>
+<label>薄膜のみ（eV）<input type="number" step="any" id="ef"></label>
+<label>接合構造（eV）<input type="number" step="any" id="ej"></label>
+<label>基板の表面エネルギー（J/m²）<input type="number" step="any" id="gs" placeholder="任意"></label>
+<label>薄膜の表面エネルギー（J/m²）<input type="number" step="any" id="gf" placeholder="任意"></label>
+</div>
+<p id="energy" aria-live="polite"></p>
+</section>
+</div>

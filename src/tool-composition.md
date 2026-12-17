@@ -13,7 +13,7 @@ import ToolPanel from '../.vitepress/theme/tools/ToolPanel.vue'
 
 <ToolPanel>
 
-## 原理
+## 原子百分率と質量百分率の換算式
 
 元素 $i$ の原子百分率を $x_i$、質量百分率を $w_i$、相対原子質量を $A_i$ とする。原子数から質量に直すには原子量を掛け、質量から原子数の比に直すには原子量で割る。
 

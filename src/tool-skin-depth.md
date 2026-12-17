@@ -13,7 +13,7 @@ import ToolPanel from '../.vitepress/theme/tools/ToolPanel.vue'
 
 <ToolPanel>
 
-## 原理
+## 表皮深さの計算式と適用条件
 
 表皮深さ $\delta$ は、導体表面から内部に向かって電流密度の振幅が表面の $1/e$（約37%）に減衰する深さである。周波数を $f$、抵抗率を $\rho$、導電率を $\sigma=1/\rho$、比透磁率を $\mu_{\mathrm{r}}$ とすると、良導体では次式で近似できる。
 

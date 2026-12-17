@@ -1,4 +1,4 @@
-/* spglib 2.8.0 (https://github.com/spglib/spglib), Hall numbers 1..530.
+/*! spglib 2.8.0 (https://github.com/spglib/spglib), Hall numbers 1..530.
 get_spacegroup_type and get_symmetry_from_database. Each operation: row-major R, then 12*t.
 
 Copyright (c) 2024, Spglib team

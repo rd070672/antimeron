@@ -120,7 +120,7 @@ dd span { font-size: 14px; font-weight: 500; }
 .primary { display: block; padding: 0 0 20px; }
 .primary dd { color: var(--accent); font-size: clamp(26px, 3vw, 36px); margin-top: 4px; }
 .primary dd span { font-size: 18px; }
-.notes { max-width: 800px; margin: 36px auto; }
+.notes { width: 100%; margin: 36px 0; }
 nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(222px, 1fr)); gap: 12px; }
 nav a {
   padding: 20px;
@@ -151,5 +151,4 @@ nav a span { color: var(--accent); }
   .action { padding-inline: 9px; }
   .bar { margin-bottom: 12px; }
   .bar h2 { font-size: 18px; }
-  .notes { padding-inline: 4px; }
 }
