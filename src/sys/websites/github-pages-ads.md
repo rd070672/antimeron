@@ -24,9 +24,19 @@ Bussei.wikiでは、Google AdSenseのコードを全ページの共通設定に�
 
 GitHubは[利用規定の第10項](https://docs.github.com/ja/site-policy/acceptable-use-policies/github-acceptable-use-policies#10-advertising-on-github)で、Pagesを含むコンテンツの主目的を広告や宣伝にすることを認めていない。GitHub Pagesにはオンラインビジネスや電子商取引サイトなどのホスティングにも制限がある。サイトの目的と運営主体を確認した上で、大学や研究室の公式サイトでは所属先の方針や広告収入の扱いも事前に確認する。
 
+<aside class="article-reference">
+
+別記事
+
+[研究室サイトをGitHub Pagesで立ち上げる](/sys/website)
+
+GitHub Pagesで初めてサイトを公開する場合は、先に公開元を設定してURLを確認する。第2節にそのまま試せるHTMLの例がある。
+
+</aside>
+
 ## 2. AdSenseにサイトを追加する
 
-[Google AdSense](https://adsense.google.com/) にログインし、サイトの一覧から新しいサイトを追加する。今回入力したのは `bussei.wiki` である。GitHubのリポジトリのURLや、特定の記事のURLを入力する欄ではない。独自ドメインで公開する手順は[ウェブサイトのドメイン取得と設定方法](/sys/website-domain)にまとめた。
+[Google AdSense](https://adsense.google.com/) にログインし、サイトの一覧から新しいサイトを追加する。今回入力したのは `bussei.wiki` である。GitHubのリポジトリのURLや、特定の記事のURLを入力する欄ではない。独自ドメインで公開する手順は、別記事「[ウェブサイトのドメイン取得と設定方法](/sys/website-domain)」にまとめた。
 
 登録時に表示された所有権の確認方法は次の三つであった。三つとも同じ場所に貼り付けると考えると、`ads.txt` の扱いで迷う。
 
@@ -82,7 +92,17 @@ Sitemap: https://bussei.wiki/sitemap.xml
 
 ### GitHubで更新を反映する
 
-まず手元で `npm run docs:build` を実行すると、`.vitepress/dist/` に `index.html`、`ads.txt`、`robots.txt` が並ぶ。このサイトでは設定ファイルと公開用のテキストファイルをコミットし、GitHubの `main` ブランチに送信すると、GitHub Actionsがビルドして同じ構成を公開する。[VitePressの公開手順](/sys/website-wiki)を参照されたい。
+まず手元で `npm run docs:build` を実行すると、`.vitepress/dist/` に `index.html`、`ads.txt`、`robots.txt` が並ぶ。このサイトでは設定ファイルと公開用のテキストファイルをコミットし、GitHubの `main` ブランチに送信すると、GitHub Actionsがビルドして同じ構成を公開する。
+
+<aside class="article-reference">
+
+別記事
+
+[VitePressを用いた研究室Wikiの整備](/sys/website-wiki)
+
+Markdownから公開用のHTMLを生成する仕組みと、GitHub Actionsで公開するときの設定を第3節と第5節で説明している。
+
+</aside>
 
 更新後は公開したトップページと記事をそれぞれ新しいタブで開き、ページのソースを表示して `adsbygoogle.js?client=` を検索する。確認対象は `<head>` 内の `script` 要素である。この記事のように本文にコード例を載せたページでは、単純な文字列検索だけでは掲載例まで数えてしまう。
 

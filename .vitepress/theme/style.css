@@ -497,6 +497,58 @@ html:not(.dark) {
   --vp-home-hero-name-background: none;
 }
 
+/* 手順を別記事に引き継ぐ箇所だけ、枠全体から移動できるようにする。 */
+.vp-doc .article-reference {
+  position: relative;
+  margin: 24px 0;
+  padding: 16px 44px 16px 18px;
+  border: 1px solid var(--vp-c-divider);
+  border-left: 3px solid var(--vp-c-brand-1);
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-doc .article-reference p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc .article-reference p:first-child {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.vp-doc .article-reference a {
+  display: inline-block;
+  margin: 3px 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+  text-wrap: balance;
+  text-underline-offset: 3px;
+}
+
+.vp-doc .article-reference a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.vp-doc .article-reference::after {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  color: var(--vp-c-brand-1);
+  pointer-events: none;
+}
+
+.vp-doc .article-reference:is(:hover, :focus-within) {
+  border-color: var(--vp-c-brand-1);
+}
+
 /* サイドバーのある記事でも、共通フッターからプライバシーポリシーを開けるようにする。 */
 .Layout .VPFooter.has-sidebar {
   display: block;
