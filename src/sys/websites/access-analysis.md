@@ -1,4 +1,4 @@
-# GA4とGTMによるアクセス解析の基礎
+# GA4とGTMによるアクセス解析 {#ga4とgtmによるアクセス解析の基礎}
 
 手順書を開いた100件の訪問で、練習用CSVのリンクが25回押されたとき、何割の訪問でリンクが使われたといえるだろうか。冷却実験の教材を例に、Googleタグマネージャー（GTM）で計測を設定し、Google アナリティクス 4（GA4）で記事の閲覧とリンクのクリックを比較する。
 
@@ -27,7 +27,7 @@
 
 別記事
 
-[ウェブサイトのドメイン取得と設定方法](/sys/website-domain#_8-search-consoleのtxtレコードを加える)
+[独自ドメインの取得とDNS設定](/sys/website-domain#_8-search-consoleのtxtレコードを加える)
 
 Search Consoleへの登録は第8節で扱う。所有権の確認用に追加するTXTレコードと、サイトマップの送信先を示した。
 
@@ -60,7 +60,7 @@ GoogleタグはブラウザからGA4などの送信先にデータを送る。�
 
 別記事
 
-[VitePressを用いた研究室Wikiの整備](/sys/website-wiki#_3-3-ページ単位設定)
+[VitePressで研究室Wikiを構築](/sys/website-wiki#_3-3-ページ単位設定)
 
 練習用CSVと手順書の原稿は第3.3節にある。自分のサイトで試すときは、表のURLを用意した教材の公開先に読み替える。
 
@@ -92,7 +92,7 @@ GTMでウェブ用コンテナを作り、コンテナIDを選択すると設置
 
 Bussei.wikiでは `.vitepress/config.mts` の `head` からGTMのスクリプトを読み込む。`<noscript>` の挿入先は本文側なので、スクリプトと一緒に `head` に入れない。
 
-HTMLを直接編集する場合は、別記事「[研究室サイトをGitHub Pagesで立ち上げる](/sys/website#_2-2-最初のページを置く)」の `index.html` を例に、二つの挿入位置を確認できる。
+HTMLを直接編集する場合は、別記事「[GitHub Pagesで研究室サイトを開設](/sys/website#_2-2-最初のページを置く)」の `index.html` を例に、二つの挿入位置を確認できる。
 
 ## 5. GTMからGoogleタグを配信する {#_5-gtmでga4計測を動かす-基本}
 
@@ -149,7 +149,7 @@ GitHub Pagesで公開するのはコンテナを読み込むHTMLであり、GTM�
 
 別記事
 
-[GitHub Pagesで記事の投稿を自動化する](/sys/auto-posting#verify)
+[記事の自動投稿と公開前の検証](/sys/auto-posting#verify)
 
 計測コードを追加しても公開ページのソースが古い場合は、第10節でGitHubに送った版と配信中の版を照合する。
 
@@ -225,7 +225,7 @@ GA4で分かるのはリンクが選ばれたところまでである。紹介�
 
 別記事
 
-[GitHub Pagesでの有料広告の設定の仕方](/sys/github-pages-ads#_9-公開後に照合した結果)
+[AdSenseとAmazonアソシエイトの導入](/sys/github-pages-ads#_9-公開後に照合した結果)
 
 クリックが記録されないときは、まずリンクが公開ページにあるかを確かめる。第9節では教科書3記事とトップページを照合している。
 

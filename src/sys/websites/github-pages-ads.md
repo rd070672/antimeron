@@ -1,4 +1,4 @@
-# GitHub Pagesでの有料広告の設定の仕方
+# AdSenseとAmazonアソシエイトの導入 {#github-pagesでの有料広告の設定の仕方}
 
 Bussei.wikiでは、Google AdSenseのコードを全ページの共通設定に置き、Amazonアソシエイトの書籍リンクを教科書の紹介記事に限って掲載した。設定時に判断に迷ったのは、管理画面で登録が済んだあと、何をすれば読者の画面に広告が現れるのかという点である。
 
@@ -24,11 +24,11 @@ Bussei.wikiでは、Google AdSenseのコードを全ページの共通設定に�
 
 GitHubは[利用規定の第10項](https://docs.github.com/ja/site-policy/acceptable-use-policies/github-acceptable-use-policies#10-advertising-on-github)で、Pagesを含むコンテンツの主目的を広告や宣伝にすることを認めていない。GitHub Pagesにはオンラインビジネスや電子商取引サイトなどのホスティングにも制限がある。サイトの目的と運営主体を確認した上で、大学や研究室の公式サイトでは所属先の方針や広告収入の扱いも事前に確認する。
 
-登録に使うURLがまだない場合は、別記事「[研究室サイトをGitHub Pagesで立ち上げる](/sys/website#_2-立ち上げ手順)」の手順で最初のページを公開する。
+登録に使うURLがまだない場合は、別記事「[GitHub Pagesで研究室サイトを開設](/sys/website#_2-立ち上げ手順)」の手順で最初のページを公開する。
 
 ## 2. AdSenseにサイトを追加する
 
-[Google AdSense](https://adsense.google.com/) のサイト一覧から新しいサイトを追加する。ここで指定するのは `bussei.wiki` のようなドメイン名である。リポジトリ名や記事のパスとの違いは、別記事「[ウェブサイトのドメイン取得と設定方法](/sys/website-domain#_3-github-pagesで先にサイトを開く)」の第3節に示した。
+[Google AdSense](https://adsense.google.com/) のサイト一覧から新しいサイトを追加する。ここで指定するのは `bussei.wiki` のようなドメイン名である。リポジトリ名や記事のパスとの違いは、別記事「[独自ドメインの取得とDNS設定](/sys/website-domain#_3-github-pagesで先にサイトを開く)」の第3節に示した。
 
 登録時に表示された所有権の確認方法は次の三つであった。三つとも同じ場所に貼り付けると考えると、`ads.txt` の扱いで迷う。
 
@@ -86,9 +86,9 @@ Sitemap: https://bussei.wiki/sitemap.xml
 
 手元で `npm run docs:build` を実行し、`.vitepress/dist/` の直下に `index.html`、`ads.txt`、`robots.txt` が並ぶことを確認する。例えば `dist/public/ads.txt` に出力されていると、ドメイン直下の `/ads.txt` では取得できない。
 
-GitHub Actionsで公開先を指定する手順は、別記事「[VitePressを用いた研究室Wikiの整備](/sys/website-wiki#_5-3-公開処理を書く)」の第5.3節に示した。
+GitHub Actionsで公開先を指定する手順は、別記事「[VitePressで研究室Wikiを構築](/sys/website-wiki#_5-3-公開処理を書く)」の第5.3節に示した。
 
-公開後は上の表にある三つのURLを直接開き、それぞれの内容を照合する。手元で直した行が反映されていない場合は、別記事「[GitHub Pagesで記事の投稿を自動化する](/sys/auto-posting#verify)」の第10節で、配信された版を確認する。
+公開後は上の表にある三つのURLを直接開き、それぞれの内容を照合する。手元で直した行が反映されていない場合は、別記事「[記事の自動投稿と公開前の検証](/sys/auto-posting#verify)」の第10節で、配信された版を確認する。
 
 ## 5. 審査と自動広告を区別する
 
@@ -171,7 +171,7 @@ relatedBooks:
 
 別記事
 
-[GA4とGTMによるアクセス解析の基礎](/sys/access-analysis#_9-ga4とgtmの比較)
+[GA4とGTMによるアクセス解析](/sys/access-analysis#_9-ga4とgtmの比較)
 
 書籍を掲載した後、上巻と下巻のどちらのリンクが選ばれたかを調べる方法は第9節で扱う。
 

@@ -660,12 +660,12 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 <details>
 <summary id="ホームページの管理">ウェブサイトの管理</summary>
 
-- [研究室サイトをGitHub Pagesで立ち上げる](sys/website)
-- [VitePressを用いた研究室Wikiの整備](sys/website-wiki)
-- [GitHub Pagesで記事の投稿を自動化する](sys/auto-posting)
-- [ウェブサイトのドメイン取得と設定方法](sys/website-domain)
-- [GA4とGTMによるアクセス解析の基礎](sys/access-analysis)
-- [GitHub Pagesでの有料広告の設定の仕方](sys/github-pages-ads)
+- [GitHub Pagesで研究室サイトを開設](sys/website)
+- [VitePressで研究室Wikiを構築](sys/website-wiki)
+- [記事の自動投稿と公開前の検証](sys/auto-posting)
+- [独自ドメインの取得とDNS設定](sys/website-domain)
+- [GA4とGTMによるアクセス解析](sys/access-analysis)
+- [AdSenseとAmazonアソシエイトの導入](sys/github-pages-ads)
 
 </details>
 

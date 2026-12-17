@@ -1,4 +1,4 @@
-# VitePressを用いた研究室Wikiの整備
+# VitePressで研究室Wikiを構築 {#vitepressを用いた研究室wikiの整備}
 
 前任者から冷却実験のCSVを受け取ったとき、列名が `T` だけでは、試料の表面温度と室温のどちらを記録したのか、単位は何かが分からない。ここでは測定条件と列の意味を記した手順書を一つ作り、VitePressで目次と検索を付け、GitHub Pagesで公開して次の担当者が更新できるところまでを扱う。
 
@@ -32,7 +32,7 @@ VitePressはMarkdownで書いた原稿を、ブラウザで読めるHTMLに変�
 
 別記事
 
-[研究室サイトをGitHub Pagesで立ち上げる](/sys/website#_2-1-公開用のリポジトリを作る)
+[GitHub Pagesで研究室サイトを開設](/sys/website#_2-1-公開用のリポジトリを作る)
 
 リポジトリを初めて作る場合は第2.1節を参照する。名前を `lab-wiki` とし、READMEを追加して `main` ブランチを用意したら、ここへ戻る。
 
@@ -223,7 +223,7 @@ npm run docs:dev
 
 別記事
 
-[GitHub Pagesで記事の投稿を自動化する](/sys/auto-posting#register)
+[記事の自動投稿と公開前の検証](/sys/auto-posting#register)
 
 記事が増えて目次への転記が負担になったら、第7節のように記事IDから保存先と掲載位置を決め、本文・目次・履歴を一緒に更新できる。
 
@@ -268,7 +268,7 @@ npm run docs:preview
 
 別記事
 
-[ウェブサイトのドメイン取得と設定方法](/sys/website-domain#_7-httpsと記事の表示を確かめる)
+[独自ドメインの取得とDNS設定](/sys/website-domain#_7-httpsと記事の表示を確かめる)
 
 独自ドメインへの移行後に画像や装飾だけが消えた場合は、第7節でHTTPSの接続と、ブラウザが読み込むファイルのURLを順に確認する。
 
@@ -378,7 +378,7 @@ git push origin main
 
 例えば、この記事の原稿は `src/sys/websites/website-wiki.md` である。公開時には小分類の `websites` をURLから外し、`/sys/website-wiki` で読めるようにしている。これは当サイトの設定によるものである。第3節の構成に同じフォルダーを作っても、途中の階層が自動で省かれることはない。
 
-記事ごとに末尾の表示を変える応用例は、別記事「[GitHub Pagesでの有料広告の設定の仕方](/sys/github-pages-ads#_8-一記事で試してから広げる)」の第8節にある。Markdownの冒頭に書誌情報がある記事だけに書籍欄を表示する。
+記事ごとに末尾の表示を変える応用例は、別記事「[AdSenseとAmazonアソシエイトの導入](/sys/github-pages-ads#_8-一記事で試してから広げる)」の第8節にある。Markdownの冒頭に書誌情報がある記事だけに書籍欄を表示する。
 
 ### 7.2 画像やPDFを配布する {#_7-2-画像・pdfの置き方}
 
@@ -390,7 +390,7 @@ git push origin main
 
 別記事
 
-[GA4とGTMによるアクセス解析の基礎](/sys/access-analysis#_6-動作確認)
+[GA4とGTMによるアクセス解析](/sys/access-analysis#_6-動作確認)
 
 練習用CSVの配布後に、手順書の表示とCSVへのクリックを分けて計測する。第6節の表で、記事を移動したときの記録漏れや二重計測を確認できる。
 
