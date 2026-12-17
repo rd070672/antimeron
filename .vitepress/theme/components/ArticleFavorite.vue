@@ -12,10 +12,16 @@ const updated = computed(() => frontmatter.value.updatedAt && new Date(frontmatt
 </script>
 
 <template>
-  <div v-if="position === 'top' && written" class="article-date">
-    執筆日 <time :datetime="written">{{ new Date(written).toLocaleDateString('ja-JP', {
-      dateStyle: 'long', timeZone: 'Asia/Tokyo'
-    }) }}</time>
+  <div v-if="position === 'top'" class="article-date article-meta">
+    <span v-if="written">
+      執筆日 <time :datetime="written">{{ new Date(written).toLocaleDateString('ja-JP', {
+        dateStyle: 'long', timeZone: 'Asia/Tokyo'
+      }) }}</time>
+    </span>
+    <a class="share-x no-icon" :href="frontmatter.shareUrl" target="_blank"
+      rel="noopener noreferrer" aria-label="Xで共有（新しいタブで開く）">
+      <span class="vpi-social-x" aria-hidden="true"></span>で共有
+    </a>
   </div>
   <div class="article-favorite">
     <FavoriteButton :active="active" :count="count" @click="toggle" />
@@ -37,6 +43,30 @@ const updated = computed(() => frontmatter.value.updatedAt && new Date(frontmatt
   line-height: 1.6;
   color: var(--vp-c-text-2);
 }
+.article-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.article-meta .share-x {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 0 15px;
+  min-height: 40px;
+  border: 1px solid #45494e;
+  border-radius: 999px;
+  background: #0f1012;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.share-x .vpi-social-x { width: 16px; height: 16px; }
+.article-meta .share-x:hover { background: #2a2d31; color: #fff; }
+.share-x:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
 .article-date + .article-favorite { margin-top: 8px; }
 .article-favorite:has(+ .article-date) { margin-bottom: 8px; }
 .article-favorite + .article-date { margin-top: 0; }

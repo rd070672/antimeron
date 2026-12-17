@@ -79,6 +79,10 @@ export default defineConfig({
     } else if (article) {
       frontmatter.pageClass = 'article-page'
       frontmatter.writtenOn = writingDates.get(article.link)
+      const share = new URL('https://x.com/intent/tweet')
+      share.searchParams.set('text', page.title.replace(/\s*\{#[^}]+\}\s*$/, ''))
+      share.searchParams.set('url', new URL(article.link, siteOrigin).href)
+      frontmatter.shareUrl = share.href
       // 標準フッターとの二重表示を避け、関連書籍より前に更新日を置く。
       frontmatter.updatedAt = page.lastUpdated
       delete page.lastUpdated
