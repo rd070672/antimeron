@@ -106,7 +106,7 @@ function changeCount(){
   const n=+$('arity').value
   const names=Array.from($('species').children,v=>v.value)
   for(const r of [...$('sites').children])if(+r.firstChild.value>=n)r.remove()
-  const choices=['O','Ti','Fe','Ga','Te','Si','Al','Mg','Cu','Zn','Ni','C','Na','Cl']
+  const choices=['O','Ti','Ba','Si','Al','Mg','Cu','Zn','Ni','C','Na','Cl','Fe','K']
   while(names.length<n)names.push(choices.find(s=>!names.includes(s)))
   species(names.slice(0,n))
   if(!$('auto').checked)for(let i=0;i<n;i++){
@@ -180,7 +180,7 @@ function sample(i){
   $('sample').value=String(i)
 }
 
-let original,pristine,current,kind,version=0
+let original,pristine,current,kind,listener,version=0
 function vacancyInputs(reset=false){
   const elements=vacancyGroups(pristine)
   const groups=vacancyGroups(pristine,true)
@@ -229,7 +229,7 @@ function updateVacancies(reshuffle=false){
     let seed=$('seed').valueAsNumber
     if(reshuffle){
       const previous=new Set(current.vacancies)
-      // Small groups (e.g. one vacancy among two Fe2 sites) often repeat.
+      // Small groups (e.g. one vacancy among two sites) often repeat.
       for(let attempt=0;attempt<32;attempt++){
         seed=seed%999999+1
         result=withVacancies(pristine,rates,seed,$('bySite').checked)
@@ -242,6 +242,7 @@ function updateVacancies(reshuffle=false){
     for(const el of outputs)el.textContent='—'
     for(const id of save)$(id).disabled=true
     $('rounding').textContent='表示は直前の有効な構造です。保存するには入力を修正してください。'
+    listener?.(null)
     showError('vacancyError',e)
     return
   }
@@ -264,6 +265,7 @@ function updateVacancies(reshuffle=false){
   const p=parameters(current.base).map(v=>Number(v.toFixed(4)))
   $('measure').textContent='a, b, c = '+p.slice(0,3).join(', ')+' Å　 α, β, γ = '+p.slice(3).join('°, ')+'°'
   render()
+  listener?.(pristine,current)
 }
 $('rates').oninput=$('seed').oninput=()=>updateVacancies()
 $('shuffle').onclick=()=>updateVacancies(true)
@@ -417,3 +419,21 @@ for (const [id, name, serialize] of [['cif','crystal.cif',exportCIF],['poscar','
   }
 }
 sample(0)
+
+// The optional microscopy panel runs inside the same network-isolated document.
+export function observeCell(callback){
+  listener=callback
+  callback(pristine,current)
+}
+export function zoneView(uvw){
+  viewer.orient(viewDirection(pristine.base,uvw,false),pristine.base[2])
+}
+export function microscopyExample(){
+  sample(8)
+  for(const id of ['nx','ny','nz'])$(id).value='3'
+  setCell('super')
+  $('bySite').checked=true
+  vacancyInputs()
+  $('rates').querySelector('[data-key="O2"]').value=6
+  updateVacancies()
+}

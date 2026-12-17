@@ -178,9 +178,14 @@ function showModel() {
 }
 const controls=['ns','nf','ts','tf','sx','sy','vacuum','gap']
 const energies=['es','ef','ej','gs','gf']
+function clearEnergy(){
+  for(const id of energies){
+    $(id).value=''
+    delete $(id).dataset.demo
+  }
+  energy()
+}
 function construct(){
-  for(const id of energies)$(id).value=''
-  write('energy','')
   try{
     const {s,f}=active
     const input={ns:value('ns'),nf:value('nf'),ts:+$('ts').value,tf:+$('tf').value,
@@ -200,13 +205,16 @@ function construct(){
     for(const id of ['summary','viewInfo','legend']) write(id,'')
     $('view').style.visibility='hidden'
   }
+  clearEnergy()
 }
 function energy(){
   const [es,ef,ej,gs,gf]=energies.map(value)
-  if(!model||![es,ef,ej].every(Number.isFinite))return write('energy','')
-  const w=adhesion(es,ef,ej,active.s.area)
-  const gamma=[gs,gf].every(Number.isFinite)?'　／　界面エネルギー '+fmt(gs+gf-w)+' J/m²':''
-  write('energy','付着仕事 '+fmt(w)+' J/m²'+gamma)
+  $('demo').hidden=!energies.some(id=>$(id).dataset.demo)
+  write('area',model?'界面積 A = '+fmt(active.s.area,4)+' Å²（接合セル中の界面は1面）':'接合条件を確認してください。')
+  const w=model&&[es,ef,ej].every(Number.isFinite)?adhesion(es,ef,ej,active.s.area):NaN
+  const gamma=gs+gf-w
+  write('work',Number.isFinite(w)?fmt(w)+' J/m²':'上の3項目が必要です')
+  write('energy',Number.isFinite(gamma)?fmt(gamma)+' J/m²':'5項目すべてが必要です')
 }
 function reset(){
   fixed=expanded=false
@@ -221,6 +229,13 @@ function reset(){
   $('limit').value='8'
   viewer.reset()
   search()
+  // Illustrative totals, not computed energies for the selected structure.
+  const values=[-142.40,-99.60,-242.85,1.10,2.40]
+  energies.forEach((id,i)=>{
+    $(id).value=values[i].toFixed(2)
+    $(id).dataset.demo='true'
+  })
+  energy()
 }
 for(const k of ['S','F']){
   options('mat'+k,materials.map(m=>[m.name,m.name+'　'+m.type]))
@@ -239,7 +254,8 @@ $('oblique').onclick=()=>viewer.reset()
 $('top').onclick=()=>viewer.orient([0,0,1],[0,1,0])
 $('side').onclick=()=>viewer.orient([0,-1,0])
 for(const id of controls)$(id).oninput=construct
-for(const id of energies)$(id).oninput=energy
+$('clearEnergy').onclick=clearEnergy
+for(const id of energies)$(id).oninput=()=>{delete $(id).dataset.demo;energy()}
 for(const [id,format] of [['cif',exportCIF],['poscar',exportPOSCAR]])$(id).onclick=()=>{
   if(!model)return
   const which=$('which').value,link=document.createElement('a')

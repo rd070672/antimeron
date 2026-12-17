@@ -159,7 +159,7 @@ export default defineConfig({
       { text: 'ホーム', link: '/' },
       { text: '最新記事', link: '/#最新記事' },
       { text: '分野別記事', items: catalog.nav },
-      { text: 'Tools', items: tools },
+      { text: 'Tools', items: [{ text: 'ツール一覧', link: '/tools/' }, ...tools.map(({text, link}) => ({text, link}))] },
       { text: 'お気に入り', link: '/favorites' },
       { text: '人気記事', link: '/ranking' },
       { text: 'bussei.jp', link: 'https://bussei.jp/' },

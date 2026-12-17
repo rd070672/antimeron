@@ -3,6 +3,8 @@
 layout: home
 
 recent:
+  exp/moke: "2026-12-18"
+  exp/ion-milling-bl25su: "2026-12-18"
   calc/aimd-amorphous: "2026-12-18"
   calc/aimd: "2026-12-18"
   calc/amorphous: "2026-12-18"
@@ -31,24 +33,22 @@ recent:
   data/analysis: "2026-06-02"
   data/neural-entropy: "2026-03-03"
   other/industry5: "2026-03-03"
-  other/student-movement: "2026-03-03"
-  other/university-corporation: "2026-03-03"
 
 hero:
   text: "Bussei.wiki"
   tagline: "材料科学と物性物理の基礎から、<br>実験・計算・データ解析の手法と応用まで"
   actions:
     - theme: brand
-      text: このサイトについて
+      text: About
       link: /about
 
     - theme: alt
-      text: お気に入り
-      link: /favorites
+      text: Tools
+      link: /tools/
 
     - theme: alt
-      text: 人気記事
-      link: /ranking
+      text: Favorite
+      link: /favorites
 
 features:
   - title: 理論・計算
