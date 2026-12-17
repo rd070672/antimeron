@@ -1,4 +1,4 @@
-# Github pagesでの有料広告の設定の仕方
+# GitHub Pagesでの有料広告の設定の仕方
 
 Bussei.wikiでは、Google AdSenseのコードを全ページの共通設定に置き、Amazonアソシエイトの書籍リンクを教科書の紹介記事に限って掲載した。設定時に判断に迷ったのは、管理画面で登録が済んだあと、何をすれば読者の画面に広告が現れるのかという点である。
 
@@ -24,19 +24,11 @@ Bussei.wikiでは、Google AdSenseのコードを全ページの共通設定に�
 
 GitHubは[利用規定の第10項](https://docs.github.com/ja/site-policy/acceptable-use-policies/github-acceptable-use-policies#10-advertising-on-github)で、Pagesを含むコンテンツの主目的を広告や宣伝にすることを認めていない。GitHub Pagesにはオンラインビジネスや電子商取引サイトなどのホスティングにも制限がある。サイトの目的と運営主体を確認した上で、大学や研究室の公式サイトでは所属先の方針や広告収入の扱いも事前に確認する。
 
-<aside class="article-reference">
-
-別記事
-
-[研究室サイトをGitHub Pagesで立ち上げる](/sys/website)
-
-GitHub Pagesで初めてサイトを公開する場合は、先に公開元を設定してURLを確認する。第2節にそのまま試せるHTMLの例がある。
-
-</aside>
+登録に使うURLがまだない場合は、別記事「[研究室サイトをGitHub Pagesで立ち上げる](/sys/website#_2-立ち上げ手順)」の手順で最初のページを公開する。
 
 ## 2. AdSenseにサイトを追加する
 
-[Google AdSense](https://adsense.google.com/) にログインし、サイトの一覧から新しいサイトを追加する。今回入力したのは `bussei.wiki` である。GitHubのリポジトリのURLや、特定の記事のURLを入力する欄ではない。独自ドメインで公開する手順は、別記事「[ウェブサイトのドメイン取得と設定方法](/sys/website-domain)」にまとめた。
+[Google AdSense](https://adsense.google.com/) のサイト一覧から新しいサイトを追加する。ここで指定するのは `bussei.wiki` のようなドメイン名である。リポジトリ名や記事のパスとの違いは、別記事「[ウェブサイトのドメイン取得と設定方法](/sys/website-domain#_3-github-pagesで先にサイトを開く)」の第3節に示した。
 
 登録時に表示された所有権の確認方法は次の三つであった。三つとも同じ場所に貼り付けると考えると、`ads.txt` の扱いで迷う。
 
@@ -50,7 +42,7 @@ GitHub Pagesで初めてサイトを公開する場合は、先に公開元を�
 
 ## 3. 全ページに一度だけ入れる
 
-このサイトでは、VitePressがMarkdownから各ページのHTMLを生成する。生成されたHTMLを一つずつ修正しても、次に記事を更新するとビルドで作り直される。原稿を増やしたときにも同じ設定が引き継がれるよう、`.vitepress/config.mts` の [head 設定](https://vitepress.dev/reference/site-config#head)に次の要素を加えた。
+Bussei.wikiでは全記事に共通する `.vitepress/config.mts` の [head 設定](https://vitepress.dev/reference/site-config#head)に、次の要素を加えた。
 
 ```ts
 head: [
@@ -63,11 +55,11 @@ head: [
 ],
 ```
 
-`ca-pub-XXXXXXXXXXXXXXXX` は各自の管理画面で発行された値に置き換える。既に `head` がある場合は、その配列内に `['script', ...]` を一つ追加する。Bussei.wikiでは[アクセス解析](/sys/access-analysis)に使うGoogleタグマネージャーのコードを残し、その前にAdSenseの項目を置いた。
+`ca-pub-XXXXXXXXXXXXXXXX` はAdSenseで発行された値に置き換える。既存の `head` 配列には `script` の要素だけを追加し、アクセス解析やアイコンの設定を残す。
 
 ## 4. ads.txtとrobots.txtを公開する
 
-Bussei.wikiの設定は `srcDir: 'src'` である。VitePressは[公開用ディレクトリ](https://vitepress.dev/guide/asset-handling#the-public-directory)のファイルを出力先にそのままコピーする。そこで `src/public/ads.txt` を作り、AdSenseが示す一行を保存した。
+Bussei.wikiでは `srcDir: 'src'` を指定しているので、[公開用ディレクトリ](https://vitepress.dev/guide/asset-handling#the-public-directory)の `src/public/ads.txt` にAdSenseが示す一行を保存した。
 
 ```text
 google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
@@ -92,23 +84,15 @@ Sitemap: https://bussei.wiki/sitemap.xml
 
 ### GitHubで更新を反映する
 
-まず手元で `npm run docs:build` を実行すると、`.vitepress/dist/` に `index.html`、`ads.txt`、`robots.txt` が並ぶ。このサイトでは設定ファイルと公開用のテキストファイルをコミットし、GitHubの `main` ブランチに送信すると、GitHub Actionsがビルドして同じ構成を公開する。
+手元で `npm run docs:build` を実行し、`.vitepress/dist/` の直下に `index.html`、`ads.txt`、`robots.txt` が並ぶことを確認する。例えば `dist/public/ads.txt` に出力されていると、ドメイン直下の `/ads.txt` では取得できない。
 
-<aside class="article-reference">
+GitHub Actionsで公開先を指定する手順は、別記事「[VitePressを用いた研究室Wikiの整備](/sys/website-wiki#_5-3-公開処理を書く)」の第5.3節に示した。
 
-別記事
-
-[VitePressを用いた研究室Wikiの整備](/sys/website-wiki)
-
-Markdownから公開用のHTMLを生成する仕組みと、GitHub Actionsで公開するときの設定を第3節と第5節で説明している。
-
-</aside>
-
-更新後は公開したトップページと記事をそれぞれ新しいタブで開き、ページのソースを表示して `adsbygoogle.js?client=` を検索する。確認対象は `<head>` 内の `script` 要素である。この記事のように本文にコード例を載せたページでは、単純な文字列検索だけでは掲載例まで数えてしまう。
+公開後は上の表にある三つのURLを直接開き、それぞれの内容を照合する。手元で直した行が反映されていない場合は、別記事「[GitHub Pagesで記事の投稿を自動化する](/sys/auto-posting#verify)」の第10節で、配信された版を確認する。
 
 ## 5. 審査と自動広告を区別する
 
-GitHub Actionsが更新を公開したら、AdSenseでコードの配置を確認し、アカウントに必要な手続きを済ませて審査をリクエストする。今回は所有権の確認から審査に進んだ。一方、同じ時期に広告の一覧を見ると、自動最適化はオン、自動広告はオフと表示されていた。オンという文字だけを見て、既に自動広告が有効だと判断しやすい画面である。
+GitHub Actionsが更新を公開したら、AdSenseでコードの配置を確認し、アカウントに必要な手続きを済ませて審査をリクエストする。広告の一覧で自動最適化がオンと表示されていても、自動広告がオフの場合がある。対象サイトの行で二つの設定を別々に確かめる。
 
 自動広告を使う場合の操作は次のとおりである。
 
@@ -144,11 +128,11 @@ Amazonの[申請審査の案内](https://affiliate.amazon.co.jp/help/node/topic/
 https://www.amazon.co.jp/dp/4621076531/ref=nosim?tag=YOUR-TRACKING-ID
 ```
 
-末尾には自分のトラッキングIDを指定する。今回のサイトで使用した値は `bussei-22` である。上巻から下巻への変更では商品識別子を変え、同じサイトからの紹介であればトラッキングIDを共通にできる。
+`YOUR-TRACKING-ID` は、Amazonアソシエイトで掲載先のサイト用に選んだトラッキングIDに置き換える。上巻から下巻への変更では商品識別子を変え、同じサイトからの紹介であればトラッキングIDを共通にできる。
 
 ## 8. 一記事で試してから広げる
 
-最初のキッテルの記事では、上巻と下巻をそれぞれ一行にまとめ、小さな書影、書名と版、著者・出版社、Amazonへのリンクを並べた。どの章で何を扱うかは本文で説明できるため、書籍欄では巻を見分ける情報に絞った。
+最初に試したキッテルの教科書では、上巻と下巻を一行ずつ並べた。各巻の内容は本文で紹介し、書籍欄には小さな書影、書名と版、著者・出版社、Amazonへのリンクを置いた。
 
 記事の先頭には次のように書誌情報を置く。既にページ設定がある場合は、先頭の `---` で囲まれた部分に `relatedBooks` を追加する。
 
@@ -166,13 +150,13 @@ relatedBooks:
 ---
 ```
 
-`relatedBooks` はこのサイトで決めた項目名である。標準のVitePressに上の設定だけを加えても表示されない。`.vitepress/theme/index.ts` で `doc-footer-before` に登録した [RelatedBooks.vue](https://github.com/rd070672/bussei-wiki/blob/main/.vitepress/theme/components/RelatedBooks.vue) が各記事の設定を読み、一冊ずつリンクを作る。書誌情報がない記事には空の枠も作らない。共通部品を使わず一冊だけ紹介するなら、ツールバーで取得したリンクをMarkdownの通常のリンクとして掲載する方法もある。
+`relatedBooks` はこのサイトで決めた項目名である。標準のVitePressに上の設定だけを加えても表示されない。`.vitepress/theme/index.ts` で `doc-footer-before` に登録した `RelatedBooks.vue` が各記事の設定を読み、一冊ずつリンクを作る。書誌情報がない記事には空の枠も作らない。共通部品を使わず一冊だけ紹介するなら、ツールバーで取得したリンクをMarkdownの通常のリンクとして掲載する方法もある。
 
 書影を使うときは、画像の提供元、転載条件、加工や再配信の可否を確認する。掲載できる画像を用意した場合に限り、例えば `cover: /images/books/9784621076538.jpg` を上巻の項目に追加する。書影を省いても書名から移動できるようにした。リンクには [Googleが広告リンク向けに案内する属性](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links?hl=ja)を含む `rel="sponsored noopener"` を付け、読者には欄の見出しに「広告」と表示した。
 
 ## 9. 公開後に照合した結果
 
-2026年12月17日に公開ページから取得したHTMLを調べた。AdSenseはページの `head` にある読込用スクリプトの数、Amazonは対象のトラッキングIDを持つ商品リンクの数である。
+2026年12月17日に公開ページのHTMLを取得し、AdSenseは `<head>` 内で `adsbygoogle.js` を読み込む `script` 要素を、Amazonは対象のトラッキングIDを含む商品リンクを数えた。この記事のようにコード例を載せたページで文字列を検索すると、本文中の例まで数えてしまう。
 
 | 確認したページ | AdSenseコード | Amazonの書籍リンク |
 | --- | ---: | ---: |
@@ -183,13 +167,23 @@ relatedBooks:
 
 この比較で、全ページ共通の設定と記事別の設定が意図どおり分かれているかを検査できる。実際に配信された広告数、審査の合否、売上はこの表からは判断できない。自分で広告をクリックして試すことは避け、[無効なトラフィックに関する注意](https://support.google.com/adsense/answer/1112983?hl=ja)に従う。
 
+<aside class="article-reference">
+
+別記事
+
+[GA4とGTMによるアクセス解析の基礎](/sys/access-analysis#_9-ga4とgtmの比較)
+
+書籍を掲載した後、上巻と下巻のどちらのリンクが選ばれたかを調べる方法は第9節で扱う。
+
+</aside>
+
 ## 10. 読者に伝えること
 
 Bussei.wikiでは[プライバシーポリシー](/privacy)に広告配信、Cookie、紹介料の扱いを記載した。読者がリンクを選ぶ時点で広告と分かる表示と、サイトの運営者がプログラムに参加していることの明示は、それぞれ目的が異なる。Amazonは参加の事実を目立つように示すことを求めている。ポリシーへのリンクを置いただけでこの条件を満たすとは限らない。掲載位置を含めて運営規約と照合する必要がある。
 
 ## まとめと展望
 
-共通コードはトップページと記事の両方で一度ずつ読み込まれ、書籍欄は選んだ記事にだけ現れる。この違いを利用すると、設定を変えたときにどのページを見ればよいかが決まる。今後は長い数式の途中や図とキャプションの間に広告が入らないかを、特にスマートフォンの表示で確かめたい。
+AdSenseの共通設定を変えたときは、トップページと個別記事を一つずつ開く。Amazonの書籍欄を変えたときは、上下巻のある記事で書影とリンク先の巻が一致するかを確かめる。今後はスマートフォンで、長い数式の途中や図とキャプションの間に広告が入らないかも確認したい。
 
 ## その他参考文献
 

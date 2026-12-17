@@ -3,6 +3,7 @@
 layout: home
 
 recent:
+  sys/auto-posting: "2026-12-17"
   sys/github-pages-ads: "2026-12-17"
   sys/website-domain: "2026-12-17"
   exp/j-parc: "2026-12-16"
@@ -32,7 +33,6 @@ recent:
   calc/thermodynamics-calc: "2026-03-03"
   sys/mcp-2: "2026-03-03"
   exp/specific-heat: "2026-03-03"
-  calc/calc-history: "2026-03-03"
 
 hero:
   text: "Bussei.wiki"
@@ -662,9 +662,10 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 
 - [研究室サイトをGitHub Pagesで立ち上げる](sys/website)
 - [VitePressを用いた研究室Wikiの整備](sys/website-wiki)
+- [GitHub Pagesで記事の投稿を自動化する](sys/auto-posting)
 - [ウェブサイトのドメイン取得と設定方法](sys/website-domain)
 - [GA4とGTMによるアクセス解析の基礎](sys/access-analysis)
-- [Github pagesでの有料広告の設定の仕方](sys/github-pages-ads)
+- [GitHub Pagesでの有料広告の設定の仕方](sys/github-pages-ads)
 
 </details>
 

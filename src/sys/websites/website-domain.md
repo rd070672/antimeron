@@ -1,6 +1,6 @@
 # ウェブサイトのドメイン取得と設定方法
 
-ムームードメインで独自ドメインを取得し、GitHub Pagesで公開しているウェブサイトをその名前で開けるようにする手順を、Bussei.wikiを例に説明する。サイトを公開したあとでGoogle Search Consoleの所有権確認を求められたときも、同じムームーDNSの画面を使った。
+ムームードメインで取得した `bussei.wiki` をGitHub Pagesに接続し、HTTPSで記事を開けるようにした。取得から公開までの設定と、その後Google Search Consoleに登録する際に追加したDNSレコードを、入力欄ごとに示す。
 
 ## 参考ドキュメント
 
@@ -38,27 +38,19 @@
 
 ## 3. GitHub Pagesで先にサイトを開く
 
-独自ドメインを設定する前に、GitHubが用意したURLでトップページと個別の記事を開いておく。ここで本文まで読めれば、ドメインを切り替えたあとでページが開かなくなっても、変更した設定から順に調べられる。
+独自ドメインに切り替える前に、GitHubが用意したURLからトップページと記事を一つ開いておく。既定のURLでも開けない場合は、先に公開元を調べる。
 
 <aside class="article-reference">
 
 別記事
 
-[研究室サイトをGitHub Pagesで立ち上げる](/sys/website)
+[研究室サイトをGitHub Pagesで立ち上げる](/sys/website#_2-立ち上げ手順)
 
-公開用のURLがまだない場合は、第2節のHTMLの見本を使って、GitHubの画面だけで最初の1ページを公開できる。
+第2節で最初のページを公開できる。すでに原稿がある場合は、第6節の表で、編集したファイルと公開元が合っているかを確認する。
 
 </aside>
 
-Bussei.wikiでは次の三つの名前が登場する。
-
-| 設定の対象 | 今回の値 |
-| --- | --- |
-| リポジトリ | [rd070672/bussei-wiki](https://github.com/rd070672/bussei-wiki) |
-| GitHub Pagesのホスト名 | `rd070672.github.io` |
-| 読者に案内するURL | `https://bussei.wiki/` |
-
-GitHubのプロジェクトサイトには、既定のURLの末尾に `/bussei-wiki/` のようなリポジトリ名が付く。この部分はパスであり、DNSに登録するホスト名に含めない。今回のように独自ドメインの直下から配信する場合、記事のURLは `https://bussei.wiki/sys/website` となる。
+DNSの設定に使うのはホスト名である。例えば `https://USERNAME.github.io/lab-wiki/` なら、`www` の接続先に指定する値は `USERNAME.github.io` である。末尾の `/lab-wiki/` は記事を置くパスなので含めない。`USERNAME` は公開元のGitHubユーザー名または組織名に置き換える。
 
 ## 4. GitHubでドメインを確認する
 
@@ -98,7 +90,7 @@ DNSの問い合わせに答えるサーバーをネームサーバーという�
 
 `bussei.wiki` のように先頭に `www` が付かないドメインを、ここではルートドメインと呼ぶ。Bussei.wikiはこの名前を正式な公開先とし、`www.bussei.wiki` からも同じサイトに到達できるようにしている。
 
-次の表は2026年12月17日に公開DNSから取得した応答を、ムームーDNSの入力形式に直したものである。Aレコードの値はGitHub公式の一覧と照合した。
+次の表は2026年12月17日に公開DNSから取得した応答を、ムームーDNSの入力形式に直したものである。Aレコードの値はGitHub公式の一覧と照合した。CNAMEの参照先は第3節と同じく、アカウント名を `USERNAME` に置き換えて示す。
 
 | サブドメイン | 種別 | 内容 | 用途 |
 | --- | --- | --- | --- |
@@ -106,11 +98,11 @@ DNSの問い合わせに答えるサーバーをネームサーバーという�
 | 空欄 | A | `185.199.109.153` | 同上 |
 | 空欄 | A | `185.199.110.153` | 同上 |
 | 空欄 | A | `185.199.111.153` | 同上 |
-| `www` | CNAME | `rd070672.github.io` | www付きの接続先 |
+| `www` | CNAME | `USERNAME.github.io` | www付きの接続先 |
 
 Aレコードは名前をIPv4アドレスに対応付ける。表の4件は、同じ名前に対する異なる接続先である。一つの欄に4個をまとめず、1個ずつ別の行に登録する。新規設定時にはGitHubの最新の案内と突き合わせる。
 
-CNAMEは別のホスト名を参照するレコードである。自分のサイトでは `rd070672` を公開元のGitHubユーザー名または組織名に置き換える。`www` にCNAMEを設定する場合、同じ `www` には別のAレコードなどを共存させない。ルートに登録した4件のAレコードは名前が違うため、そのまま使える。
+CNAMEは別のホスト名を参照するレコードである。`www` にCNAMEを設定する場合、同じ `www` には別のAレコードなどを共存させない。ルートに登録した4件のAレコードは名前が違うため、そのまま使える。
 
 DNSのCNAMEと、GitHubのリポジトリに置くことがある `CNAME` ファイルは役割が異なる。ブランチから公開するとGitHubがそのファイルを作る場合がある。Bussei.wikiのように独自のGitHub Actionsワークフローから公開する構成では、リポジトリの `CNAME` ファイルは不要である。
 
@@ -130,26 +122,15 @@ DNSが決めるのは接続先であり、ブラウザのアドレス欄を `www
 
 ### VitePressのパスを直す
 
-トップページが開いても、画像が消えたり文字だけの画面になったりすることがある。プロジェクトサイトの頃の `/リポジトリ名/` がCSSや画像のURLに残っていないかを調べる。Bussei.wikiでは `.vitepress/config.mts` の関連箇所を次のようにしている。
+HTTPSでトップページを開けても、画像やCSSだけが読み込めないことがある。ブラウザの開発者ツールで、取得に失敗したファイルのURLに移行前のリポジトリ名が残っていないかを調べる。
 
-```ts
-const siteOrigin = 'https://bussei.wiki'
+Bussei.wikiでは独自ドメインの直下に公開するため、`.vitepress/config.mts` で `base: '/'`、サイトマップには `sitemap: { hostname: 'https://bussei.wiki' }` を指定した。原稿・配布資料と公開URLの対応は、別記事「[VitePressを用いた研究室Wikiの整備](/sys/website-wiki#_5-2-vitepressの-base-設定-重要)」の第5.2節にまとめた。
 
-export default defineConfig({
-  base: '/',
-  srcDir: 'src',
-  sitemap: { hostname: siteOrigin },
-  // この後に既存のテーマ設定などが続く
-})
-```
-
-`base` はサイトを置くパス、`hostname` はサイトマップに記載するURLの起点である。既存の設定ファイルに同じ項目があれば値を変更する。独自ドメインでもサブディレクトリに公開する場合は、そのパスに合わせる。VitePressで公開する場合の設定例は、別記事「[VitePressを用いた研究室Wikiの整備](/sys/website-wiki)」の第5節にある。
-
-変更後は記事を一つ直接開いて再読み込みする。ホームからの移動、深い階層のURLの直接入力、画像の取得を別々に試せば、どこでパスがずれたかを絞り込める。
+変更後は、トップページから記事に移動し、その記事を再読み込みする。画像も表示されれば、記事のURLを直接開いた読者にも同じ内容が届く。
 
 ## 8. Search ConsoleのTXTレコードを加える
 
-Bussei.wikiでは、サイトが表示できるようになったあとで、Google Search Consoleにも登録した。ドメインの所有権を確認する画面がここでも現れる。GitHub側で設定した情報とGoogle側の確認情報を、同じ欄で上書きしないよう注意したい。
+Search Consoleでドメインを登録すると、GitHubでの確認とは別のTXTレコードが発行される。先に設定した行を残し、Google用の行を追加する。
 
 1. [Google Search Console](https://search.google.com/search-console/)でプロパティを追加し、種類に「ドメイン」を選ぶ。
 2. `bussei.wiki` のようにドメイン名を入力し、TXTによる確認を選択する。
@@ -162,19 +143,21 @@ Bussei.wikiでは、サイトが表示できるようになったあとで、Goo
 | GitHub Pages | `_github-pages-challenge-USERNAME` など、GitHubが指定した名前の左側 | GitHubが発行した値 |
 | Google Search Consoleのドメインプロパティ | ルートを確認する場合は空欄 | `google-site-verification=` を含む全文 |
 
-当サイトの公開DNSでは、ルートに4件のAレコードとGoogleの確認用TXTレコードが同時に存在する。TXTを追加するために、ウェブサイトの接続先を消す必要はなかった。
+`bussei.wiki` ではルートに4件のAレコードとGoogleの確認用TXTレコードを置いている。
 
-続いて対象プロパティの「サイトマップ」から [https://bussei.wiki/sitemap.xml](https://bussei.wiki/sitemap.xml) を送信し、読み取り結果を確認する。所有権を確認できても、各記事が検索結果に登録されたかどうかは別の問題である。個別の記事はURL検査で確認する。広告掲載の審査はSearch Consoleでの所有権確認とは別の手続きである。
+最後にSearch Consoleの「サイトマップ」から [sitemap.xml](https://bussei.wiki/sitemap.xml) を送信し、読み取り結果を確認する。ドメインの所有権を確認できても、個々の記事が検索対象に登録されたとは限らない。記事ごとの状態はURL検査で調べる。
 
 <aside class="article-reference">
 
 別記事
 
-[Github pagesでの有料広告の設定の仕方](/sys/github-pages-ads)
+[GA4とGTMによるアクセス解析の基礎](/sys/access-analysis#_1-1-ga4-解析・集計の本体)
 
-ドメインの設定を終えたあと、AdSenseで何を確認し、どのファイルを公開したかを紹介する。
+Search Consoleでの検索結果の表示回数と、GA4が記録する記事の閲覧数は集計する場面が違う。第1.1節の表で目的に合う指標を選べる。
 
 </aside>
+
+広告掲載にはAdSenseでの確認も必要になる。別記事「[GitHub Pagesでの有料広告の設定の仕方](/sys/github-pages-ads#_2-adsenseにサイトを追加する)」の第2節では、DNSに追加したTXTレコードとは用途の異なる三つの確認方法を比較する。
 
 ## 9. 設定後にどこを調べるか
 
@@ -187,7 +170,7 @@ Resolve-DnsName -Name www.bussei.wiki -Type CNAME
 Resolve-DnsName -Name bussei.wiki -Type TXT
 ```
 
-今回のNSの応答は `dns01.muumuu-domain.com` と `dns02.muumuu-domain.com` であった。Aレコードは表の4件が揃うことを確認する。表示順は変わり得る。CNAMEの結果で `rd070672.github.io.` のように末尾にピリオドが表示されることがあるが、これは完全なドメイン名の表記である。
+今回のNSの応答は `dns01.muumuu-domain.com` と `dns02.muumuu-domain.com` であった。Aレコードは表の4件が揃うことを確認する。表示順は変わり得る。CNAMEの結果で `USERNAME.github.io.` のように末尾にピリオドが表示されることがあるが、これは完全なドメイン名の表記である。
 
 | 現象 | 最初に調べる場所 | 判断の目安 |
 | --- | --- | --- |
@@ -197,9 +180,11 @@ Resolve-DnsName -Name bussei.wiki -Type TXT
 | トップは開くが画像が消える | 画像のURLと `base` | 以前のリポジトリ名がパスに残っていないか |
 | サイトは開くがGoogleの確認が通らない | ルートのTXT | 発行された値が途中で切れていないか、別の名前に登録していないか |
 
+独自ドメインからサイトは開けるのに本文だけが古い場合は、DNSを変更する前に、別記事「[GitHub Pagesで記事の投稿を自動化する](/sys/auto-posting#verify)」の第10節で公開された版を調べる。
+
 ## まとめと展望
 
-今回の設定では、ムームーDNSで接続先を指定し、GitHub Pagesで正式なドメインを選び、VitePressで記事のパスをそろえた。後日Search Consoleに登録するときは、同じDNSの画面にTXTを一行追加するだけで、ウェブの接続先はそのまま使えた。サイトを引き継ぐときは、更新期限、管理者、DNSの設定先、公開元のリポジトリ、確認に使った記事のURLを一緒に残しておくとよい。
+引き継ぎの際は、ドメインの更新期限、使用中のネームサーバー、GitHub Pagesの公開元を一緒に記録する。確認用のTXTレコードには用途を控えておくと、後から別のサービスを追加するときにも残すべき行を判別できる。
 
 ## その他参考文献
 
