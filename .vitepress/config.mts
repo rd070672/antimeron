@@ -1,4 +1,5 @@
 import { fileURLToPath, URL } from 'node:url'
+import { spawnSync } from 'node:child_process'
 import { defineConfig } from 'vitepress'
 import { mathRendering } from './math-cache.mjs'
 import { readCatalog } from './theme/catalog.mjs'
@@ -7,6 +8,26 @@ const siteName = 'Bussei.wiki'
 const siteOrigin = 'https://bussei.wiki'
 const math = mathRendering()
 const catalog = readCatalog(new URL('../src/index.md', import.meta.url))
+
+// 小分類の導入前も含め、公開 URL ごとに最初に原稿が追加された日を拾う。
+function readWritingDates() {
+  const history = spawnSync('git', [
+    'log', '--format=@%as', '--no-renames', '--diff-filter=A', '--name-only', '--', 'src/*/*.md'
+  ], { cwd: new URL('../', import.meta.url), encoding: 'utf8' })
+  const dates = new Map<string, string>()
+  if (history.status !== 0) {
+    console.warn('Git 履歴を取得できないため執筆日を省略します。', history.stderr || history.error)
+    return dates
+  }
+  let date = ''
+  for (const line of history.stdout.split(/\r?\n/)) {
+    if (line.startsWith('@')) date = line.slice(1)
+    const match = line.match(/^src\/([^/]+)\/(?:[^/]+\/)?([^/]+)\.md$/)
+    if (match) dates.set('/' + match[1] + '/' + match[2], date)
+  }
+  return dates
+}
+const writingDates = readWritingDates()
 
 function articleForPath(relativePath: string) {
   return catalog.articles.get(catalog.rewrites(relativePath).replace(/\.md$/, ''))
@@ -25,36 +46,42 @@ export default defineConfig({
   title: siteName,
   description: "材料科学と物性物理の基礎から、理論・計算・実験・データ解析の手法と応用までを解説します。",
 
-  lastUpdated: {text: '最終更新', formatOptions: {dateStyle: 'short', timeStyle: 'medium'}},
+  lastUpdated: true,
 
   cleanUrls: true,
   ...math,
   markdown: {
     ...math.markdown,
     preConfig(md) {
-      // 各記事のタイトル直後と本文の末尾に同じボタンを置く。
+      // タイトル直後は執筆日→いいね、本文末尾はいいね→最終更新の順にする。
       md.core.ruler.after('block', 'article-favorite', state => {
         const article = articleForPath(state.env.relativePath ?? '')
         if (!article) return
         const heading = state.tokens.findIndex(t => t.type === 'heading_close' && t.tag === 'h1')
-        const favoriteButton = () => {
+        const favoriteButton = (position: 'top' | 'bottom') => {
           const button = new state.Token('html_block', '', 0)
-          button.content = '<ArticleFavorite link="' + article.link + '" />\n'
+          button.content = '<ArticleFavorite link="' + article.link + '" position="' + position + '" />\n'
           return button
         }
-        state.tokens.splice(heading + 1, 0, favoriteButton())
-        state.tokens.push(favoriteButton())
+        state.tokens.splice(heading + 1, 0, favoriteButton('top'))
+        state.tokens.push(favoriteButton('bottom'))
       })
     }
   },
-  transformPageData({ relativePath, frontmatter }) {
+  transformPageData(page) {
+    const { relativePath, frontmatter } = page
+    const article = articleForPath(relativePath)
     if (relativePath === 'index.md') {
       frontmatter.recent = catalog.recent(frontmatter.recent)
       frontmatter.fields = catalog.nav
     } else if (relativePath === 'favorites.md' || relativePath === 'ranking.md') {
       frontmatter.articles = Array.from(catalog.articles.values())
-    } else if (articleForPath(relativePath)) {
+    } else if (article) {
       frontmatter.pageClass = 'article-page'
+      frontmatter.writtenOn = writingDates.get(article.link)
+      // 標準フッターとの二重表示を避け、関連書籍より前に更新日を置く。
+      frontmatter.updatedAt = page.lastUpdated
+      delete page.lastUpdated
     }
   },
 

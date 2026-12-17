@@ -1,22 +1,45 @@
 <script setup lang="ts">
-import { withBase } from 'vitepress'
+import { computed } from 'vue'
+import { useData, withBase } from 'vitepress'
 import { useArticleFavorite } from '../useArticleFavorite'
 import FavoriteButton from './FavoriteButton.vue'
 
-const props = defineProps<{ link: string }>()
+const props = defineProps<{ link: string; position: 'top' | 'bottom' }>()
 const { active, count, error, notice, toggle } = useArticleFavorite(props.link)
+const { frontmatter } = useData()
+const written = computed(() => frontmatter.value.writtenOn)
+const updated = computed(() => frontmatter.value.updatedAt && new Date(frontmatter.value.updatedAt))
 </script>
 
 <template>
+  <div v-if="position === 'top' && written" class="article-date">
+    執筆日 <time :datetime="written">{{ new Date(written).toLocaleDateString('ja-JP', {
+      dateStyle: 'long', timeZone: 'Asia/Tokyo'
+    }) }}</time>
+  </div>
   <div class="article-favorite">
     <FavoriteButton :active="active" :count="count" @click="toggle" />
     <a v-if="active" :href="withBase('/favorites')">お気に入りを見る</a>
     <span v-if="error" role="alert">{{ error }}</span>
     <span v-else-if="notice" role="status">{{ notice }}</span>
   </div>
+  <div v-if="position === 'bottom' && updated" class="article-date">
+    最終更新 <time :datetime="updated.toISOString()">{{ updated.toLocaleString('ja-JP', {
+      dateStyle: 'long', timeStyle: 'medium', timeZone: 'Asia/Tokyo'
+    }) }}</time>
+  </div>
 </template>
 
 <style scoped>
+.article-date {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+}
+.article-date + .article-favorite { margin-top: 8px; }
+.article-favorite:has(+ .article-date) { margin-bottom: 8px; }
+.article-favorite + .article-date { margin-top: 0; }
 .article-favorite {
   display: flex;
   align-items: center;
