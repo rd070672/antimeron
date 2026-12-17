@@ -3,7 +3,7 @@ layout: page
 sidebar: false
 aside: false
 title: 平均自由行程計算
-description: 固体中の電子の非弾性散乱、金属の電気伝導、気体分子の衝突をモデル別に見積もります。
+description: 固体中の電子、気体分子、スパッタや MBE で基板に向かう粒子の平均自由行程を見積もります。
 toolPath: /tools/mean-free-path
 ---
 
@@ -50,5 +50,18 @@ $$
 $$
 
 代表長さ $L$ に対する比 $\ell/L$ がクヌーセン数である。真空槽では例えば流路の径を $L$ に指定する。[剛体球モデルと平均自由行程（京都大学）](https://fd.kuaero.kyoto-u.ac.jp/ja/webmix.meanfreepath)
+
+## スパッタ・分子線エピタキシー（MBE）
+
+背景気体中を直進する粒子について、発生源から基板までの距離を $L$、有効衝突断面積を $\sigma_{\mathrm{eff}}$ とすると、一様な気体中での平均自由行程と無衝突確率は次式となる。
+
+$$
+\ell=\frac{k_{\mathrm B}T}{p\sigma_{\mathrm{eff}}},\qquad
+P_{0}=\exp(-L/\ell)
+$$
+
+圧力には背景気体の圧力を用いる。飛来粒子の速さを $v$、相対速度の大きさを $u$ とすると $\sigma_{\mathrm{eff}}=\langle \sigma(u)u\rangle/v$ であり、気体分子同士の式の $\sqrt{2}$ は重ねて掛けない。初期値の断面積は比較用の仮定である。散乱後に基板に届く粒子、反応、付着確率は含まないため、無衝突確率だけから成膜速度は求められない。
+
+[真空とスパッタ成膜](https://akita-nct.coop-edu.jp/assets/uploads/2014/12/a2d7b07e07af58e14c07ecaa9e7c6c59.pdf#page=21) ・ [分子線と真空中の輸送](https://lab.semi.ac.cn/library/upload/files/2017/3/2917836500.pdf#page=17)
 
 </MeanPath>

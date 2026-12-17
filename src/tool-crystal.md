@@ -32,6 +32,12 @@ import { data } from '../.vitepress/theme/tools/crystal.data.js'
 - 同じ元素に複数の独立位置がある場合、サイト別に指定できる。正方晶 BaTiO₃ のユニットセルでは酸素が O1 に 1 個、O2 に 2 個ある。O2 だけを 50 % 欠損させると酸素全体では 3 個中 1 個が空孔になる。番号は元素ごとの入力順で、対称操作で展開した位置とその反復をまとめて扱う。指定方法を切り替えると、分割・統合される元素の欠損率は 0 に戻る。POSCAR、P1、独立位置が 100 を超える構造では元素別に指定する。
 - 再配置で空孔の位置を無作為に選び直す。同じ入力順・セル・欠損率・配置番号で同じ配置を再現できる。破線の円は空孔の位置を手前に重ねた目印である。CIF と POSCAR には残る原子だけを出力する。構造緩和や電荷補償、空孔の安定性の評価は行わない。
 
+## 構造例と出力形式
+
+「構造例」から金属、半導体、酸化物、窒化物などを選び、手入力に切り替えると格子定数や独立な原子位置を確認できる。格子定数は説明用の近似値である。[半導体の格子定数（APS）](https://7id.xray.aps.anl.gov/calculators/crystal_lattice_parameters.html)、[黒鉛の積層](https://aflow.org/p/W4SC/)、[ウルツ鉱型の座標](https://aflow.org/prototype-encyclopedia/6CGK/)、[Fe₄N の構造](https://doi.org/10.7498/aps.64.156301) を参照した。
+
+CIF は対称操作を展開した P1 とし、残った各サイトの占有率を 1 とする。POSCAR は Direct（分率座標）と Cartesian（直交座標、Å）を選択できる。VASP 計算では出力ファイルの元素順に POTCAR を用意する。元素名のない旧形式を読み込んだ場合は、POSCAR も元素名を省き、CIF の出力は行わない。
+
 ## 三元系の構造例と出典
 
 [正方晶 BaTiO₃ の格子定数と分率座標（COD 1513252）](https://cmdworkshop.sakura.ne.jp/CMD37/texts_a/Polarization_Calculation.pdf#page=4) を使うと、酸素の独立位置を区別できる。例えば $5\times5\times1$ のセルで O2 の欠損率を 16 % にすると、50 個中 8 個が空孔となる。[立方晶 KTaO₃](https://www.sciencedirect.com/science/article/pii/S0921452607000804) では、面心にある三つの酸素は対称操作で互いに移り合う。

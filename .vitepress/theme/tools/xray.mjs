@@ -35,9 +35,15 @@ function position(z) {
   return [row,col]
 }
 
-export function elementData([symbol,edges,emission], i) {
+export function periodicElement(symbol, i) {
   const z=i+1
   const [row,col]=position(z)
+  return { symbol,z,row,col,name:names[i] }
+}
+
+export function elementData([symbol,edges,emission], i) {
+  const atom=periodicElement(symbol,i)
+  const {z}=atom
   const levels=Object.entries(edges).map(([id,energy]) =>
     ({id,energy,label:shell(id),orbital:orbitals[id]}))
   const rays=Object.entries(emission).map(([id,energy]) => {
@@ -48,7 +54,7 @@ export function elementData([symbol,edges,emission], i) {
       source:valence ? '価電子帯' : shell(from), orbital:valence ? '' : orbitals[from],
       target:shell(to) }
   })
-  return { symbol,z,row,col,name:names[i],levels,rays }
+  return { ...atom,levels,rays }
 }
 
 export function selection(element, edgeId, rayId) {

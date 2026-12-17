@@ -47,6 +47,26 @@ button:hover,select:hover,input:hover {border-color:var(--blue)}
 .inputs label,legend {font-weight:600;display:block}
 .inputs select,.inputs input {display:block;width:100%;margin-top:5px;font-weight:400}
 .examples {border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+#sample {margin-top:6px;width:100%;white-space:normal;text-align:left}
+#picker {
+  position:absolute;inset:auto 0;margin:0 auto;width:min(760px,98%);max-width:98%;
+  max-height:min(760px,92vh);padding:14px;border-radius:14px;
+  border:1px solid var(--line);color:var(--ink);background:var(--panel)
+}
+#picker::backdrop {background:#050d23a1}
+#picker .heading {position:sticky;top:-14px;padding:6px 0 10px;background:var(--panel)}
+#library {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#library button {padding:4px;white-space:normal;line-height:1.25;min-height:46px}
+#library small {display:block;color:var(--sub);font-weight:400;font-size:12px;margin-top:2px}
+#library [aria-pressed=true] {background:var(--accent);border-color:var(--blue);color:var(--blue)}
+#saveStructure {background:var(--blue);color:var(--on)}
+@media(max-width:520px) {
+  #picker {padding:8px}
+  #picker .heading {top:-8px}
+  #library {gap:4px}
+  #library small {font-size:11px;overflow-wrap:anywhere}
+  #library button {font-size:13px}
+}
 .text {background:transparent;color:var(--blue);border:0;font-size:13px;padding:4px 0;margin-top:7px}
 .pair,.triple,.species,.sites {display:grid;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0}
 .triple,.species {grid-template-columns:repeat(3,minmax(0,1fr));margin:0}

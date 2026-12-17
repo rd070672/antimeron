@@ -1,4 +1,4 @@
-import { det, parameters, symbols } from './cell.mjs'
+import { cart, det, parameters, symbols } from './cell.mjs'
 
 // CIF reconstructs a right-handed basis. Swap the same axes on positions to preserve chirality.
 function rightHanded({ base, atoms }) {
@@ -21,11 +21,13 @@ export function exportCIF(model) {
     'loop_', '_space_group_symop_operation_xyz', "'x,y,z'",
     'loop_', '_atom_site_label', '_atom_site_type_symbol',
     '_atom_site_fract_x', '_atom_site_fract_y', '_atom_site_fract_z',
-    ...atoms.map(({s,p},i) => s + (i+1) + ' ' + s + ' ' + triple(p)), ''
+    '_atom_site_occupancy',
+    ...atoms.map(({s,p},i) => s + (i+1) + ' ' + s + ' ' + triple(p) + ' 1'), ''
   ].join('\n')
 }
 
-export function exportPOSCAR(model) {
+export function exportPOSCAR(model, mode='Direct') {
+  if (!['Direct','Cartesian'].includes(mode)) throw Error('POSCAR の座標形式を確認してください。')
   const { base, atoms } = rightHanded(model)
   const groups = new Map()
   for (const atom of atoms) {
@@ -38,7 +40,7 @@ export function exportPOSCAR(model) {
   return [
     'Crystal structure', '1.0', ...base.map(triple),
     ...(named ? [names.join(' ')] : []),
-    [...groups.values()].map(list => list.length).join(' '), 'Direct',
-    ...[...groups.values()].flatMap(list => list.map(a => triple(a.p))), ''
+    [...groups.values()].map(list => list.length).join(' '), mode,
+    ...[...groups.values()].flatMap(list => list.map(a => triple(mode==='Direct'?a.p:cart(base,a.p)))), ''
   ].join('\n')
 }

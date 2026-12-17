@@ -1,12 +1,13 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { tools } from './menu.mjs'
+import PeriodicTable from './PeriodicTable.vue'
 import data from './xray-data.json'
 import { elementData, energyText, selection } from './xray.mjs'
 
 const { frontmatter } = useData()
-const elements = data.map(elementData)
+const elements = data.map(elementData).map(a=>({...a,missing:!a.levels.length}))
 const number = ref(26)
 const unit = ref('eV')
 const edgeId = ref('K')
@@ -17,23 +18,13 @@ const edge = computed(() => selected.value.edge)
 const ray = computed(() => selected.value.ray)
 const scale = computed(() => Math.max(edge.value?.energy ?? 0, ray.value?.energy ?? 0))
 const display = item => energyText(item.energy,unit.value)
-const periodic = ref()
 const diagrams = ref()
 const selectedNumber = computed({get: () => number.value, set: choose})
 function choose(z) {
   number.value=z
   edgeId.value=edge.value?.id ?? 'K'
   rayId.value=ray.value?.id
-  revealElement()
 }
-function revealElement() {
-  const area=periodic.value
-  const el=area.querySelector('[data-z="'+number.value+'"]')
-  const left=el.getBoundingClientRect().left-area.getBoundingClientRect().left
-  if(left<0 || left+el.offsetWidth>area.clientWidth)
-    area.scrollLeft+=left-(area.clientWidth-el.offsetWidth)/2
-}
-onMounted(revealElement)
 function revealDiagram() {
   const panel=diagrams.value
   if(panel.getBoundingClientRect().top<80)
@@ -169,45 +160,16 @@ function selectRay(item) {
 <style scoped src="./tools.css"></style>
 
 <style scoped>
-.periodic,.report {
+.report {
   border:1px solid var(--line);
   background:var(--vp-c-bg);
   box-shadow:var(--vp-shadow-2);
   border-radius:14px;
   padding:20px 24px;
 }
-.periodic .bar { margin-bottom:8px }
-.periodic select { width:min(60%,250px); font-weight:600 }
-.periodic .switch { margin:0; width:min(36%,150px) }
-.scroll { overflow-x:auto; padding:4px; margin-inline:-4px }
-.periods {
-  display:grid; grid-template-columns:repeat(18,minmax(0,1fr));
-  gap:4px; min-width:626px; text-align:center;
-}
-.periods button {
-  min-height:35px; background:var(--vp-c-bg-soft); border-radius:5px;
-  line-height:1.1; font-size:15px; font-weight:600; padding-block:3px;
-}
-.periods small,.guide,.key,.empty,h3 small,.value small,.entry span { color:var(--muted); font-weight:400 }
-.periods small { display:block; font-size:11px; margin-bottom:1px }
-.periods .metal { background:var(--vp-c-brand-soft) }
-.periods .inner { background:color-mix(in srgb,var(--vp-c-green-1) 10%,var(--vp-c-bg)) }
-.periods .missing { opacity:.46 }
-.periods button:hover { box-shadow:inset 0 0 0 1px var(--accent) }
-.periods [aria-pressed=true] {
-  opacity:1; color:var(--vp-c-bg); background:var(--accent);
-  outline:1px solid var(--accent); outline-offset:1px;
-}
-.periods [aria-pressed=true] small { color:inherit }
-.lanth,.act { align-self:center; font-size:10px; color:var(--muted); grid-column:3; white-space:nowrap }
-.lanth { grid-row:6 }
-.act { grid-row:7 }
-.focus { grid-area:1/3/4/13; display:flex; gap:16px; justify-content:center; align-items:center; text-align:left }
-.focus strong { font-size:38px; color:var(--accent); line-height:1 }
-.focus span { font-weight:600; font-size:17px }
-.focus small { font-size:13px; margin-top:4px }
-.guide,.tip,.key,.empty { font-size:13px; line-height:1.65; margin-top:10px }
-.swipe { display:none }
+.switch { margin:0; width:min(36%,150px) }
+.key,.empty,h3 small,.value small,.entry span { color:var(--muted); font-weight:400 }
+.tip,.key,.empty { font-size:13px; line-height:1.65; margin-top:10px }
 .report { margin-top:20px; font-variant-numeric:tabular-nums }
 .summary { display:flex; align-items:center; gap:4px 24px; flex-wrap:wrap }
 .summary h2 { font-size:21px; font-weight:700 }
@@ -248,10 +210,7 @@ figcaption { font-size:14px; font-weight:500; margin-top:8px }
   box-shadow:inset 3px 0 var(--color); color:var(--color);
 }
 @media (max-width:767px) {
-  .periodic,.report { padding:14px 12px }
-  .periods { min-width:685px }
-  .periods button { min-height:42px }
-  .swipe { display:inline }
+  .report { padding:14px 12px }
   .diagrams { gap:8px }
   .lists { grid-template-columns:1fr }
   .entry { padding-inline:10px }
@@ -265,7 +224,6 @@ figcaption { font-size:14px; font-weight:500; margin-top:8px }
 }
 @media (max-width:375px) {
   .tool-wrap { width:calc(100% - 20px) }
-  .periodic select { font-size:14px }
   figure svg { font-size:18.5px }
   .value { font-size:16px }
   .summary span { font-size:12px }

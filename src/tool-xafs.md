@@ -3,7 +3,7 @@ layout: page
 sidebar: false
 aside: false
 title: XAFS試料厚さ計算
-description: 透過法の吸収端ステップと総吸収から、適切な試料厚さとペレットの秤量値を求めます。
+description: 透過法では吸収端ステップ、蛍光法では飽和強度に対する割合から、試料の厚さと秤量値を求めます。
 toolPath: /tools/xafs
 ---
 
@@ -13,26 +13,30 @@ import Xafs from '../.vitepress/theme/tools/Xafs.vue'
 
 <Xafs>
 
-## 透過法での厚さの選び方
+## 透過率と吸収端ステップ
 
-吸収端の前後で透過率が十分に変わり、かつ端直後にも透過光が残るようにする。試料の質量減弱係数を $a$（cm²/g）、面密度を $m$（g/cm²）とする。化学式から求めた各元素の質量分率を $w_i$ とし、光電吸収、干渉性散乱、非干渉性散乱を含めて足し合わせる。
+線減弱係数を $\mu$、厚さを $t$ とすると、透過率は $I/I_{0}=\exp(-\mu t)$ である。総吸収 $\mu t=2.5$ なら約 8.2 % が透過する。透過法では吸収端での変化 $\Delta\mu t$ を 1 程度にすると、端直後の透過率は直前の約 37 % になる。
 
-$$
-a=\sum_i w_i a_i,\qquad I/I_0=\exp(-am-B)
-$$
-
-$B$ は希釈材 BN の質量減弱係数と面密度の積である。対象元素の吸収端直前と直後の係数をそれぞれ $a_{-},a_{+}$ とする。他元素の寄与は同じエネルギーで一定とみなす。目標ステップ $J$ を満たす面密度と、総吸収の上限 $T$ から許される面密度のうち小さい値を採用する。
+試料と BN の面密度を $m,b$（g/cm²）、試料の端直前・直後の質量減弱係数を $a_{-},a_{+}$（cm²/g）とする。目標ステップ $J$ を固定し、総吸収は透過光が十分残るかを判断する目安とする。
 
 $$
-m=\min\left(\frac{J}{a_{+}-a_{-}},\frac{T-B}{a_{+}}\right)
+m=\frac{J}{a_{+}-a_{-}},\qquad
+\mu t=a_{+}m+a_{\mathrm{BN}}b
 $$
 
-初期値は $J=1$、$T=2.5$ とした。総吸収が 2.5 のとき透過率は約 8.2 % である。密度を $\rho$（g/cm³）、試料直径を $D$（cm）とすると、均質な箔に換算した厚さは $m/\rho$（cm）、試料質量は $\pi D^2m/4$（g）となる。
+直径が一定なら BN を増やしても必要な試料量は変わらない。各成分の密度を $\rho,\rho_{\mathrm{BN}}$、充填率を $\eta$（0～1）として混合厚さを $t=(m/\rho+b/\rho_{\mathrm{BN}})/\eta$ と見積もる。初期値の 100 % は空隙のない場合である。
 
-## 適用範囲
+## 蛍光法の厚さ
 
-0.5〜120 keV の K・L 吸収端のうち、標準原子量と端前後の表データがそろうものを表示する。中性原子の表から得る目安であり、化学シフト、白線、粒径や厚さのむら、窓材の吸収を含めていない。[近接する別の吸収端](/tools/xray)と実際の透過強度を確認する。蛍光法では自己吸収も考慮するため、ここで求めた厚さを直接適用できない。
+均一試料の入射側から蛍光を測る場合、入射光と蛍光の両方が減衰する。試料面からの入射角と出射角を $\alpha,\beta$、混合試料の各エネルギーでの質量減弱係数を $a_{\mathrm{in}},a_{\mathrm{out}}$ とする。十分厚い同組成の試料に対する強度比 $f$ を指定すると、必要な総面密度は次式となる。
 
-[SPring-8 BL14B2 の試料調製](https://support.spring8.or.jp/BL/bl14b2/xafs/help.html) ・ [Fundamentals of XAFS](https://millenia.cars.aps.anl.gov/xafs/xas_fun/xas_fundamentals.pdf#page=21) ・ [XrayDB 4.6.2 の Elam 表](https://xraypy.github.io/XrayDB/dbschema.html) ・ [CIAAW 標準原子量](https://www.ciaaw.org/abridged-atomic-weights.htm)
+$$
+K=\frac{a_{\mathrm{in}}}{\sin\alpha}+\frac{a_{\mathrm{out}}}{\sin\beta},\qquad
+m+b=\frac{-\ln(1-f)}{K}
+$$
+
+初期値の $f=0.10$ は薄膜近似に対して約 95 % の信号となる一例である。絶対計数率やスペクトルの歪みは検出器や濃度にも依存する。両方式とも中性原子の表を質量分率で加重し、白線、粒径、厚さのむらは含めない。
+
+[透過法の試料調製](https://titan.nusr.nagoya-u.ac.jp/dokuwiki/lib/exe/fetch.php/tabuchi/xafs-school-20210907-1-001.pdf#page=18) ・ [蛍光法と自己吸収](https://docs.xrayabsorption.org/tutorials/XAFS_Fundamentals.pdf#page=24) ・ [XrayDB](https://xraypy.github.io/XrayDB/dbschema.html) ・ [蛍光線の出典](/tools/xray) ・ [h-BN 密度](https://sshade-2.u-ga.fr/data/solid/SOLID_h-BN)
 
 </Xafs>

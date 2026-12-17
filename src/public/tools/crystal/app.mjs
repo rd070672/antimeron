@@ -1,6 +1,7 @@
 import { groups, standard, systems, systemOf, groupName, element, numeric, parameters,
   basis, cell, primitive, supercell, det, viewDirection } from './cell.mjs'
-import { suggest, ternaries } from './positions.mjs'
+import { suggest } from './positions.mjs'
+import { samples, metrics } from './samples.mjs'
 import { vacancyGroups, withVacancies } from './vacancy.mjs'
 import { parse } from './parse.mjs'
 import { exportCIF, exportPOSCAR } from './export.mjs'
@@ -30,21 +31,6 @@ function input(label,value){
   return el
 }
 
-const samples=[
-  ['岩塩 NaCl',225,[5.64],[['Na',0,0,0],['Cl',.5,.5,.5]]],
-  ['体心立方 Fe',229,[2.87],[['Fe',0,0,0]]],
-  ['面心立方 Cu',225,[3.61],[['Cu',0,0,0]]],
-  ['ダイヤモンド型 Si',227,[5.43],[['Si',0,0,0]]],
-  ['閃亜鉛鉱型 ZnS',216,[5.41],[['Zn',0,0,0],['S',.25,.25,.25]]],
-  ['ペロブスカイト型 SrTiO₃',221,[3.905],[['Sr',0,0,0],['Ti',.5,.5,.5],['O',.5,.5,0]]],
-  ['六方最密 Mg',194,[3.21,5.21],[['Mg','1/3','2/3',.25]]],
-  ['ルチル型 TiO₂',136,[4.59,2.96],[['Ti',0,0,0],['O',.305,.305,0]]],
-  ...ternaries
-]
-const metrics=[
-  ['a','b','c','α','β','γ'],['a','b','c',90,'β',90],['a','b','c',90,90,90],
-  ['a','a','c',90,90,90],['a','a','c',90,90,120],['a','a','c',90,90,120],['a','a','a',90,90,90]
-]
 const defaultValues={a:5,b:5.5,c:6,α:80,β:100,γ:110}
 function updateLengths(values=[]){
   const metric=metrics[+$('system').value]
@@ -177,7 +163,7 @@ function sample(i){
   model.name=name
   model.note=groupName(standard[n-1])+'・'+(description??'格子定数は説明用の近似値です。')
   load(model)
-  $('sample').value=String(i)
+  setSampleLabel(i)
 }
 
 let original,pristine,current,kind,listener,version=0
@@ -223,7 +209,7 @@ function updateVacancies(reshuffle=false){
   $('placement').hidden=!active
   if(!active)$('seed').value=1
   const outputs=$('rates').querySelectorAll('output')
-  const save=['png','cif','poscar']
+  const save=['png','saveStructure']
   let result
   try{
     let seed=$('seed').valueAsNumber
@@ -279,7 +265,7 @@ function load(model){
   version++
   showError('issue')
   original=model
-  $('sample').value=''
+  setSampleLabel(null)
   $('cutoff').value=''
   $('file').value=''
   $('markers').checked=true
@@ -352,7 +338,36 @@ function look(indices,normal=false){
 }
 options($('system'),systems.map((name,i)=>[i,name]))
 options($('arity'),Array.from({length:12},(_,i)=>[i+1,(i+1)+' 元系']))
-options($('sample'),[['','構造例を選択'],...samples.map(([name],i)=>[i,name])])
+function setSampleLabel(i) {
+  $('sample').textContent=(i===null?'構造例を選ぶ':samples[i][0])+'　▾'
+  Array.from($('library').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
+}
+for(const [i,[name]] of samples.entries()) {
+  const b=document.createElement('button'),type=document.createElement('small')
+  const split=name.lastIndexOf(' ')
+  b.textContent=name.slice(split+1)
+  type.textContent=name.slice(0,split)
+  b.append(type)
+  b.onclick=()=>{
+    $('picker').close()
+    sample(i)
+  }
+  $('library').append(b)
+}
+$('sample').onclick=()=>{
+  const picker=$('picker')
+  // The frame can be taller than the viewport, especially in TEM and XRD.
+  picker.showModal()
+  const anchor=$('sample').getBoundingClientRect().top+window.scrollY-200
+  picker.style.top=Math.max(6,Math.min(anchor,document.body.offsetHeight-picker.offsetHeight-6))+'px'
+  $('library').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
+}
+$('closePicker').onclick=()=>$('picker').close()
+$('picker').onclick=e=>{
+  if(e.target!==$('picker'))return
+  const rect=e.target.getBoundingClientRect()
+  if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)e.target.close()
+}
 $('system').onchange=()=>{$('center').value='';updateGroups();updateLengths();autoFill()}
 options($('allGroups'),standard.map(g=>[g.n,groupName(g)+' ・ '+systems[systemOf(g.n)]]))
 $('center').onchange=()=>{updateGroups();autoFill()}
@@ -372,13 +387,13 @@ $('addSite').onclick=()=>addSite()
 $('apply').onclick=()=>{
   try{load(readManual())}catch(e){showError('issue',e)}
 }
-$('sample').onchange=e=>{if(e.target.value!=='')sample(+e.target.value)}
 $('reset').onclick=$('clear').onclick=()=>{
   source('file')
   for(const id of ['nx','ny','nz'])$(id).value='2'
   $('indices').value='1 1 1'
   $('orientation').value='axis'
   $('size').value='100'
+  $('outputFormat').value='cif'
   for(const id of ['labels','edges','boundary','bonds'])$(id).checked=id!=='labels'
   sample(0)
 }
@@ -406,17 +421,17 @@ $('png').onclick=()=>{
   const link=document.createElement('a')
   link.href=$('view').toDataURL('image/png');link.download='crystal.png';link.click()
 }
-for (const [id, name, serialize] of [['cif','crystal.cif',exportCIF],['poscar','POSCAR',exportPOSCAR]]) {
-  $(id).onclick=()=>{
-    try {
-      const link=document.createElement('a')
-      link.download=name
-      // A text/plain download can gain an unwanted .txt extension on Windows.
-      link.href=URL.createObjectURL(new Blob([serialize(current)],{type:'application/octet-stream'}))
-      try { link.click() } finally { setTimeout(()=>URL.revokeObjectURL(link.href),1000) }
-      showError('saveError')
-    } catch(e) { showError('saveError',e) }
-  }
+$('saveStructure').onclick=()=>{
+  const format=$('outputFormat').value
+  const name=format==='cif'?'crystal.cif':'POSCAR'
+  try {
+    const link=document.createElement('a')
+    link.download=name
+    // A text/plain download can gain an unwanted .txt extension on Windows.
+    link.href=URL.createObjectURL(new Blob([format==='cif'?exportCIF(current):exportPOSCAR(current,format)],{type:'application/octet-stream'}))
+    try { link.click() } finally { setTimeout(()=>URL.revokeObjectURL(link.href),1000) }
+    showError('saveError')
+  } catch(e) { showError('saveError',e) }
 }
 sample(0)
 

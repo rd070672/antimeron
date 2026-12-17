@@ -63,26 +63,62 @@ export function attenuation(s,E,side) {
   const photo=i<0?spline(t,x,y,d):Math.exp(y[i+side])
   return photo+spline(t,X,co,c2)+spline(t,X,inc,i2)
 }
+const rays=Object.fromEntries(energies.map(([s,,r])=>[s,r]))
+export function fluorescenceLine(target,edge) {
+  const [id,label]={K:['Ka1','Kα₁'],L3:['La1','Lα₁'],L2:['Lb1','Lβ₁']}[edge]??[]
+  const energy=rays[target]?.[id]
+  return energy && energy<edges[target][edge]?{energy,label}:null
+}
+
 export function thickness(v) {
   const {target,edge}=v
   const mass=composition(v.formula)
   if(!mass[target]||!edgeOptions(target).includes(edge))throw Error('対象元素と吸収端を選んでください。')
   const E=edges[target][edge]
   const area=Math.PI*(positive(v.diameter,'直径')/20)**2
-  const bn=number(v.bn,'BN の質量',0)/1000/area
-  const cap=positive(v.cap,'総吸収の上限'), goal=positive(v.step,'目標ステップ')
-  const density=positive(v.density,'密度')
-  function coefficient(fractions,side){
-    return Object.entries(fractions).reduce((sum,[s,x])=>sum+x*attenuation(s,E,s===target?side:undefined),0)
+  const density=positive(v.density,'試料密度')
+  const packing=number(v.packing??100,'充填率',0,100)/100
+  if(!packing)throw Error('充填率は 0 % より大きく、100 % 以下にしてください。')
+  const diluent=composition('BN')
+  const coefficient=(fractions,energy,side)=>Object.entries(fractions)
+    .reduce((sum,[s,x])=>sum+x*attenuation(s,energy,s===target?side:undefined),0)
+  const above=coefficient(mass,E,1),below=coefficient(mass,E,0),aBN=coefficient(diluent,E)
+  const common={E,above,below}
+  // Areal masses in g/cm², densities in g/cm³. Packing applies to the combined solid volume.
+  function mixed(m,bn) {
+    const solid=m/density*1e4
+    const total=(solid+(bn?bn/positive(v.bnDensity??2.1,'BN 密度')*1e4:0))/packing
+    return {...common,m,bn,total,solid,rows:[
+      [bn?'混合ペレットの推定厚さ':'試料の推定厚さ',total,'µm'],
+      ...(bn||packing<1?[['試料単体の等価厚さ',solid,'µm']]:[]),
+      ['試料の秤量値',m*area*1000,'mg'],['BN の秤量値',bn*area*1000,'mg'],
+      ['総質量',(m+bn)*area*1000,'mg'],[target+' '+edge+' 端',E,'eV']
+    ]}
   }
-  const above=coefficient(mass,1),below=coefficient(mass,0),bg=bn*coefficient(composition('BN'))
-  if(bg>=cap)throw Error('BN だけで総吸収の上限を超えます。BN の質量を減らしてください。')
-  const desired=goal/(above-below), limit=(cap-bg)/above
-  const m=Math.min(desired,limit),mu=m*above+bg,jump=m*(above-below)
-  return {m,E,jump,mu,above,below,limited:desired>limit,rows:[
-    ['試料の等価厚さ',m/density*1e4,'µm'],['試料の秤量値',m*area*1000,'mg'],
-    ['BN を含む総質量',(m+bn)*area*1000,'mg'],['試料の面密度',m*1000,'mg/cm²'],
-    [target+' '+edge+' 端',E,'eV'],['吸収端ステップ Δμt',jump],['吸収端直後の μt',mu],
-    ['吸収端直後の透過率',Math.exp(-mu)*100,'%']
-  ]}
+  if(v.mode==='fluorescence') {
+    const line=positive(v.line,'蛍光X線エネルギー')
+    if(line<100 || line>=E)throw Error('蛍光線は 100 eV 以上、吸収端より低いエネルギーで指定してください。')
+    const fraction=number(v.percent,'BN の質量分率',0,100)/100
+    const f=number(v.signal,'目標蛍光強度比',0,100)/100
+    if(fraction===1||f===0||f===1)throw Error('BN は 100 % 未満、目標蛍光強度比は 0 % より大きく 100 % 未満にしてください。')
+    function sine(x) {
+      const a=number(x,'試料面からの角度',0,90)
+      if(!a)throw Error('角度は 0° より大きく 90° 以下にしてください。')
+      return Math.sin(a*Math.PI/180)
+    }
+    const incident=(1-fraction)*above+fraction*aBN
+    const outgoing=(1-fraction)*coefficient(mass,line)+fraction*coefficient(diluent,line)
+    const k=incident/sine(v.incidence)+outgoing/sine(v.exit)
+    const tau=-Math.log1p(-f),massArea=tau/k
+    const result=mixed(massArea*(1-fraction),massArea*fraction)
+    result.rows.push(['蛍光線',line,'eV'],['有効減弱係数',k,'cm²/g'],
+      ['信号が 1/e に減衰する深さ',result.total/tau,'µm'],['薄膜近似に対する蛍光強度',100*f/tau,'%'])
+    return {...result,k,tau}
+  }
+  const bn=number(v.bn,'BN の質量',0)/1000/area
+  const cap=positive(v.cap,'総吸収の目安'),jump=positive(v.step,'目標ステップ')
+  const m=jump/(above-below),mu=m*above+bn*aBN
+  const result=mixed(m,bn)
+  result.rows.push(['吸収端ステップ Δμt',jump],['吸収端直後の μt',mu],['吸収端直後の透過率',Math.exp(-mu)*100,'%'])
+  return {...result,jump,mu,limited:mu>cap,bnMax:(cap-m*above)/aBN*area*1000}
 }

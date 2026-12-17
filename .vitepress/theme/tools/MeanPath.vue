@@ -4,6 +4,7 @@ import LabPanel from './LabPanel.vue'
 import { evaluate } from './analysis.mjs'
 import { modes, meanPath } from './path.mjs'
 const mode=ref('imfp'), v=ref({})
+const examples={'スパッタ':{pressure:0.5,length:80},'MBE':{pressure:1e-7,length:250}}
 function reset(){
   for(const [id,s] of Object.entries(modes)) v.value[id]=Object.fromEntries(s.fields.map(([k,,x])=>[k,x]))
 }
@@ -15,6 +16,10 @@ const r=computed(()=>evaluate(()=>meanPath(mode.value,v.value[mode.value])))
     <template #input>
       <div class="switch">
         <button v-for="(s,id) in modes" :key="id" :aria-pressed="mode===id" @click="mode=id">{{ s.label }}</button>
+      </div>
+      <div v-if="mode==='beam'" class="bar">
+        <span class="hint">圧力・距離の例</span>
+        <button v-for="(example,name) in examples" :key="name" class="action" @click="Object.assign(v.beam,example)">{{ name }}</button>
       </div>
       <div class="field" v-for="[key,label] in modes[mode].fields" :key="key">
         <label :for="key">{{ label }}</label>
@@ -29,3 +34,8 @@ const r=computed(()=>evaluate(()=>meanPath(mode.value,v.value[mode.value])))
   </LabPanel>
 </template>
 <style scoped src="./tools.css"></style>
+<style scoped>
+.bar .hint {margin:0}
+.switch button {font-size:13px}
+@media(max-width:520px){.switch{display:grid;grid-template-columns:1fr 1fr;border-radius:18px}}
+</style>

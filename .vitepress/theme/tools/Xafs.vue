@@ -2,26 +2,35 @@
 import { computed, ref, watch } from 'vue'
 import LabPanel from './LabPanel.vue'
 import { evaluate } from './analysis.mjs'
-import { composition, edgeOptions, thickness } from './xafs.mjs'
-const sample=()=>({formula:'Fe2O3',target:'Fe',edge:'K',density:5.24,diameter:10,bn:0,step:1,cap:2.5})
+import { composition, edgeOptions, thickness, fluorescenceLine } from './xafs.mjs'
+const sample=()=>({mode:'transmission',formula:'Fe2O3',target:'Fe',edge:'K',density:5.24,diameter:10,bn:100,bnDensity:2.1,
+  packing:100,step:1,cap:2.5,incidence:45,exit:45,percent:0,signal:10,line:fluorescenceLine('Fe','K').energy})
 const v=ref(sample())
+const fluorescence=computed(()=>v.value.mode==='fluorescence')
 const targets=computed(()=>{
   try{return Object.keys(composition(v.value.formula)).filter(s=>edgeOptions(s).length)}
   catch{return []}
 })
 const choices=computed(()=>edgeOptions(v.value.target))
+const line=computed(()=>fluorescenceLine(v.value.target,v.value.edge))
 watch(targets,ts=>{if(ts.length&&!ts.includes(v.value.target))v.value.target=ts[0]})
 watch(choices,cs=>{if(cs.length&&!cs.includes(v.value.edge))v.value.edge=cs[0]})
+watch(()=>[v.value.target,v.value.edge],()=>{v.value.line=line.value?.energy??''})
 const r=computed(()=>evaluate(()=>thickness(v.value)))
 function example(formula,density,target,edge){
-  v.value={...sample(),formula,density,target,edge}
+  v.value={...sample(),mode:v.value.mode,formula,density,target,edge,bn:formula==='Fe2O3'?100:0}
 }
 </script>
 <template>
-  <LabPanel label="透過法の試料条件" :result="r" @reset="v=sample()">
+  <LabPanel label="試料と測定条件" :result="r" @reset="v=sample()">
     <template #input>
+      <div class="switch">
+        <button :aria-pressed="!fluorescence" @click="v.mode='transmission'">透過法</button>
+        <button :aria-pressed="fluorescence" @click="v.mode='fluorescence'">蛍光法</button>
+      </div>
       <div class="bar">
-        <button class="action" @click="v=sample()">Fe₂O₃</button>
+        <button class="action" @click="example('Fe2O3',5.24,'Fe','K')">Fe₂O₃</button>
+        <button class="action" @click="example('Fe',7.874,'Fe','K')">Fe 箔</button>
         <button class="action" @click="example('Cu',8.96,'Cu','K')">Cu 箔</button>
         <button class="action" @click="example('Pt',21.45,'Pt','L3')">Pt 箔</button>
       </div>
@@ -29,19 +38,33 @@ function example(formula,density,target,edge){
         <label class="wide">試料の化学式<input v-model="v.formula" maxlength="180" spellcheck="false"></label>
         <label>対象元素<select v-model="v.target"><option v-for="s in targets" :key="s">{{ s }}</option></select></label>
         <label>吸収端<select v-model="v.edge"><option v-for="e in choices" :key="e">{{ e }}</option></select></label>
-        <label v-for="(label,k) in {density:'試料密度（g/cm³）',diameter:'直径（mm）',step:'目標 Δμt',cap:'総吸収 μt の上限',bn:'希釈材 BN（mg）'}" :key="k">
-          {{ label }}<input type="number" step="any" v-model="v[k]">
-        </label>
+        <label>試料密度（g/cm³）<input type="number" step="any" v-model="v.density"></label>
+        <label>直径（mm）<input type="number" step="any" v-model="v.diameter"></label>
+        <template v-if="!fluorescence">
+          <label>目標 Δμt<input type="number" step="any" v-model="v.step"></label>
+          <label>総吸収 μt の目安<input type="number" step="any" v-model="v.cap"></label>
+          <label>希釈材 BN（mg）<input type="number" step="any" v-model="v.bn"></label>
+        </template>
+        <template v-else>
+          <label>入射角（°）<input type="number" step="any" v-model="v.incidence"></label>
+          <label>出射角（°）<input type="number" step="any" v-model="v.exit"></label>
+          <label>蛍光線 {{ line?.energy===v.line?line.label:'' }}（eV）<input type="number" step="any" v-model="v.line" placeholder="手入力"></label>
+          <label>飽和強度の何 % か<input type="number" step="any" v-model="v.signal"></label>
+          <label>BN の質量分率（%）<input type="number" step="any" v-model="v.percent"></label>
+        </template>
+        <label>充填率（%）<input type="number" step="any" v-model="v.packing"></label>
+        <label v-if="fluorescence?v.percent>0:v.bn>0">BN 密度（g/cm³）<input type="number" step="any" v-model="v.bnDensity"></label>
       </div>
-      <p class="hint">化学式は括弧・小数に対応します。化学式を変更したら密度も入力してください。箔では BN を 0 にします。直径は円形試料の質量計算に使います。</p>
+      <p class="hint">化学式を変えたら密度も指定してください。箔は BN 0、充填率 100 % です。粉末の充填率は空隙を除く体積の割合です。</p>
     </template>
     <template #output>
-      <p class="hint">{{ r.limited?'総吸収の上限を優先したため、目標ステップに届きません。':'総吸収を上限以内に保ち、目標ステップを満たします。' }}</p>
-      <p class="hint">等価厚さは試料成分のみを入力密度で換算した値です。空隙や BN を含むペレットの実厚とは異なります。</p>
+      <p v-if="fluorescence" class="hint">試料面からの入射・出射角を使い、同じ組成で十分厚い試料の {{ v.signal }} % の蛍光強度となる厚さを求めます。飽和に近いほど自己吸収による歪みに注意してください。</p>
+      <p v-else-if="r.limited" class="hint problem" role="status">目標 Δμt を保つと総吸収の目安を超えます。{{ r.bnMax>=0?'BN を約 '+Number(r.bnMax.toPrecision(4))+' mg 以下に減らしてください。':'BN がなくても超えるため、目標値の調整か蛍光法を検討してください。' }}</p>
+      <p v-else class="hint">同じ直径で BN を増やすと、目標 Δμt と試料の質量を保ったまま混合後の厚さが増し、透過率が下がります。</p>
       <details><summary>試料の質量減弱係数（cm²/g）</summary>端直前 {{ r.below.toPrecision(5) }}　端直後 {{ r.above.toPrecision(5) }}</details>
     </template>
     <slot />
   </LabPanel>
 </template>
 <style scoped src="./tools.css"></style>
-<style scoped>details{font-size:14px;margin-top:18px}summary{color:var(--accent);cursor:pointer}</style>
+<style scoped>details{font-size:14px;margin-top:18px}summary{color:var(--accent);cursor:pointer}.hint.problem{color:var(--vp-c-danger-1)}</style>

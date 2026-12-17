@@ -14,7 +14,10 @@ export const groups = [
   {
     text: '物性データ検索',
     items: [
-      { text: 'X線吸収端・蛍光X線', link: '/tools/xray', summary: '周期表から元素を選び、吸収端と蛍光X線のエネルギーを調べます。' }
+      { text: 'X線吸収端・蛍光X線', link: '/tools/xray', summary: '周期表から元素を選び、吸収端と蛍光X線のエネルギーを調べます。' },
+      { text: 'XPS結合エネルギー検索', link: '/tools/xps', summary: '元素やピーク位置から、軌道と化学状態の候補を調べます。' },
+      { text: '元素物性データベース', link: '/tools/elements', summary: '周期表で元素を選び、密度・融点・電気抵抗率などを比較します。' },
+      { text: 'エリンガム図', link: '/tools/ellingham', summary: '炭化物・酸化物・窒化物の生成ギブズエネルギーを温度ごとに比較します。' }
     ]
   },
   {
@@ -25,8 +28,8 @@ export const groups = [
       { text: 'TEM像・電子回折', link: '/tools/tem', summary: '欠損前後の像と回折図形を比較し、原子対分布関数を解析します。' },
       { text: '結晶界面設計', link: '/tools/interface', summary: '基板と薄膜の格子ミスマッチを比較し、接合構造を作ります。' },
       { text: '混合エンタルピー計算', link: '/tools/mixing', summary: '混合エンタルピーが最小・最大となる合金組成を探します。' },
-      { text: 'XAFS試料厚さ計算', link: '/tools/xafs', summary: '透過法に適した試料の厚さとペレットの秤量値を求めます。' },
-      { text: '平均自由行程計算', link: '/tools/mean-free-path', summary: '固体中の電子や気体分子の平均自由行程を見積もります。' }
+      { text: 'XAFS試料厚さ計算', link: '/tools/xafs', summary: '透過法・蛍光法の試料厚さと、BN を含む秤量値を求めます。' },
+      { text: '平均自由行程計算', link: '/tools/mean-free-path', summary: '電子・気体分子・スパッタや MBE の成膜粒子の衝突を見積もります。' }
     ]
   }
 ].map(({ text, items }) => ({
