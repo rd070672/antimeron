@@ -3,6 +3,13 @@
 layout: home
 
 recent:
+  calc/aimd-amorphous: "2026-12-18"
+  calc/aimd: "2026-12-18"
+  calc/amorphous: "2026-12-18"
+  sys/access-analysis: "2026-12-18"
+  sys/website-domain: "2026-12-18"
+  sys/website-wiki: "2026-12-18"
+  sys/website: "2026-12-18"
   calc/wien2k: "2026-12-18"
   calc/bloch: "2026-12-18"
   data/free-energy-principle: "2026-12-18"
@@ -10,11 +17,7 @@ recent:
   exp/softmag-rf-phys: "2026-12-18"
   sys/good-code: "2026-12-18"
   sys/python-for: "2026-12-18"
-  sys/access-analysis: "2026-12-18"
   sys/github-pages-ads: "2026-12-18"
-  sys/website-domain: "2026-12-18"
-  sys/website-wiki: "2026-12-18"
-  sys/website: "2026-12-18"
   data/materials-informatics-frontiers: "2026-12-17"
   data/materials-informatics: "2026-12-17"
   sys/masamune: "2026-12-17"
@@ -30,9 +33,6 @@ recent:
   other/industry5: "2026-03-03"
   other/student-movement: "2026-03-03"
   other/university-corporation: "2026-03-03"
-  exp/semiconductor-spintronics: "2026-03-03"
-  other/lecture-large-scale-computing: "2026-03-03"
-  exp/mcd-mld-dipole-sum-rule: "2026-03-03"
 
 hero:
   text: "Bussei.wiki"
@@ -243,8 +243,8 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 <summary id="第一原理分子動力学計算">第一原理分子動力学計算</summary>
 
 - [第一原理分子動力学（AIMD）の基礎](calc/aimd)
-- [AIMDによるアモルファス設計](calc/aimd-amorphous)
-- [アモルファスの距離秩序と物理](calc/amorphous)
+- [AIMDによるアモルファスシリコンの作製と構造評価](calc/aimd-amorphous)
+- [アモルファスの短距離秩序と中距離秩序](calc/amorphous)
 - [アモルファスの構造解析と局所物性](calc/amorphous-analysis)
 - [アモルファスにおける局所磁気モーメント](calc/amorphous-moment)
 - [アモルファス固体の力学](calc/amorphous-solid)

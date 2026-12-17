@@ -48,15 +48,7 @@ GoogleタグはブラウザからGA4などの送信先にデータを送る。�
 
 `file_download` は対象の拡張子を持つファイルへのリンクを押した時点で記録される。ファイルが正常に保存されたか、学生が冷却曲線を描けたかは分からない。配布資料のリンク切れは、実際にファイルを開いて列名と単位を確かめる必要がある。
 
-<aside class="article-reference">
-
-関連記事
-
-[VitePressで研究室Wikiを構築](/sys/website-wiki#_3-3-ページ単位設定)
-
-練習用CSVと手順書の原稿は第3.3節にある。自分のサイトで試すときは、表のURLを用意した教材の公開先に読み替える。
-
-</aside>
+<RelatedReading href="/sys/website-wiki#_3-3-ページ単位設定" />
 
 ## 3. GA4の送信先を用意する {#_3-ga4の設定-webサイト構成}
 
@@ -137,15 +129,7 @@ GitHub Pagesで公開するのはコンテナを読み込むHTMLであり、GTM�
 
 ページの切り替えごとにGTM本体を読み込み直す必要はない。まず自動計測で上の操作を試し、不足があれば手動送信の範囲を決める。標準レポートやデータ探索で処理に24〜48時間かかる場合があるので、集計が出ないことだけを理由にタグを追加しない。
 
-<aside class="article-reference">
-
-関連記事
-
-[GitHub Pagesで研究室サイトを開設](/sys/website#_6-1-ブランチ公開-vs-actions公開の見分け)
-
-計測コードが公開ページのHTMLに見当たらないときは、第6.1節の表で、編集したファイルがGitHub Pagesの公開対象に含まれるかを調べる。
-
-</aside>
+<RelatedReading href="/sys/website#_6-1-ブランチ公開-vs-actions公開の見分け" />
 
 ## 7. 閲覧とクリックを比較する {#_7-利用方法-ga4の運用}
 
@@ -213,15 +197,7 @@ Bussei.wikiでは、[キッテルの固体物理学入門](/other/kittel-solid-s
 
 GA4で分かるのはリンクが選ばれたところまでである。紹介した本が購入されたかはAmazonアソシエイトで確認する。計測を試すときは第2節の練習用CSVを使う。
 
-<aside class="article-reference">
-
-関連記事
-
-[AdSenseとAmazonアソシエイトの導入](/sys/github-pages-ads#_9-公開後に照合した結果)
-
-クリックが記録されないときは、まずリンクが公開ページにあるかを確かめる。第9節では教科書3記事とトップページを照合している。
-
-</aside>
+<RelatedReading href="/sys/github-pages-ads#_9-公開後に照合した結果" />
 
 ## まとめと展望
 

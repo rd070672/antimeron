@@ -2,14 +2,18 @@
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
 
+const props = defineProps<{ href?: string }>()
 const { frontmatter } = useData()
-const related = computed(() => frontmatter.value.relatedReading)
+const related = computed(() => {
+  const card = frontmatter.value.relatedReading
+  return props.href ? card?.inline?.[props.href] : card
+})
 </script>
 
 <template>
-  <aside v-if="related" class="article-reference related-reading" aria-label="関連記事">
+  <aside v-if="related" class="article-reference" :class="{ 'related-reading': !href }" aria-label="関連記事">
     <p>関連記事</p>
     <p><a :href="withBase(related.link)">{{ related.title }}</a></p>
-    <p>{{ related.note }}</p>
+    <p v-if="related.note">{{ related.note }}</p>
   </aside>
 </template>

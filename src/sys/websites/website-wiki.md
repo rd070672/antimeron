@@ -248,15 +248,7 @@ npm run docs:preview
 
 原稿を管理する `docs` と `public` はURLに含めない。独自ドメインの直下へ移すときは `base` を `'/'` に変更して再ビルドする。例えば、CSVのパスは `/examples/cooling.csv` に変わる。
 
-<aside class="article-reference">
-
-関連記事
-
-[独自ドメインの取得とDNS設定](/sys/website-domain#_7-httpsと記事の表示を確かめる)
-
-独自ドメインへの移行後に画像や装飾だけが消えた場合は、第7節でHTTPSの接続と、ブラウザが読み込むファイルのURLを順に確認する。
-
-</aside>
+<RelatedReading href="/sys/website-domain#_7-httpsと記事の表示を確かめる" />
 
 ### 5.3 公開処理を書く
 
@@ -370,15 +362,7 @@ git push origin main
 
 例えば `docs/public/handouts/intro.pdf` を配るとき、Markdownには `[実験ガイダンス資料](/handouts/intro.pdf)` と書く。練習用CSVと同様に、リンクに `public` は含めない。配布後も古い版を参照する必要があれば、年度や改訂日をファイル名に付ける。
 
-<aside class="article-reference">
-
-関連記事
-
-[GA4とGTMによるアクセス解析](/sys/access-analysis#_6-動作確認)
-
-練習用CSVの配布後に、手順書の表示とCSVへのクリックを分けて計測する。第6節の表で、記事を移動したときの記録漏れや二重計測を確認できる。
-
-</aside>
+<RelatedReading href="/sys/access-analysis#_6-動作確認" />
 
 ## 8. 更新が反映されないとき {#_8-留意点}
 

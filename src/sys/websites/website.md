@@ -203,15 +203,7 @@ MarkdownをHTMLに変換する場合は、[VitePressの公開設定](/sys/websit
 
 既定のURLで使い続ける場合は追加設定は要らない。新しいドメインに移す前に、トップページと業績一覧を開き、現在のURLを控えておく。
 
-<aside class="article-reference">
-
-関連記事
-
-[独自ドメインの取得とDNS設定](/sys/website-domain#_4-githubでドメインを確認する)
-
-取得済みのドメインを使う場合は第4節から進める。GitHubでの所有権確認、ムームーDNSの設定、HTTPSへの切り替えを順に扱う。
-
-</aside>
+<RelatedReading href="/sys/website-domain#_4-githubでドメインを確認する" />
 
 ## 7. 更新作業に合う方式を選ぶ {#_7-方式比較}
 
@@ -234,15 +226,7 @@ MarkdownをHTMLに変換する場合は、[VitePressの公開設定](/sys/websit
 | 見学に来る人 | キャンパスと建物はどこか | 連絡先から交通案内や地図へ |
 | 新たに加わった学生 | 最初に何を準備するのか | 公開可能な手順書や教材へ |
 
-<aside class="article-reference">
-
-関連記事
-
-[GA4とGTMによるアクセス解析](/sys/access-analysis#_7-2-レポートの見方)
-
-見学案内を最初に開いた訪問と、研究紹介を読んでから開いた訪問を区別する。両者を集計する条件は第7.2節に示した。
-
-</aside>
+<RelatedReading href="/sys/access-analysis#_7-2-レポートの見方" />
 
 引き継ぎ用のREADMEには、編集するファイル、公開結果を確かめるURL、ドメイン更新の担当者を記録する。パスワードや認証情報は書き込まない。
 

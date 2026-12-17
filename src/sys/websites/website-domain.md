@@ -118,15 +118,7 @@ HTTPSでトップページを開けても、画像やCSSだけが読み込めな
 
 Bussei.wikiでは独自ドメインの直下に公開するため、`.vitepress/config.mts` で `base: '/'`、サイトマップには `sitemap: { hostname: 'https://bussei.wiki' }` を指定した。
 
-<aside class="article-reference">
-
-関連記事
-
-[VitePressで研究室Wikiを構築](/sys/website-wiki#_5-2-vitepressの-base-設定-重要)
-
-第5.2節で、リポジトリ名を含むURLと独自ドメイン直下のURLを比較する。画像や配布資料を開けない場合は、公開先と `base` の組合せを確かめる。
-
-</aside>
+<RelatedReading href="/sys/website-wiki#_5-2-vitepressの-base-設定-重要" />
 
 変更後は、トップページから記事に移動し、その記事を再読み込みする。画像も表示されれば、記事のURLを直接開いた読者にも同じ内容が届く。
 
@@ -149,25 +141,9 @@ Search Consoleでドメインを登録すると、GitHubでの確認とは別の
 
 最後にSearch Consoleの「サイトマップ」から [sitemap.xml](https://bussei.wiki/sitemap.xml) を送信し、読み取り結果を確認する。ドメインの所有権を確認できても、個々の記事が検索対象に登録されたとは限らない。記事ごとの状態はURL検査で調べる。
 
-<aside class="article-reference">
+<RelatedReading href="/sys/access-analysis#_1-1-ga4-解析・集計の本体" />
 
-関連記事
-
-[GA4とGTMによるアクセス解析](/sys/access-analysis#_1-1-ga4-解析・集計の本体)
-
-Search Consoleでの検索結果の表示回数と、GA4が記録する記事の閲覧数は集計する場面が違う。第1.1節の表では検索結果のクリック数、訪問を開始したページ、記事の表示回数を区別している。
-
-</aside>
-
-<aside class="article-reference">
-
-関連記事
-
-[AdSenseとAmazonアソシエイトの導入](/sys/github-pages-ads#_2-adsenseにサイトを追加する)
-
-第2節の表で、AdSenseコード、ads.txt、メタタグを置く場所を比較する。Search Console用のTXTレコードだけでは、AdSenseのサイト確認は完了しない。
-
-</aside>
+<RelatedReading href="/sys/github-pages-ads#_2-adsenseにサイトを追加する" />
 
 ## 9. 設定後にどこを調べるか
 
@@ -190,15 +166,7 @@ Resolve-DnsName -Name bussei.wiki -Type TXT
 | トップは開くが画像が消える | 画像のURLと `base` | 以前のリポジトリ名がパスに残っていないか |
 | サイトは開くがGoogleの確認が通らない | ルートのTXT | 発行された値が途中で切れていないか、別の名前に登録していないか |
 
-<aside class="article-reference">
-
-関連記事
-
-[VitePressで研究室Wikiを構築](/sys/website-wiki#_8-留意点)
-
-独自ドメインでサイトが開くのに本文が古いときは、第8節の表に沿って、変更を取り込んだコミットと直近の公開に成功したコミットを照合する。
-
-</aside>
+<RelatedReading href="/sys/website-wiki#_8-留意点" />
 
 ## まとめと展望
 
