@@ -83,6 +83,19 @@ input[type=checkbox],input[type=range] {min-height:0;padding:0;margin:0;accent-c
 input[type=checkbox] {width:16px;height:16px}
 .inputs .automatic {display:flex;align-items:center;gap:6px}
 .automatic input[type=checkbox] {margin:0}
+#defects {grid-column:1/-1}
+#defects .automatic {cursor:pointer;min-height:34px}
+#siteGuide {margin:0 0 6px;white-space:pre-line}
+.vacancyRow {display:grid;grid-template-columns:3.2em minmax(78px,1fr) minmax(102px,1.7fr);gap:6px;align-items:center;margin-top:6px}
+.vacancyRow :last-child {text-align:right}
+.vacancyRow output {font-variant-numeric:tabular-nums;font-size:13px;color:var(--sub)}
+.vacancyRow output.active {color:var(--blue);font-weight:600}
+.vacancyRow input,#seed {margin:0;padding-inline:6px}
+#seed {width:90px}
+#placement .toolbar {margin:10px 0 4px}
+#restore {margin-top:0}
+#legend .empty {width:14px;height:14px;border:2px dashed #a74900;border-radius:50%}
+:root[data-theme=dark] #legend .empty {border-color:#ffd766}
 #reset {color:var(--blue);margin-left:auto}
 .all {margin-top:10px}
 #autoNote {margin:4px 0 8px}

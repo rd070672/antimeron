@@ -5,6 +5,7 @@ const palette={
   H:'#eeeeee',C:'#576178',N:'#4d80f4',O:'#f04448',F:'#99e678',Na:'#9773e7',Cl:'#46c989',
   K:'#7853ca',Mg:'#6ac264',Ca:'#60b74a',Fe:'#df7541',Co:'#327fc4',Ni:'#50b993',
   Cu:'#d9814d',Zn:'#72a1b9',Ag:'#aabacc',Au:'#efbc37',Si:'#559bd7',Mn:'#bb68bb',
+  Ga:'#e98384',Ge:'#32bcaf',Te:'#777bbb',Sb:'#ecaa36',
   Ti:'#609dcc',Ba:'#63bd7c',S:'#f8cb38',P:'#fa9933',Br:'#b34334',I:'#9458b2',Al:'#96abbc'
 }
 const fallback=['#4bb5bd','#e98384','#777bbb','#ecaa36','#66a376','#c883bb','#5489d3','#aa8e6a']
@@ -18,9 +19,12 @@ function geometry(model,options) {
   const colors=new Map(),points=[]
   const origin=cart(base,[.5,.5,.5])
   const point=f=>sub(cart(base,f),origin)
+  // Keep Si distinct from blue Co in Co₂MnSi, including after depletion.
+  const blueCo=atoms.some(a=>a.s==='Co')||model.vacancies?.some(a=>a.s==='Co')
   const box=corners.map(point)
+  const holes=options.markers?model.vacancies.map(a=>point(a.p)):[]
   for(const {s,p} of atoms){
-    if(!colors.has(s))colors.set(s,palette[s]??fallback[colors.size%fallback.length])
+    if(!colors.has(s))colors.set(s,s==='Si'&&blueCo?'#e9b862':palette[s]??fallback[colors.size%fallback.length])
     const c=rgb(colors.get(s))
     const copies=[p]
     if(options.boundary) for(let d=0;d<3;d++){
@@ -55,7 +59,7 @@ function geometry(model,options) {
       }
     }
   }
-  return {points,box,colors,base,bonds,near,cutoff,dense,overflow}
+  return {points,box,colors,base,bonds,near,cutoff,dense,overflow,holes}
 }
 
 // A shared depth buffer for spheres, frame and rods keeps occlusion correct under rotation.
@@ -195,6 +199,21 @@ export class Viewer {
     rasterizer.show()
     ctx.save()
     ctx.scale(ratio,ratio)
+    // Screen-space annotation of each missing site, without boundary replicas.
+    if(scene.holes.length){
+      ctx.save()
+      const r=Math.max(scene.holes.length<80?6:4,Math.min(22,radius*k/ratio))
+      ctx.beginPath()
+      for(const q of scene.holes){
+        const [x,y]=project(q)
+        ctx.moveTo(x/ratio+r,y/ratio)
+        ctx.arc(x/ratio,y/ratio,r,0,2*Math.PI)
+      }
+      ctx.lineWidth=3.8;ctx.strokeStyle=dark?'#131c2e':'#fff';ctx.stroke()
+      ctx.setLineDash([Math.PI*r/4,Math.PI*r*3/20])
+      ctx.lineWidth=2.3;ctx.strokeStyle=dark?'#ffd766':'#a74900';ctx.stroke()
+      ctx.restore()
+    }
     ctx.textAlign='center';ctx.textBaseline='middle'
     if(options.labels&&points.length<=300){
       ctx.font='600 13px sans-serif';ctx.lineWidth=3;ctx.strokeStyle='#162133';ctx.fillStyle='white'

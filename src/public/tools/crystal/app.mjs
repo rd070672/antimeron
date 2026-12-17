@@ -1,6 +1,7 @@
 import { groups, standard, systems, systemOf, groupName, element, numeric, parameters,
   basis, cell, primitive, supercell, det, viewDirection } from './cell.mjs'
-import { suggest, fgat, fgatNote } from './positions.mjs'
+import { suggest, ternaries } from './positions.mjs'
+import { vacancyGroups, withVacancies } from './vacancy.mjs'
 import { parse } from './parse.mjs'
 import { exportCIF, exportPOSCAR } from './export.mjs'
 import { Viewer } from './render.mjs'
@@ -38,7 +39,7 @@ const samples=[
   ['ペロブスカイト型 SrTiO₃',221,[3.905],[['Sr',0,0,0],['Ti',.5,.5,.5],['O',.5,.5,0]]],
   ['六方最密 Mg',194,[3.21,5.21],[['Mg','1/3','2/3',.25]]],
   ['ルチル型 TiO₂',136,[4.59,2.96],[['Ti',0,0,0],['O',.305,.305,0]]],
-  ['Fe₃GaTe₂（理想化）',194,[4.0794,16.0904],fgat]
+  ...ternaries
 ]
 const metrics=[
   ['a','b','c','α','β','γ'],['a','b','c',90,'β',90],['a','b','c',90,90,90],
@@ -133,9 +134,10 @@ function autoFill(){
     const value=input.value.trim().toLowerCase()
     return value.charAt(0).toUpperCase()+value.slice(1)
   })
-  const {sites,note}=suggest(g,names)
-  if(sites===fgat){
-    for(const [key,v] of [['a',4.0794],['c',16.0904]]){
+  const {sites,note,lengths}=suggest(g,names)
+  if(lengths){
+    for(const [i,v] of lengths.entries()){
+      const key=['a','c'][i]
       const field=$('metric-'+key)
       if(!field.dataset.edited)field.value=v
     }
@@ -161,7 +163,7 @@ function source(mode){
   showError('issue')
 }
 function sample(i){
-  const [name,n,params,sites]=samples[i]
+  const [name,n,params,sites,description]=samples[i]
   $('system').value=systemOf(n)
   updateLengths(params)
   updateGroups(n)
@@ -170,15 +172,107 @@ function sample(i){
   $('allGroups').value=n
   $('auto').checked=true
   species(names)
-  arrange(sites,names,sites===fgat?fgatNote:'選択した構造例の座標です。')
+  arrange(sites,names,description??'選択した構造例の座標です。')
   const model=readManual()
   model.name=name
-  model.note=groupName(standard[n-1])+'・'+(sites===fgat?fgatNote:'格子定数は説明用の近似値です。')
+  model.note=groupName(standard[n-1])+'・'+(description??'格子定数は説明用の近似値です。')
   load(model)
   $('sample').value=String(i)
 }
 
-let original,current,kind,version=0
+let original,pristine,current,kind,version=0
+function vacancyInputs(reset=false){
+  const elements=vacancyGroups(pristine)
+  const groups=vacancyGroups(pristine,true)
+  const canSplit=groups.size>elements.size && groups.size<=100
+  $('siteOption').hidden=!canSplit
+  if(reset||!canSplit)$('bySite').checked=false
+  const bySite=$('bySite').checked
+  const keys=[...(bySite?groups:elements).keys()]
+  const rows=[...$('rates').querySelectorAll('input')]
+  if(!reset && rows.length===keys.length && rows.every((el,i)=>el.dataset.key===keys[i]))return
+  const previous=new Map(reset?[]:rows.map(el=>[el.dataset.key,el.value]))
+  $('siteGuide').hidden=!bySite
+  if(bySite){
+    const positions=[]
+    for(const [key,[atom]] of vacancyGroups(original,true)){
+      if(key!==atom.s)positions.push(key+' ('+atom.p.map(x=>Number(x.toFixed(5))).join(', ')+')')
+    }
+    $('siteGuide').textContent='入力セルの代表座標\n'+positions.join('\n')
+  }
+  $('rates').replaceChildren(...keys.map((key,i)=>{
+    const row=document.createElement('div')
+    row.className='vacancyRow'
+    const label=document.createElement('label')
+    const el=input(key+' の欠損率 (%)',previous.get(key)??0)
+    el.type='number';el.min=0;el.max=100;el.step='any'
+    el.id=label.htmlFor='rate-'+i
+    el.dataset.key=key
+    label.textContent=key
+    const result=document.createElement('output')
+    result.setAttribute('for',el.id)
+    row.append(label,el,result)
+    return row
+  }))
+}
+
+function updateVacancies(reshuffle=false){
+  const rates=new Map(Array.from($('rates').querySelectorAll('input'),el=>[el.dataset.key,el.valueAsNumber]))
+  const active=[...rates.values()].some(v=>v!==0)
+  $('restore').hidden=!active
+  $('placement').hidden=!active
+  if(!active)$('seed').value=1
+  const outputs=$('rates').querySelectorAll('output')
+  const save=['png','cif','poscar']
+  let result
+  try{
+    let seed=$('seed').valueAsNumber
+    if(reshuffle){
+      const previous=new Set(current.vacancies)
+      // Small groups (e.g. one vacancy among two Fe2 sites) often repeat.
+      for(let attempt=0;attempt<32;attempt++){
+        seed=seed%999999+1
+        result=withVacancies(pristine,rates,seed,$('bySite').checked)
+        if(result.model.vacancies.some(a=>!previous.has(a)))break
+      }
+      $('seed').value=seed
+    }else result=withVacancies(pristine,rates,seed,$('bySite').checked)
+  }catch(e){
+    $('shuffle').disabled=true
+    for(const el of outputs)el.textContent='—'
+    for(const id of save)$(id).disabled=true
+    $('rounding').textContent='表示は直前の有効な構造です。保存するには入力を修正してください。'
+    showError('vacancyError',e)
+    return
+  }
+  for(const id of save)$(id).disabled=false
+  showError('vacancyError')
+  showError('saveError')
+  current=result.model
+  let rounded=false
+  result.stats.forEach(({total,count,rate},i)=>{
+    const percent=Number((100*count/total).toFixed(2))
+    outputs[i].textContent=count+' / '+total+' ('+percent+'%)'
+    outputs[i].classList.toggle('active',rate>0)
+    if(rate>0 && !count)rounded=true
+  })
+  $('rounding').textContent=rounded?'指定した欠損が 0 個に丸められた行があります。スーパーセルを大きくすると、より細かく指定できます。':
+    '表示セルごとに空孔数を四捨五入します。括弧内は実際の欠損率です。'
+  $('shuffle').disabled=!result.stats.some(({total,count})=>count>0&&count<total)
+  $('title').textContent=(current.vacancies.length?'母構造　':'')+current.name
+  $('stats').textContent=current.atoms.length.toLocaleString('ja-JP')+' 原子 · '+Number(Math.abs(det(current.base)).toPrecision(6))+' Å³'
+  const p=parameters(current.base).map(v=>Number(v.toFixed(4)))
+  $('measure').textContent='a, b, c = '+p.slice(0,3).join(', ')+' Å　 α, β, γ = '+p.slice(3).join('°, ')+'°'
+  render()
+}
+$('rates').oninput=$('seed').oninput=()=>updateVacancies()
+$('shuffle').onclick=()=>updateVacancies(true)
+$('bySite').onchange=()=>{vacancyInputs();updateVacancies()}
+$('restore').onclick=()=>{
+  for(const el of $('rates').querySelectorAll('input'))el.value=0
+  updateVacancies()
+}
+
 function load(model){
   version++
   showError('issue')
@@ -186,24 +280,21 @@ function load(model){
   $('sample').value=''
   $('cutoff').value=''
   $('file').value=''
-  setCell('unit')
+  $('markers').checked=true
+  setCell('unit',true)
   viewer.reset()
 }
-function setCell(which){
+function setCell(which,reset=false){
   try{
     const next=which==='primitive'?primitive(original):which==='super'?
       supercell(original,['nx','ny','nz'].map(id=>$(id).valueAsNumber)):original
-    current=next
+    pristine=next
     kind=which
     pressed('cells','kind',kind)
     $('repeat').hidden=kind!=='super'
-    $('title').textContent=current.name
-    $('stats').textContent=current.atoms.length.toLocaleString('ja-JP')+' 原子 · '+Number(Math.abs(det(current.base)).toPrecision(6))+' Å³'
-    const p=parameters(current.base).map(v=>Number(v.toFixed(4)))
-    $('measure').textContent='a, b, c = '+p.slice(0,3).join(', ')+' Å　 α, β, γ = '+p.slice(3).join('°, ')+'°'
     showError('cellError')
-    showError('saveError')
-    render()
+    vacancyInputs(reset)
+    updateVacancies()
   }catch(e){
     if(which==='super')$('repeat').hidden=false
     showError('cellError',e)
@@ -212,7 +303,7 @@ function setCell(which){
 function render(){
   const scene=viewer.set(current,{
     size:+$('size').value/100,edges:$('edges').checked,bonds:$('bonds').checked,
-    labels:$('labels').checked,boundary:$('boundary').checked,cutoff:Math.max(0,Number($('cutoff').value))
+    markers:$('markers').checked,labels:$('labels').checked,boundary:$('boundary').checked,cutoff:Math.max(0,Number($('cutoff').value))
   })
   $('legend').replaceChildren(...Array.from(scene.colors,([s,color])=>{
     const entry=document.createElement('span'),dot=document.createElement('canvas')
@@ -222,7 +313,15 @@ function render(){
     entry.append(dot,s+' × '+current.atoms.filter(a=>a.s===s).length)
     return entry
   }))
+  if(current.vacancies.length){
+    const entry=document.createElement('span'),dot=document.createElement('i')
+    dot.className='empty'
+    if(scene.holes.length)entry.append(dot)
+    entry.append('空孔 × '+current.vacancies.length)
+    $('legend').append(entry)
+  }
   const info=[current.note]
+  if(scene.holes.length)info.push('破線の円は空孔の投影位置です。')
   if($('bonds').checked)info.push(scene.dense||scene.overflow?'表示が過密なため結合線を省略。':
     '結合線は '+Number(scene.cutoff.toPrecision(5))+' Å 以下。')
   if($('labels').checked&&scene.points.length>300)info.push('表示点が300を超えるため記号を省略。')
@@ -298,7 +397,7 @@ $('align').onclick=()=>look($('indices').value.trim().split(/[\s,]+/).map(Number
 $('fit').onclick=()=>viewer.reset()
 $('plus').onclick=()=>viewer.magnify(1.2)
 $('minus').onclick=()=>viewer.magnify(1/1.2)
-for(const id of ['edges','bonds','labels','boundary','cutoff'])$(id).onchange=render
+for(const id of ['edges','bonds','labels','boundary','cutoff','markers'])$(id).onchange=render
 $('size').oninput=()=>{viewer.options.size=+$('size').value/100;viewer.redraw()}
 $('png').onclick=()=>{
   viewer.draw()

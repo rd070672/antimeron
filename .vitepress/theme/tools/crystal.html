@@ -29,6 +29,24 @@
 <p id="issue" role="alert" hidden></p>
 <label class="examples">構造例<select id="sample"></select></label>
 <button id="clear" class="text">入力を消去して初期表示に戻す</button>
+<fieldset id="defects">
+<legend>格子欠陥（原子空孔）</legend>
+<label class="automatic" id="siteOption" hidden><input id="bySite" type="checkbox"> サイト別に指定</label>
+<p id="siteGuide" class="hint" hidden></p>
+<div class="vacancyRow heads"><span>対象</span><span>欠損率 (%)</span><span>空孔数 / 元の数</span></div>
+<div id="rates"></div>
+<p class="warning" id="vacancyError" role="alert" hidden></p>
+<p class="hint" id="rounding" aria-live="polite"></p>
+<div id="placement" hidden>
+<div class="toolbar">
+<label for="seed">配置番号</label>
+<input id="seed" type="number" min="1" max="999999" value="1">
+<button id="shuffle">再配置</button>
+</div>
+<label class="automatic"><input id="markers" type="checkbox" checked> 空孔を破線の円で表示</label>
+</div>
+<button id="restore" class="text" hidden>欠損を解除</button>
+</fieldset>
 </section>
 <section class="panel viewer">
 <div class="heading"><h2 id="title">結晶構造</h2><span id="stats" aria-live="polite"></span></div>
@@ -69,7 +87,7 @@
 <button id="poscar">POSCAR 保存</button>
 <button id="reset">RESET</button>
 </div>
-<p class="hint">PNG は現在の視点の画像です。CIF（P1）と POSCAR（Direct）は表示中のセルの格子と全原子位置を保存します。境界の複製、入力時のコメント、原子の固定条件や速度は含みません。</p>
+<p class="hint">PNG は現在の視点の画像です。CIF（P1）と POSCAR（Direct）は表示中のセルの格子と残っている原子の位置を保存します。空孔の印や境界の複製、入力時のコメント、原子の固定条件や速度は含みません。</p>
 <p id="saveError" class="warning" role="alert" hidden></p>
 </section>
 </div>

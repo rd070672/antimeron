@@ -75,9 +75,10 @@ export function cell(base, sites, ops, name, note='') {
   if (base.some(v=>norm(v)>1e5 || norm(v)<0.01)) throw Error('格子ベクトルの長さを確認してください。')
   if (!sites.length || sites.length>limit || sites.length*(ops?.length||1)>200000) throw Error('原子数がゼロ、または表示上限を超えています。')
   const atoms=[], index=indexSites()
-  function insert(s,p) {
+  function insert(s,p,site) {
     if(p.length!==3 || p.some(x=>!Number.isFinite(x)||Math.abs(x)>1e6))throw Error('原子座標を確認してください。')
     const a={s,p:p.map(wrap)}
+    if(site)a.site=site
     const old=index.find(a.p)
     if(old && old.s!==s)throw Error('異なる元素の位置が重なっています。原点・座標・占有率を確認してください。')
     if(!old) {
@@ -86,9 +87,16 @@ export function cell(base, sites, ops, name, note='') {
       if(atoms.length>limit)throw Error('表示上限は 12,000 原子です。')
     }
   }
-  for(const {s,p} of sites){
-    if(!ops)insert(s,p)
-    else for(const op of ops)insert(s,[0,1,2].map(i=>dot(op.slice(3*i,3*i+3),p)+op[9+i]/12))
+  // Carry each independent input position through symmetry expansion and replication.
+  // A flat coordinate list (POSCAR, P1) supplies no equivalence classes.
+  const sequence=new Map()
+  for(const {s,p,site} of sites){
+    if(!ops)insert(s,p,site)
+    else {
+      const id=(sequence.get(s)??0)+1
+      sequence.set(s,id)
+      for(const op of ops)insert(s,[0,1,2].map(i=>dot(op.slice(3*i,3*i+3),p)+op[9+i]/12),ops.length>1?id:null)
+    }
   }
   return {base,atoms,name,note}
 }
@@ -126,7 +134,7 @@ export function primitive(input) {
   if(n===4 && has([0,.5,.5]) && has([.5,0,.5]) && has([.5,.5,0]))
     transform.splice(0,3,[0,.5,.5],[.5,0,.5],[.5,.5,0])
   if(n===2 && has([.5,.5,.5]))transform.splice(0,3,[-.5,.5,.5],[.5,-.5,.5],[.5,.5,-.5])
-  const result=cell(transform.map(v=>cart(base,v)),atoms.map(a=>({s:a.s,p:fraction(transform,a.p)})),null,input.name,'入力セルの 1/'+n+' の体積。方位は表示中の格子基準です。')
+  const result=cell(transform.map(v=>cart(base,v)),atoms.map(a=>({...a,p:fraction(transform,a.p)})),null,input.name,'入力セルの 1/'+n+' の体積。方位は表示中の格子基準です。')
   if(result.atoms.length*n!==atoms.length)throw Error('原始胞の原子数が整合しません。座標の精度を確認してください。')
   return result
 }
@@ -136,7 +144,7 @@ export function supercell(input, ns) {
   if(count>limit)throw Error('表示上限は 12,000 原子です。繰り返し数を小さくしてください。')
   const atoms=[]
   for(let i=0;i<ns[0];i++)for(let j=0;j<ns[1];j++)for(let k=0;k<ns[2];k++)
-    for(const a of input.atoms)atoms.push({s:a.s,p:add(a.p,[i,j,k]).map((v,d)=>v/ns[d])})
+    for(const a of input.atoms)atoms.push({...a,p:add(a.p,[i,j,k]).map((v,d)=>v/ns[d])})
   return {...input,atoms,base:input.base.map((v,i)=>scale(v,ns[i])),note:'入力セルの '+ns.join(' × ')+' 倍。方位は入力格子基準です。'}
 }
 export function viewDirection(base,indices,normal) {

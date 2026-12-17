@@ -1,17 +1,28 @@
 import { standard, dot } from './cell.mjs'
 
-const prototype = {
-  194: [ ['Fe',0,0,.67296], ['Fe',2/3,1/3,.75], ['Ga',1/3,2/3,.75], ['Te',2/3,1/3,.59053] ]
-}
-export const fgat = prototype[194]
-export const fgatNote = 'Fe₃GaTe₂ の回折データを基に Fe 欠損を除いた理想化モデルです。格子定数には入力値を使用します。'
+// The two independent Fe positions are Fe1 and Fe2 in input order.
+const layered = (s,zFe,zTe) => [
+  ['Fe',0,0,zFe], ['Fe',2/3,1/3,.75], [s,1/3,2/3,.75], ['Te',2/3,1/3,zTe]
+]
+export const fgat = layered('Ga',.67296,.59053)
+const fullFe = '回折データを基に、欠損を導入する前の Fe サイトを完全占有としたモデルです。'
+export const ternaries = [
+  ['Fe₃GaTe₂（理想化）',194,[4.0794,16.0904],fgat,fullFe],
+  ['Fe₃GeTe₂（理想化）',194,[4.0129,16.3428],layered('Ge',.6703,.58992),fullFe],
+  ['フルホイスラー型 Co₂MnSi',225,[5.6585],[['Co',.25,.25,.25],['Mn',0,0,0],['Si',.5,.5,.5]]],
+  ['ハーフホイスラー型 NiMnSb',216,[5.913],[['Ni',.25,.25,.25],['Mn',0,0,0],['Sb',.5,.5,.5]]],
+  ['逆ペロブスカイト型 Mn₃GaN',221,[3.898],[['Mn',.5,.5,0],['Ga',0,0,0],['N',.5,.5,.5]]]
+]
 
 // Only use tabulated positions with the matching setting and species.
 export function suggest(g,names) {
   const same = (...symbols) => names.length===symbols.length && symbols.every(s=>names.includes(s))
   let example
   if (g === standard[g.n-1]) {
-    if(g.n===194 && same('Fe','Ga','Te')) return {sites:fgat,note:fgatNote}
+    for (const [name,n,lengths,sites,description] of ternaries) {
+      if(g.n===n && same(...new Set(sites.map(([s])=>s))))
+        return {sites,lengths,note:name+' の配置例です。'+(description??'')}
+    }
     if(g.n===194 && names.length===1) example=[[names[0],1/3,2/3,.25]]
     if(g.n===225 && names.length===2) example=[[names[0],0,0,0],[names[1],.5,.5,.5]]
     if(g.n===216 && names.length===2) example=[[names[0],0,0,0],[names[1],.25,.25,.25]]
