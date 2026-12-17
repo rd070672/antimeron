@@ -4,6 +4,7 @@ import { defineConfig } from 'vitepress'
 import { mathRendering } from './math-cache.mjs'
 import { readCatalog } from './theme/catalog.mjs'
 import { relatedArticles } from './theme/related.mjs'
+import { tools } from './theme/tools/menu.mjs'
 
 const siteName = 'Bussei.wiki'
 const siteOrigin = 'https://bussei.wiki'
@@ -43,7 +44,7 @@ export default defineConfig({
   sitemap: { hostname: siteOrigin },
   srcDir: 'src',
   // 小分類を移動しても記事 ID と公開 URL は「分野/ファイル名」のままにする。
-  rewrites: catalog.rewrites,
+  rewrites: path => path.startsWith('tool-') ? path.replace(/^tool-/, 'tools/') : catalog.rewrites(path),
   buildConcurrency: 8,
   title: siteName,
   description: "材料科学と物性物理の基礎から、理論・計算・実験・データ解析の手法と応用までを解説します。",
@@ -157,6 +158,7 @@ export default defineConfig({
       { text: 'ホーム', link: '/' },
       { text: '最新記事', link: '/#最新記事' },
       { text: '分野別記事', items: catalog.nav },
+      { text: 'Tools', items: [{ text: '物性計算ツール', items: tools }] },
       { text: 'お気に入り', link: '/favorites' },
       { text: '人気記事', link: '/ranking' },
       { text: 'bussei.jp', link: 'https://bussei.jp/' },

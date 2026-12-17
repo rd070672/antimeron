@@ -253,7 +253,7 @@
   .VPNavBar .VPNavBarMenu .VPNavBarMenuLink { padding-inline: 4px; }
 }
 
-@media (min-width: 768px) and (max-width: 1099px) {
+@media (min-width: 768px) and (max-width: 1139px) {
   .VPNavBar .VPNavBarSearch {
     padding-left: 12px;
   }
@@ -262,6 +262,17 @@
   .VPNavBar .VPNavBarMenu .VPFlyout > .button {
     padding-inline: 5px;
     font-size: 13px;
+  }
+}
+
+/* Tools を含む全項目と SNS リンクを狭いタブレット幅でも一列に収める。 */
+@media (min-width: 768px) and (max-width: 819px) {
+  .VPNavBar .wrapper { padding-inline: 12px; }
+  .VPNavBar .VPNavBarSearch { padding-left: 8px; }
+  .VPNavBar .VPNavBarMenu .VPNavBarMenuLink,
+  .VPNavBar .VPNavBarMenu .VPFlyout > .button {
+    font-size: 12px;
+    padding-inline: 4px;
   }
 }
 

@@ -19,7 +19,4 @@ const { frontmatter } = useData()
   margin-top: 16px;
   padding-top: calc(3 * 28px);
 }
-.article-footer-meta {
-  margin-bottom: 64px;
-}
 </style>
