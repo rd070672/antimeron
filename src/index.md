@@ -3,6 +3,7 @@
 layout: home
 
 recent:
+  sys/masamune: "2026-12-17"
   data/materials-informatics: "2026-12-17"
   data/materials-informatics-frontiers: "2026-12-17"
   sys/auto-posting: "2026-12-17"
@@ -32,7 +33,6 @@ recent:
   data/photon: "2026-03-03"
   data/transformer: "2026-03-03"
   calc/thermodynamics-calc: "2026-03-03"
-  sys/mcp-2: "2026-03-03"
 
 hero:
   text: "Bussei.wiki"
@@ -654,7 +654,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 - [数値計算のためのCPU・GPU・TPU入門](sys/cpu-gpu-tpu)
 - [NASによるデータ管理設計](sys/nas)
 - [用途別に見るワークステーションの構成例](sys/workstations)
-- [東北大学のスーパーコンピューター MASAMUNE-II](sys/masamune)
+- [東北大学のスーパーコンピュータ MASAMUNE-弐の使い方](sys/masamune)
 
 </details>
 
