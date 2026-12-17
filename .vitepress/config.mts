@@ -32,14 +32,18 @@ export default defineConfig({
   markdown: {
     ...math.markdown,
     preConfig(md) {
-      // 各記事の最初の大見出しの直後に一度だけ挿入する。
+      // 各記事のタイトル直後と本文の末尾に同じボタンを置く。
       md.core.ruler.after('block', 'article-favorite', state => {
         const article = articleForPath(state.env.relativePath ?? '')
         if (!article) return
         const heading = state.tokens.findIndex(t => t.type === 'heading_close' && t.tag === 'h1')
-        const button = new state.Token('html_block', '', 0)
-        button.content = '<ArticleFavorite link="' + article.link + '" />\n'
-        state.tokens.splice(heading + 1, 0, button)
+        const favoriteButton = () => {
+          const button = new state.Token('html_block', '', 0)
+          button.content = '<ArticleFavorite link="' + article.link + '" />\n'
+          return button
+        }
+        state.tokens.splice(heading + 1, 0, favoriteButton())
+        state.tokens.push(favoriteButton())
       })
     }
   },
