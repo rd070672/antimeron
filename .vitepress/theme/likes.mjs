@@ -7,6 +7,17 @@ export async function requestLikes(link, action = 'get') {
     cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer',
     keepalive: action === 'hit', signal: AbortSignal.timeout(8000)
   })
+  // 503 等では HTML が返ることもある。本文の解析より先に再試行の待ち時間を取得する。
+  if (!res.ok && !(action === 'get' && res.status === 404)) {
+    const error = new Error('HTTP ' + res.status)
+    if (res.status === 429) {
+      // Abacus の Retry-After はミリ秒、RateLimit-Reset は Unix 秒。
+      const retry = Number(res.headers.get('retry-after')) || 0
+      const reset = Number(res.headers.get('ratelimit-reset')) * 1000 - Date.now()
+      error.retryAfterMs = Math.max(11000, retry, reset || 0)
+    }
+    throw error
+  }
   const data = await res.json()
   if (action === 'get' && res.status === 404 && data.error === 'Key not found') return 0
   if (!res.ok || !Number.isSafeInteger(data.value) || data.value < 0) {

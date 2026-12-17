@@ -3,44 +3,76 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import { readCatalog } from './catalog.mjs'
 import { requestLikes } from './likes.mjs'
 
-const catalog = readCatalog(new URL('../../src/index.md', import.meta.url))
-const links = Array.from(catalog.articles.values(), article => article.link)
-const counts = {}
-let updatedAt = null
-
-// 集計先の障害時にも、前回公開した記事ごとの累計を残す。
-try {
-  const res = await fetch('https://bussei.wiki/ranking.json', { signal: AbortSignal.timeout(8000) })
-  if (res.ok) {
-    const previous = await res.json()
-    for (const link of links) {
-      const value = previous.counts?.[link]
-      if (Number.isSafeInteger(value) && value > 0) counts[link] = value
+async function readPrevious() {
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetch('https://bussei.wiki/ranking.json', {
+        cache: 'no-store', signal: AbortSignal.timeout(8000)
+      })
+      if (!res.ok) throw new Error('HTTP ' + res.status)
+      const data = await res.json()
+      if (!data.counts || typeof data.counts !== 'object') throw new Error('invalid counts')
+      return data
+    } catch (error) {
+      console.warn('前回の集計の取得に失敗', attempt, error.message)
+      if (attempt < 3) await sleep(attempt * 2000)
     }
-    if (Number.isFinite(Date.parse(previous.updatedAt))) updatedAt = previous.updatedAt
   }
-} catch {
-  console.warn('前回のランキングを取得できませんでした。')
+  return {}
 }
 
-// Abacus の上限（10秒に30件）に余裕を持たせ、全記事の照会は公開時だけ行う。
-const batchSize = 8
-let fetched = 0
-let failedBatches = 0
-for (let start = 0; start < links.length; start += batchSize) {
-  if (start) await sleep(3600)
-  const batch = links.slice(start, start + batchSize)
-  const results = await Promise.allSettled(batch.map(link => requestLikes(link)))
-  const before = fetched
-  results.forEach((result, index) => {
-    if (result.status !== 'fulfilled') return
-    fetched++
-    const link = batch[index]
-    if (result.value > (counts[link] ?? 0)) counts[link] = result.value
-  })
-  failedBatches = fetched === before ? failedBatches + 1 : 0
-  if (failedBatches >= 3) break
+// 再試行を含め、Abacus の上限（10 秒に 30 件）を超えないよう全バッチを間隔を空けて送る。
+export async function collectRanking(links, previous, read = requestLikes, wait = sleep) {
+  const counts = {}
+  for (const link of links) {
+    const value = previous.counts?.[link]
+    if (Number.isSafeInteger(value) && value > 0) counts[link] = value
+  }
+  const batchSize = 8
+  let pending = links
+  let delay = 0
+  let emptyBatches = 0
+  for (let attempt = 1; attempt <= 3 && pending.length; attempt++) {
+    const retry = []
+    for (let start = 0; start < pending.length; start += batchSize) {
+      if (delay) await wait(delay)
+      delay = 3600
+      const batch = pending.slice(start, start + batchSize)
+      const results = await Promise.allSettled(batch.map(link => read(link)))
+      let successes = 0
+      for (const [i, result] of results.entries()) {
+        const link = batch[i]
+        if (result.status === 'fulfilled') {
+          successes++
+          if (result.value > (counts[link] ?? 0)) counts[link] = result.value
+        } else {
+          retry.push(link)
+          delay = Math.max(delay, result.reason?.retryAfterMs || 0)
+          console.warn('いいね数を取得できません', link, attempt, result.reason?.message)
+        }
+      }
+      emptyBatches = successes ? 0 : emptyBatches + 1
+      if (emptyBatches >= 3) {
+        // 全体障害時は残りの記事を未取得として扱い、少数の再試行で復旧を確認する。
+        retry.push(...pending.slice(start + batch.length))
+        break
+      }
+    }
+    pending = retry
+    delay = Math.max(delay, attempt * 10000)
+  }
+  const fetched = links.length - pending.length
+  console.log('いいね数を取得した記事数', fetched, '/', links.length)
+  const updatedAt = fetched ? new Date().toISOString() : previous.updatedAt ?? null
+  return { updatedAt, counts, partial: pending.length > 0 }
 }
-if (fetched) updatedAt = new Date().toISOString()
-console.log('いいね数を取得した記事数', fetched, '/', links.length)
-writeFileSync('ranking.json', JSON.stringify({ updatedAt, counts, partial: fetched < links.length }))
+
+if (import.meta.main) {
+  const catalog = readCatalog(new URL('../../src/index.md', import.meta.url))
+  const links = Array.from(catalog.articles.values(), article => article.link)
+  const ranking = await collectRanking(links, await readPrevious())
+  if (ranking.partial && !Object.keys(ranking.counts).length) {
+    throw new Error('集計が不完全で、維持できる累計もありません。')
+  }
+  writeFileSync('ranking.json', JSON.stringify(ranking))
+}
