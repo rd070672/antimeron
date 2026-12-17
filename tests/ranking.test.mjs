@@ -1,9 +1,30 @@
 import { test, beforeEach } from 'node:test'
 import assert from 'node:assert/strict'
-import { collectRanking } from '../.vitepress/theme/build-ranking.mjs'
+import { collectRanking, prepareRanking } from '../.vitepress/theme/build-ranking.mjs'
 import { requestLikes } from '../.vitepress/theme/likes.mjs'
 
 beforeEach(t => t.mock.method(console, 'warn', () => {}))
+
+test('通常の公開と手動実行では集計せず、前回の集計時刻と件数を維持する', async () => {
+  const previous = { updatedAt: '2026-12-17T12:30:00Z', counts: { '/a': 4 }, partial: true }
+  const noCollect = () => assert.fail('定期実行以外で全記事を集計した')
+  for (const event of ['push', 'workflow_dispatch']) {
+    assert.deepEqual(await prepareRanking(event, previous, noCollect), previous)
+    await assert.rejects(prepareRanking(event, {}, noCollect), /上書きを中止/)
+  }
+})
+
+test('定期実行では目次の記事を集計し、前回の結果を集計処理に渡す', async () => {
+  const previous = { updatedAt: '2026-12-17T12:30:00Z', counts: {}, partial: false }
+  const next = { updatedAt: '2026-12-18T00:30:00Z', counts: { '/a': 1 }, partial: false }
+  const result = await prepareRanking('schedule', previous, async (links, snapshot) => {
+    assert.ok(links.length > 0)
+    assert.equal(new Set(links).size, links.length)
+    assert.deepEqual(snapshot, previous)
+    return next
+  })
+  assert.deepEqual(result, next)
+})
 
 test('取得できなかった記事のみを再試行し、待ち時間を守る', async () => {
   const calls = []

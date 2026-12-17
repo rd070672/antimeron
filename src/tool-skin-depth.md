@@ -13,15 +13,16 @@ import ToolPanel from '../.vitepress/theme/tools/ToolPanel.vue'
 
 <ToolPanel>
 
-## 表皮深さの読み方
+## 原理
 
 表皮深さ $\delta$ は、導体表面から内部に向かって電流密度の振幅が表面の $1/e$（約37%）に減衰する深さである。周波数を $f$、抵抗率を $\rho$、導電率を $\sigma=1/\rho$、比透磁率を $\mu_{\mathrm{r}}$ とすると、良導体では次式で近似できる。
 
 $$
-\delta=\sqrt{\frac{\rho}{\pi f\mu_0\mu_{\mathrm{r}}}}
+\delta=\sqrt{\frac{2\rho}{\omega\mu}}
+=\sqrt{\frac{\rho}{\pi f\mu_0\mu_{\mathrm{r}}}}
 $$
 
-真空の透磁率は $\mu_0\simeq4\pi\times10^{-7}\,\mathrm{H/m}$ とする。入力例の銅では $1\,\mathrm{MHz}$ で約 $66\,\mathrm{\mu m}$、$100\,\mathrm{MHz}$ で約 $6.6\,\mathrm{\mu m}$ となる。
+分母の $\pi$ は角周波数 $\omega=2\pi f$ を代入すると現れる。透磁率は $\mu=\mu_0\mu_{\mathrm{r}}$、真空の透磁率は $\mu_0\simeq4\pi\times10^{-7}\,\mathrm{H/m}$ とする。$1\,\mathrm{\mu\Omega\,cm}=10^{-8}\,\mathrm{\Omega\,m}$ である。入力例の銅では $1\,\mathrm{MHz}$ で約 $66\,\mathrm{\mu m}$、$100\,\mathrm{MHz}$ で約 $6.6\,\mathrm{\mu m}$ となる。
 
 均質な厚い導体を仮定し、変位電流と磁気損失を無視している。透磁率が周波数に依存する場合は測定周波数に対応する値を用いる。磁気損失が大きい場合や膜厚が表皮深さと同程度の場合には、複素透磁率や試料形状を考慮した解析が必要である。
 

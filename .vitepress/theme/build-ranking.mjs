@@ -6,12 +6,13 @@ import { requestLikes } from './likes.mjs'
 async function readPrevious() {
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const res = await fetch('https://bussei.wiki/ranking.json', {
+      const res = await fetch('https://bussei.wiki/ranking.json?ts=' + Date.now(), {
         cache: 'no-store', signal: AbortSignal.timeout(8000)
       })
       if (!res.ok) throw new Error('HTTP ' + res.status)
       const data = await res.json()
-      if (!data.counts || typeof data.counts !== 'object') throw new Error('invalid counts')
+      if (!data.counts || typeof data.counts !== 'object' || Array.isArray(data.counts) ||
+          !Number.isFinite(Date.parse(data.updatedAt))) throw new Error('invalid ranking')
       return data
     } catch (error) {
       console.warn('前回の集計の取得に失敗', attempt, error.message)
@@ -67,12 +68,22 @@ export async function collectRanking(links, previous, read = requestLikes, wait 
   return { updatedAt, counts, partial: pending.length > 0 }
 }
 
-if (import.meta.main) {
+export async function prepareRanking(eventName, previous, collect = collectRanking) {
+  if (eventName !== 'schedule') {
+    if (!previous.updatedAt) throw new Error('前回のランキングを取得できないため、空の集計結果での上書きを中止します。')
+    console.log('公開中のランキングを再利用', previous.updatedAt)
+    return previous
+  }
   const catalog = readCatalog(new URL('../../src/index.md', import.meta.url))
   const links = Array.from(catalog.articles.values(), article => article.link)
-  const ranking = await collectRanking(links, await readPrevious())
+  const ranking = await collect(links, previous)
   if (ranking.partial && !Object.keys(ranking.counts).length) {
     throw new Error('集計が不完全で、維持できる累計もありません。')
   }
+  return ranking
+}
+
+if (import.meta.main) {
+  const ranking = await prepareRanking(process.env.GITHUB_EVENT_NAME, await readPrevious())
   writeFileSync('ranking.json', JSON.stringify(ranking))
 }

@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '23 */6 * * *'
+    # 日本時間 09:23・21:23。push と手動実行は公開中の集計結果を引き継ぐ。
+    - cron: '23 0,12 * * *'
   workflow_dispatch:
 
 permissions:
@@ -43,7 +44,7 @@ jobs:
           key: mathjax-${{ runner.os }}-${{ hashFiles('package-lock.json', '.vitepress/math-cache.mjs') }}-${{ hashFiles('src/**/*.md') }}
           restore-keys: |
             mathjax-${{ runner.os }}-${{ hashFiles('package-lock.json', '.vitepress/math-cache.mjs') }}-
-      - name: Build with VitePress
+      - name: Build with VitePress and prepare ranking
         env:
           MATH_CACHE: disk
         run: |

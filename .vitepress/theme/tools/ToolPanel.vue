@@ -87,7 +87,7 @@ async function copy() {
   <div class="physics-tool">
     <header class="tool-hero">
       <div class="tool-wrap">
-        <p class="tool-label">Tools <span>/</span> 物性計算ツール</p>
+        <p class="tool-label">Tools</p>
         <h1>{{ frontmatter.title }}</h1>
         <p class="tool-desc">{{ frontmatter.description }}</p>
       </div>
@@ -161,7 +161,7 @@ async function copy() {
       <div class="vp-doc notes"><slot /></div>
       <nav aria-label="他の物性計算ツール">
         <a v-for="item in tools.filter(t => !t.link.endsWith('/' + id))" :key="item.link"
-          :href="withBase(item.link)">{{ item.text }} <span aria-hidden="true">→</span></a>
+          :href="withBase(item.link)" :target="item.target" :rel="item.rel">{{ item.text }} <span aria-hidden="true">{{ item.target ? '↗' : '→' }}</span></a>
       </nav>
     </main>
   </div>

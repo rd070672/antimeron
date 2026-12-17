@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CIF・POSCARの読み込み、結晶系と空間群からの手入力、原始胞やスーパーセルの3D表示。ブラウザ内だけで処理します。">
+<title>結晶構造ビューア | Bussei.wiki</title>
+<link rel="icon" href="/images/favicon.png">
+<link rel="stylesheet" href="./viewer.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap top"><a href="/" class="brand">Bussei.wiki</a>
+<nav><a href="/">ホーム</a>
+<details><summary>Tools</summary><div>
+<a href="/tools/magnetic-units">磁化・磁場単位変換</a>
+<a href="/tools/domain-wall">磁壁幅・交換長計算</a>
+<a href="/tools/skin-depth">表皮深さ計算</a>
+<a href="/tools/composition">at.%⇔wt.%変換</a>
+</div></details>
+<button id="theme" aria-label="配色を切り替える">明暗切替</button></nav></div></header>
+<div class="hero"><div class="wrap">
+<p>Tools</p><h1>結晶構造ビューア</h1>
+<p>ファイル名・内容・手入力値は、このブラウザ内だけで処理します。サイト運営者や外部サービスには送信しません。</p>
+</div></div>
+<main class="wrap">
+<div class="desk">
+<section class="panel inputs">
+<h2>構造の入力</h2>
+<div class="switch" id="source"><button data-mode="file" aria-pressed="true">ファイル</button><button data-mode="manual" aria-pressed="false">手入力</button></div>
+<div id="upload">
+<label id="drop">CIF / POSCAR / CONTCAR
+<span>ここにドロップ、または</span><span class="pick">ファイルを選択</span>
+<input id="file" type="file" aria-label="構造ファイルを選択"></label>
+<p class="hint">テキスト形式・最大 5 MB。広告やアクセス解析はこのページにありません。</p>
+</div>
+<div id="manual" hidden>
+<label>結晶系<select id="system"></select></label>
+<div class="pair"><label>格子の中心化<select id="center"></select></label><label>元素数<select id="arity"></select></label></div>
+<label>空間群<select id="group"></select></label>
+<p class="hint" id="constraint"></p>
+<fieldset><legend>格子定数（Å・°）</legend><div id="lengths" class="triple"></div></fieldset>
+<fieldset><legend>元素記号</legend><div id="species" class="species"></div></fieldset>
+<fieldset><legend>独立な原子位置（分率座標）</legend>
+<div class="sites heads"><span>元素</span><span>x</span><span>y</span><span>z</span></div>
+<div id="sites"></div>
+<button id="addSite" class="text">＋ 原子位置を追加</button>
+<p class="hint">分数（例 1/3）も入力できます。等価位置は自動で展開します。</p>
+</fieldset>
+<button class="primary" id="apply">構造を表示</button>
+</div>
+<p id="issue" role="alert" hidden></p>
+<label class="examples">構造例<select id="sample"></select></label>
+<button id="clear" class="text">入力を消去して初期表示に戻す</button>
+</section>
+<section class="panel viewer">
+<div class="heading"><h2 id="title">結晶構造</h2><span id="stats" aria-live="polite"></span></div>
+<div class="switch" id="cells">
+<button data-kind="unit" aria-pressed="true">ユニットセル</button>
+<button data-kind="primitive" aria-pressed="false">原始胞</button>
+<button data-kind="super" aria-pressed="false">スーパーセル</button>
+</div>
+<div id="repeat" hidden><label>a <input id="nx" type="number" min="1" max="20" value="2"></label>×
+<label>b <input id="ny" type="number" min="1" max="20" value="2"></label>×
+<label>c <input id="nz" type="number" min="1" max="20" value="2"></label><button id="expand">適用</button></div>
+<p class="warning" role="alert" id="cellError" hidden></p>
+<div class="stage">
+<canvas id="view" aria-label="結晶構造の3D表示。ドラッグで回転、ホイールまたはピンチで拡大縮小"></canvas>
+<div class="zoom"><button id="plus" aria-label="拡大">＋</button><button id="minus" aria-label="縮小">−</button><button id="fit">初期視点</button></div>
+</div>
+<div id="legend"></div>
+<p class="hint" id="measure"></p><p class="hint" id="notice"></p>
+<div class="toolbar" id="orient"><strong>視点</strong><button>[100]</button><button>[010]</button><button>[001]</button><button>[110]</button><button>[111]</button></div>
+<div class="toolbar custom">
+<select id="orientation" aria-label="視線の指定方法"><option value="axis">方位 [uvw]</option><option value="normal">面法線 (hkl)</option></select>
+<input id="indices" aria-label="方位または面の指数" value="1 1 1" autocomplete="off" spellcheck="false">
+<button id="align">この方向から</button></div>
+<div class="toolbar options">
+<label><input type="checkbox" id="edges" checked>格子枠</label>
+<label><input type="checkbox" id="boundary" checked>境界の原子</label>
+<label><input type="checkbox" id="bonds" checked>結合線</label>
+<label><input type="checkbox" id="labels">元素記号</label>
+</div>
+<div class="toolbar options">
+<label>原子の大きさ<input id="size" type="range" min="40" max="185" value="100"></label>
+<label>結合距離（Å）<input type="number" min="0.1" step="0.1" id="cutoff" placeholder="自動"></label>
+<button id="png">PNG 保存</button>
+</div>
+<p class="hint">ドラッグで回転、ホイール・ピンチで拡大縮小。方位は整数3個を空白で区切って指定します。</p>
+</section>
+</div>
+<section class="notes">
+<h2>原理</h2>
+<p>分率座標 (x, y, z) を格子ベクトルで <i>r</i> = x<b>a</b> + y<b>b</b> + z<b>c</b> と表します。CIF と手入力では、空間群の回転・反映と並進を作用させ、格子の周期を考慮して重複を取り除きます。POSCAR は記載された全原子を使います。</p>
+<p>ユニットセルは入力した格子です。原始胞（プリミティブセル）は全元素の配置を保つ並進から求めます。スーパーセルは入力格子を a、b、c 各方向に指定回数繰り返します。境界上の原子の複製は表示用で、原子数には含めません。</p>
+<p>[uvw] は直接格子の方向、(hkl) の法線は逆格子の方向です。指定した側からセルの中心を見ます。原子の大きさは模式的です。結合線は表示原子間の距離を基準に引き、化学結合を判定するものではありません。</p>
+<details><summary>対応形式・データの取り扱い</summary>
+<p>通常の小分子・無機結晶の CIF（分率座標）と VASP の POSCAR・CONTCAR が対象です。CIF は明示された対称操作を優先します。空間群の表記から設定が一意に決まらない場合は、表示された軸・原点の設定を確認してください。部分占有や混合サイト、磁気対称性には対応していません。</p>
+<p>ファイルと手入力データはサーバーに送らず、このページからブラウザの永続ストレージにも書き込みません。ページ表示時の IP アドレスなどは配信元に記録されることがあります。「PNG 保存」で作成した画像はご自身の端末に残ります。</p>
+<p>対称操作のデータは <a href="https://spglib.readthedocs.io/en/stable/">spglib</a> に基づきます。<a href="./groups.mjs">データとライセンス</a> ・ <a href="https://vasp.at/wiki/POSCAR">POSCAR 形式</a> ・ <a href="/privacy">プライバシーポリシー</a></p>
+</details></section>
+</main>
+</body>
+</html>
