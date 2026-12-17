@@ -3,9 +3,9 @@
 layout: home
 
 recent:
-  sys/masamune: "2026-12-17"
-  data/materials-informatics: "2026-12-17"
   data/materials-informatics-frontiers: "2026-12-17"
+  data/materials-informatics: "2026-12-17"
+  sys/masamune: "2026-12-17"
   sys/auto-posting: "2026-12-17"
   sys/github-pages-ads: "2026-12-17"
   sys/website-domain: "2026-12-17"
