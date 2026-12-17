@@ -4,7 +4,7 @@ import { defineConfig } from 'vitepress'
 import { mathRendering } from './math-cache.mjs'
 import { readCatalog } from './theme/catalog.mjs'
 import { relatedArticles } from './theme/related.mjs'
-import { tools } from './theme/tools/menu.mjs'
+import { groups as toolGroups } from './theme/tools/menu.mjs'
 
 const siteName = 'Bussei.wiki'
 const siteOrigin = 'https://bussei.wiki'
@@ -159,7 +159,9 @@ export default defineConfig({
       { text: 'ホーム', link: '/' },
       { text: '最新記事', link: '/#最新記事' },
       { text: '分野別記事', items: catalog.nav },
-      { text: 'Tools', items: [{ text: 'ツール一覧', link: '/tools/' }, ...tools.map(({text, link}) => ({text, link}))] },
+      { text: 'Tools', items: [{ text: 'ツール一覧', link: '/tools/' }, ...toolGroups.map(({text, items}) => ({
+        text, items: items.map(({text, link}) => ({text, link}))
+      }))] },
       { text: 'お気に入り', link: '/favorites' },
       { text: '人気記事', link: '/ranking' },
       { text: 'bussei.jp', link: 'https://bussei.jp/' },

@@ -1,6 +1,6 @@
 <script setup>
 import { withBase } from 'vitepress'
-import { tools } from './menu.mjs'
+import { groups } from './menu.mjs'
 </script>
 
 <template>
@@ -12,12 +12,16 @@ import { tools } from './menu.mjs'
         <p class="tool-desc">単位換算から結晶構造の解析まで、ブラウザ上で計算できます。</p>
       </div>
     </header>
-    <div class="tool-wrap tool-body cards">
-      <a v-for="item in tools" :key="item.link" :href="withBase(item.link)">
-        <span>{{ item.category }}<b aria-hidden="true">→</b></span>
-        <h2>{{ item.text }}</h2>
-        <p>{{ item.summary }}</p>
-      </a>
+    <div class="tool-wrap tool-body">
+      <section v-for="group in groups" :key="group.text">
+        <h2>{{ group.text }}</h2>
+        <div class="cards">
+          <a v-for="item in group.items" :key="item.link" :href="withBase(item.link)">
+            <h3>{{ item.text }}<b aria-hidden="true">→</b></h3>
+            <p>{{ item.summary }}</p>
+          </a>
+        </div>
+      </section>
     </div>
   </main>
 </template>
@@ -28,10 +32,13 @@ import { tools } from './menu.mjs'
 .cards a {display:block;padding:22px;border:1px solid var(--line);border-radius:14px;
   background:var(--vp-c-bg-soft);box-shadow:var(--vp-shadow-1);transition:border-color .2s}
 .cards a:hover,.cards a:focus-visible {border-color:var(--accent)}
-.cards span {display:flex;align-items:center;justify-content:space-between;color:var(--accent);font-size:14px;font-weight:600}
+section + section {margin-top:34px}
+h2 {font-size:20px;line-height:30px;font-weight:650;margin-bottom:14px}
+section:first-child h2 {color:white}
+.cards h3 {display:flex;align-items:flex-start;justify-content:space-between;gap:8px;font-weight:650;font-size:18px;line-height:1.5;margin:0 0 10px}
+.cards b {color:var(--accent)}
 .cards b {font-size:20px}
-.cards h2 {font-size:19px;font-weight:650;margin:16px 0 8px;line-height:1.5}
 .cards p {color:var(--muted);font-size:14px;line-height:1.8}
 @media(max-width:850px){.cards {grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:570px){.cards {grid-template-columns:1fr;gap:12px}.cards a {padding:16px 20px}.cards h2 {margin:6px 0}}
+@media(max-width:570px){.cards {grid-template-columns:1fr;gap:12px}.cards a {padding:16px 20px}.cards h3 {margin:0 0 6px}}
 </style>

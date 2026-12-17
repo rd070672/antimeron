@@ -7,7 +7,7 @@ export function structureFrame(name) {
   const dir = 'src/public/tools/crystal/'
   const template = '.vitepress/theme/tools/' + name + '.html'
   return {
-    watch: [dir + '*.mjs', dir + '*.css', template, '.vitepress/theme/tools/crystal.html'],
+    watch: [dir + '*.mjs', dir + '*.css', dir + '*.json', template, '.vitepress/theme/tools/crystal.html'],
     load() {
       const read = path => readFileSync(path, 'utf8')
       const js = buildSync({
@@ -15,7 +15,7 @@ export function structureFrame(name) {
         bundle: true, write: false, minify: true, target: 'es2022', format: 'iife'
       }).outputFiles[0].text
       const css = read(dir+'viewer.css') + (name==='crystal'?'':read(dir+name+'.css'))
-      const html = name==='tem'
+      const html = name==='tem' || name==='xrd'
         ? read('.vitepress/theme/tools/crystal.html').replace('<div class="stage">',()=>read(template)+'<div class="stage">')
         : read(template)
       return `<!doctype html><html lang="ja"><head><meta charset="utf-8">
