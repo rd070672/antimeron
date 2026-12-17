@@ -50,6 +50,24 @@ HTMLタグ、閉じていない独立数式、無効なリンクなどがある�
 
 `src/changelog.md` の更新履歴は、同じ日の変更を「目次の再編」「記事の統合」などの目的ごとにまとめます。主な記事へのリンクを残し、個々の修正箇所は省きます。
 
+### ローカルでのビルド
+
+Node.js は `.node-version` で指定した 24 LTS を用います。Windows PowerShell ではリポジトリ直下で次を実行します。
+
+```powershell
+node --version
+npm.cmd ci
+npm.cmd run docs:build
+node --test tests/ranking.test.mjs
+```
+
+初回や依存関係の更新時は `npm.cmd ci` で依存関係を入れ直します。ビルド時のメモリ上限は、ローカルと GitHub Actions の両方で `package.json` に指定した 12,288 MiB です。既存の公開結果をプレビューする場合は、ビルド後に次を実行します。
+
+```powershell
+curl.exe -fsSL https://bussei.wiki/ranking.json -o .vitepress/dist/ranking.json
+npm.cmd run docs:preview
+```
+
 ### GitHub に送信
 
 ```powershell
