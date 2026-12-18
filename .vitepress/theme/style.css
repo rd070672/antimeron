@@ -296,7 +296,7 @@
   }
 }
 
-@media (min-width: 768px) and (max-width: 919px),
+@media (min-width: 768px) and (max-width: 959px),
        (min-width: 960px) and (max-width: 1099px) {
   .VPNavBar .content-body .appearance::before,
   .VPNavBar .content-body .social-links::before { display: none; }
@@ -321,7 +321,7 @@
 }
 
 /* サイドバーが現れる 960px 付近でもヘッダーの右端まで一列に収める。 */
-@media (min-width: 768px) and (max-width: 859px),
+@media (min-width: 768px) and (max-width: 899px),
        (min-width: 960px) and (max-width: 1019px) {
   .VPNavBar .wrapper { padding-inline: 12px; }
   .VPNavBar .VPNavBarSearch { padding-left: 8px; }
@@ -331,6 +331,14 @@
     font-size: 12px;
     padding-inline: 4px;
   }
+}
+
+/* サイト名と右端のSNSアイコンが同じ行に収まるようにする。 */
+@media (min-width: 768px) and (max-width: 839px) {
+  .VPNavBar .VPNavBarTitle .title { font-size: 14px; }
+  .VPNavBar .VPNavBarSearch .DocSearch-Button { padding-inline: 4px; }
+  .VPNavBar .VPNavBarMenu .VPNavBarMenuLink,
+  .VPNavBar .VPNavBarMenu .VPFlyout > .button { padding-inline: 2.5px; }
 }
 
 /**

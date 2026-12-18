@@ -1,5 +1,9 @@
 # 更新履歴
 
+### 2026-12-18
+
+- サイト名を「wiki | bussei.jp」に変更。公開URLは引き続き [https://bussei.wiki/](https://bussei.wiki/) を使用。
+
 ### 2026-12-17
 
 - [MASAMUNE-弐の使い方](sys/masamune)を改訂。体積とエネルギーの集計を例に、PBSへの投入から検算までの手順と、CPU・GPUの選び方、ノード時間の見積もりを追加。

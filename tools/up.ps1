@@ -147,7 +147,7 @@ try {
         }
         if ($selected.Count) {
             Invoke-WikiGit diff --cached --check
-            Invoke-WikiGit commit -m ('Bussei.wiki を更新 ' + (Get-Date -Format 'yyyy-MM-dd HH:mm'))
+            Invoke-WikiGit commit -m ('wiki | bussei.jp を更新 ' + (Get-Date -Format 'yyyy-MM-dd HH:mm'))
         }
     }
     $sha = Invoke-WikiGit rev-parse HEAD

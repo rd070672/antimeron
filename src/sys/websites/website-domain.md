@@ -14,7 +14,7 @@
 
 ドメイン名と接続先を対応付ける仕組みをDNS（Domain Name System）という。ブラウザが `bussei.wiki` の接続先を調べると、DNSからGitHub PagesのIPアドレスが返る。問い合わせに使うのはホスト名であり、記事のパス `/sys/website` は含めない。GitHub Pagesは、アクセスされたドメイン名に対応するサイトから、指定したパスのページを返す。
 
-| 管理するもの | Bussei.wikiで使う場所 | 設定する内容 |
+| 管理するもの | wiki \| bussei.jp で使う場所 | 設定する内容 |
 | --- | --- | --- |
 | ドメインの契約 | ムームードメイン | 名前、登録者、契約期間、更新 |
 | 名前の問い合わせへの応答 | ムームーDNS | 接続先や所有権を確認するためのレコード |
@@ -80,7 +80,7 @@ DNSの問い合わせに答えるサーバーをネームサーバーという�
 
 ## 6. ルートとwwwを設定する
 
-`bussei.wiki` のように先頭に `www` が付かないドメインを、ここではルートドメインと呼ぶ。Bussei.wikiはこの名前を正式な公開先とし、`www.bussei.wiki` からも同じサイトに到達できるようにしている。
+`bussei.wiki` のように先頭に `www` が付かないドメインを、ここではルートドメインと呼ぶ。wiki | bussei.jp はこの名前を正式な公開先とし、`www.bussei.wiki` からも同じサイトに到達できるようにしている。
 
 次の表は2026年12月17日に公開DNSから取得した応答を、ムームーDNSの入力形式に直したものである。Aレコードの値はGitHub公式の一覧と照合した。CNAMEの参照先は第3節と同じく、アカウント名を `USERNAME` に置き換えて示す。
 
@@ -96,7 +96,7 @@ Aレコードは名前をIPv4アドレスに対応付ける。表の4件は、�
 
 CNAMEは別のホスト名を参照するレコードである。`www` にCNAMEを設定する場合、同じ `www` には別のAレコードなどを共存させない。ルートに登録した4件のAレコードは名前が違うため、そのまま使える。
 
-DNSのCNAMEと、GitHubのリポジトリに置くことがある `CNAME` ファイルは役割が異なる。ブランチから公開するとGitHubがそのファイルを作る場合がある。Bussei.wikiのように独自のGitHub Actionsワークフローから公開する構成では、リポジトリの `CNAME` ファイルは不要である。
+DNSのCNAMEと、GitHubのリポジトリに置くことがある `CNAME` ファイルは役割が異なる。ブランチから公開するとGitHubがそのファイルを作る場合がある。wiki | bussei.jp のように独自のGitHub Actionsワークフローから公開する構成では、リポジトリの `CNAME` ファイルは不要である。
 
 ## 7. HTTPSと記事の表示を確かめる
 
@@ -116,7 +116,7 @@ DNSが決めるのは接続先であり、ブラウザのアドレス欄を `www
 
 HTTPSでトップページを開けても、画像やCSSだけが読み込めないことがある。ブラウザの開発者ツールで、取得に失敗したファイルのURLに移行前のリポジトリ名が残っていないかを調べる。
 
-Bussei.wikiでは独自ドメインの直下に公開するため、`.vitepress/config.mts` で `base: '/'`、サイトマップには `sitemap: { hostname: 'https://bussei.wiki' }` を指定した。
+wiki | bussei.jp では独自ドメインの直下に公開するため、`.vitepress/config.mts` で `base: '/'`、サイトマップには `sitemap: { hostname: 'https://bussei.wiki' }` を指定した。
 
 <RelatedReading href="/sys/website-wiki#_5-2-vitepressの-base-設定-重要" />
 

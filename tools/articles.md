@@ -1,4 +1,4 @@
-# Bussei.wiki の執筆と公開
+# wiki | bussei.jp の執筆と公開
 
 リポジトリ直下の PowerShell で実行します。
 

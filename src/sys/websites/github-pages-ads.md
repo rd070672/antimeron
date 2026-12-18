@@ -1,6 +1,6 @@
 # AdSenseとAmazonアソシエイトの導入 {#github-pagesでの有料広告の設定の仕方}
 
-Bussei.wikiでは、Google AdSenseのコードを全ページの共通設定に置き、Amazonアソシエイトの書籍リンクを教科書の紹介記事に限って掲載した。設定時に判断に迷ったのは、管理画面で登録が済んだあと、何をすれば読者の画面に広告が現れるのかという点である。
+wiki | bussei.jp では、Google AdSenseのコードを全ページの共通設定に置き、Amazonアソシエイトの書籍リンクを教科書の紹介記事に限って掲載した。設定時に判断に迷ったのは、管理画面で登録が済んだあと、何をすれば読者の画面に広告が現れるのかという点である。
 
 ## 参考ドキュメント
 
@@ -42,7 +42,7 @@ GitHubは[利用規定の第10項](https://docs.github.com/ja/site-policy/accept
 
 ## 3. 全ページに一度だけ入れる
 
-Bussei.wikiでは全記事に共通する `.vitepress/config.mts` の [head 設定](https://vitepress.dev/reference/site-config#head)に、次の要素を加えた。
+wiki | bussei.jp では全記事に共通する `.vitepress/config.mts` の [head 設定](https://vitepress.dev/reference/site-config#head)に、次の要素を加えた。
 
 ```ts
 head: [
@@ -59,7 +59,7 @@ head: [
 
 ## 4. ads.txtとrobots.txtを公開する
 
-Bussei.wikiでは `srcDir: 'src'` を指定しているので、[公開用ディレクトリ](https://vitepress.dev/guide/asset-handling#the-public-directory)の `src/public/ads.txt` にAdSenseが示す一行を保存した。
+wiki | bussei.jp では `srcDir: 'src'` を指定しているので、[公開用ディレクトリ](https://vitepress.dev/guide/asset-handling#the-public-directory)の `src/public/ads.txt` にAdSenseが示す一行を保存した。
 
 ```text
 google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
@@ -105,7 +105,7 @@ GitHub Actionsが更新を公開したら、AdSenseでコードの配置を確�
 
 ## 6. Amazonにサイトと紹介内容を登録する
 
-[Amazonアソシエイト・セントラル](https://affiliate.amazon.co.jp/)で、紹介リンクを置くサイトのURLと内容を登録する。Bussei.wikiのように自分で解説記事を執筆して教科書を紹介するサイトなら、サイトの種類はコンテンツメディア、パブリッシャー、ブロガーに該当する選択肢が近い。紹介内容は、例えば次のように具体化できる。
+[Amazonアソシエイト・セントラル](https://affiliate.amazon.co.jp/)で、紹介リンクを置くサイトのURLと内容を登録する。wiki | bussei.jp のように自分で解説記事を執筆して教科書を紹介するサイトなら、サイトの種類はコンテンツメディア、パブリッシャー、ブロガーに該当する選択肢が近い。紹介内容は、例えば次のように具体化できる。
 
 > 材料科学と物性物理を学ぶ学生向けに、基礎理論、実験、計算手法を解説する。各記事で取り上げた教科書や関連する専門書を紹介する。
 
@@ -115,7 +115,7 @@ Amazonの[申請審査の案内](https://affiliate.amazon.co.jp/help/node/topic/
 
 ## 7. 一冊のリンクを作る
 
-アソシエイト・ツールバーをオンにしても、Bussei.wikiには何も追加されない。ツールバーが現れる場所は、運営者がログインしているAmazonの商品ページである。そこで選んだ本へのリンクを作成し、自分の原稿かテンプレートに組み込んで初めて読者に届く。
+アソシエイト・ツールバーをオンにしても、wiki | bussei.jp には何も追加されない。ツールバーが現れる場所は、運営者がログインしているAmazonの商品ページである。そこで選んだ本へのリンクを作成し、自分の原稿かテンプレートに組み込んで初めて読者に届く。
 
 1. Amazon.co.jpで紹介する書籍を開き、著者、版、上巻・下巻、紙版・電子版を確認する。
 2. [アソシエイト・ツールバー](https://affiliate.amazon.co.jp/help/node/topic/GJMMT7G4C8K4Y3AY)のリンク生成を開き、使用するトラッキングIDを選ぶ。
@@ -171,7 +171,7 @@ relatedBooks:
 
 ## 10. 読者に伝えること
 
-Bussei.wikiでは[プライバシーポリシー](/privacy)に広告配信、Cookie、紹介料の扱いを記載した。読者がリンクを選ぶ時点で広告と分かる表示と、サイトの運営者がプログラムに参加していることの明示は、それぞれ目的が異なる。Amazonは参加の事実を目立つように示すことを求めている。ポリシーへのリンクを置いただけでこの条件を満たすとは限らない。掲載位置を含めて運営規約と照合する必要がある。
+wiki | bussei.jp では[プライバシーポリシー](/privacy)に広告配信、Cookie、紹介料の扱いを記載した。読者がリンクを選ぶ時点で広告と分かる表示と、サイトの運営者がプログラムに参加していることの明示は、それぞれ目的が異なる。Amazonは参加の事実を目立つように示すことを求めている。ポリシーへのリンクを置いただけでこの条件を満たすとは限らない。掲載位置を含めて運営規約と照合する必要がある。
 
 ## まとめと展望
 

@@ -6,7 +6,7 @@ import { readCatalog } from './theme/catalog.mjs'
 import { relatedArticles } from './theme/related.mjs'
 import { groups as toolGroups } from './theme/tools/menu.mjs'
 
-const siteName = 'Bussei.wiki'
+const siteName = 'wiki | bussei.jp'
 const siteOrigin = 'https://bussei.wiki'
 const math = mathRendering()
 const catalog = readCatalog(new URL('../src/index.md', import.meta.url))

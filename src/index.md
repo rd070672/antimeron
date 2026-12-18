@@ -3,15 +3,16 @@
 layout: home
 
 recent:
+  sys/access-analysis: "2026-12-18"
+  sys/github-pages-ads: "2026-12-18"
+  sys/website-domain: "2026-12-18"
+  sys/website-wiki: "2026-12-18"
+  sys/website: "2026-12-18"
   exp/moke: "2026-12-18"
   exp/ion-milling-bl25su: "2026-12-18"
   calc/aimd-amorphous: "2026-12-18"
   calc/aimd: "2026-12-18"
   calc/amorphous: "2026-12-18"
-  sys/access-analysis: "2026-12-18"
-  sys/website-domain: "2026-12-18"
-  sys/website-wiki: "2026-12-18"
-  sys/website: "2026-12-18"
   calc/wien2k: "2026-12-18"
   calc/bloch: "2026-12-18"
   data/free-energy-principle: "2026-12-18"
@@ -19,7 +20,6 @@ recent:
   exp/softmag-rf-phys: "2026-12-18"
   sys/good-code: "2026-12-18"
   sys/python-for: "2026-12-18"
-  sys/github-pages-ads: "2026-12-18"
   data/materials-informatics-frontiers: "2026-12-17"
   data/materials-informatics: "2026-12-17"
   sys/masamune: "2026-12-17"
@@ -35,7 +35,7 @@ recent:
   other/industry5: "2026-03-03"
 
 hero:
-  text: "Bussei.wiki"
+  text: "wiki | bussei.jp"
   tagline: "材料科学と物性物理の基礎から、<br>実験・計算・データ解析の手法と応用まで"
   actions:
     - theme: brand

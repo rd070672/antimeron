@@ -4,7 +4,7 @@ aside: false
 prev: false
 next: false
 lastUpdated: false
-description: Bussei.wiki の記事を読者の「いいね」の累計数が多い順に紹介します。
+description: wiki | bussei.jp の記事を読者の「いいね」の累計数が多い順に紹介します。
 ---
 
 <script setup>

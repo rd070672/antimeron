@@ -5,7 +5,7 @@ next: false
 
 # プライバシーポリシー
 
-Bussei.wiki は、記事の改善に Google アナリティクスを、広告の配信に Google AdSense を利用します。このページでは、各サービスに送信される情報と、閲覧者が設定を変更する方法を説明します。
+wiki | bussei.jp は、記事の改善に Google アナリティクスを、広告の配信に Google AdSense を利用します。このページでは、各サービスに送信される情報と、閲覧者が設定を変更する方法を説明します。
 
 ## 閲覧時に送信される情報
 
@@ -31,7 +31,7 @@ Google 以外の配信事業者については、[Google が認定する広告�
 
 ## Amazon アソシエイト
 
-Amazonのアソシエイトとして、Bussei.wikiは適格販売により収入を得ています。記事末尾の「関連書籍」で広告と表示したリンクには、紹介元を識別するための ID が含まれます。リンクを開いた後の情報の取り扱いについては、[Amazon.co.jp のプライバシー規約](https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=201909010)をご覧ください。
+Amazonのアソシエイトとして、wiki | bussei.jp は適格販売により収入を得ています。記事末尾の「関連書籍」で広告と表示したリンクには、紹介元を識別するための ID が含まれます。リンクを開いた後の情報の取り扱いについては、[Amazon.co.jp のプライバシー規約](https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=201909010)をご覧ください。
 
 ## お気に入りといいね数の集計
 
