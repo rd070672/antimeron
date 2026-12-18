@@ -2,7 +2,7 @@
 import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 import DatabasePage from './DatabasePage.vue'
 import table from './janaf.json'
-import { families, presets, formula, reaction, bounds, series, csv, unit, compare } from './ellingham.mjs'
+import { families, filterProducts, productCount, maxTemperature as limit, presets, formula, reaction, bounds, series, csv, unit, compare } from './ellingham.mjs'
 
 const chosen=ref([...presets['鉄の C・O・N']])
 const basis=ref('atom'), temperature=ref(800)
@@ -13,16 +13,17 @@ const dash=['','10 4','4 3','13 4 3 4','2 4','8 3 2 3 2 3']
 const reactions=computed(()=>chosen.value.map(id=>reaction(table,id)))
 const lines=computed(()=>series(reactions.value,basis.value).map((r,i)=>({...r,color:'var(--curve'+i+')',dash:dash[i]})))
 const range=computed(()=>bounds(lines.value))
-const limit=computed(()=>Math.max(...lines.value.map(r=>r.limit)))
+const query=ref(''), family=ref('')
+const visible=computed(()=>filterProducts(query.value,family.value))
+const shown=computed(()=>visible.value.reduce((n,group)=>n+group.ids.length,0))
 const small=computed(()=>width.value<525)
 const end=computed(()=>width.value-19)
 const height=computed(()=>small.value?272:340)
 const ticks=computed(()=>{
-  if(limit.value===2000)return small.value?[300,800,1400,2000]:[300,500,750,1000,1250,1500,1750,2000]
-  const step=small.value?200:100
-  return Array.from({length:1+(limit.value-300)/step},(_,i)=>300+i*step)
+  const step=small.value?300:100
+  return Array.from({length:1+(limit-300)/step},(_,i)=>300+i*step)
 })
-const x=t=>48+(end.value-48)*(t-300)/(limit.value-300)
+const x=t=>48+(end.value-48)*(t-300)/(limit-300)
 const y=g=>12+(range.value.high-g)*(height.value-12)/(range.value.high-range.value.low)
 const paths=computed(()=>lines.value.map(r=>r.points.map(([t,g])=>x(t).toFixed(2)+','+y(g).toFixed(2)).join(' ')))
 const legend=computed(()=>compare(lines.value,basis.value,temperature.value,reference.value))
@@ -48,13 +49,13 @@ function setT(t,pointer=false) {
     notice.value='温度を入力してください。前の温度を表示しています。'
     return
   }
-  temperature.value=Math.max(300,Math.min(limit.value,Math.round(t)))
-  notice.value=pointer || temperature.value===t ? '' : '表示範囲は 300～'+limit.value+' K（1 K 刻み）です。'+temperature.value+' K を表示しています。'
+  temperature.value=Math.max(300,Math.min(limit,Math.round(t)))
+  notice.value=pointer || temperature.value===t ? '' : '表示範囲は 300～'+limit+' K（1 K 刻み）です。'+temperature.value+' K を表示しています。'
 }
 function inspect(event) {
   if(event.type==='pointermove' && !event.buttons) return
   const px=event.clientX-graph.value.getBoundingClientRect().left
-  setT(300+(px-48)/(end.value-48)*(limit.value-300),true)
+  setT(300+(px-48)/(end.value-48)*(limit-300),true)
 }
 function download() {
   const a=document.createElement('a')
@@ -79,8 +80,8 @@ function download() {
       <div class="bar scale">
         <label>基準量
           <select v-model="basis" aria-label="基準量">
-            <option value="atom">原子 1 mol（C・O・N・B）</option>
-            <option value="gas">C・O₂・N₂・B 各 1 mol</option>
+            <option value="atom">原子 1 mol（O・N・C・B・S）</option>
+            <option value="gas">O₂・N₂・C・B・S 各 1 mol</option>
           </select>
         </label>
         <span>ΔG°（kJ/mol {{ caption }}）</span>
@@ -129,13 +130,27 @@ function download() {
         </div>
       </div>
       <p class="hint">グラフを押すかスライダーで温度を選びます。差は同じ軽元素を使う反応について、各値から基準の値を引いて求めます。線の上下だけでは生成相は決まりません。</p>
-      <p v-if="lines.some(r=>r.limit<2000)" class="hint">表示上限は {{ lines.filter(r=>r.limit<2000).map(r=>r.product+' '+r.limit+' K').join('、') }} です。</p>
+      <p v-if="lines.some(r=>r.limit<limit)" class="hint">表示上限は {{ lines.filter(r=>r.limit<limit).map(r=>r.product+' '+r.limit+' K').join('、') }} です。</p>
     </section>
     <section class="panel">
-      <div class="bar"><h2>生成物を選ぶ</h2><span>{{ chosen.length }} / 6</span></div>
-      <p>上の表示例で組み合わせを選び、下の化合物を押して追加・解除します。6本選択中は1本外すと別の線を追加できます。</p>
-      <div v-for="([label,...ids],kind) in families" :key="kind">
-        <h3>{{ kind }}　{{ label }}</h3>
+      <div class="bar"><h2>生成物を選ぶ</h2><span>選択中 {{ chosen.length }} / 6</span></div>
+      <div class="group selected">
+        <button v-for="id in chosen" :key="id" class="chip" :disabled="chosen.length===1"
+          :aria-label="id+' を選択から外す'" @click="toggle(id)">{{ formula(id) }} ×</button>
+      </div>
+      <div class="filter">
+        <input v-model="query" type="search" aria-label="生成物を検索" placeholder="元素・化学式で検索　例 Hf、ZrO₂">
+        <select v-model="family" aria-label="生成物の分類">
+          <option value="">すべての分類</option>
+          <option v-for="(items,symbol) in families" :key="symbol" :value="symbol">{{ items[0] }}</option>
+        </select>
+      </div>
+      <div class="bar"><p role="status">{{ productCount }} 件中 {{ shown }} 件を表示</p>
+        <button v-if="query||family" class="action" @click="query='';family=''">絞り込みを解除</button>
+      </div>
+      <p>{{ chosen.length===6?'選択中の化合物を1つ外すと別の線を追加できます。':'化合物を選ぶと上のグラフに重ねて表示します。検索しても選択は維持されます。' }}</p>
+      <div v-for="{label,ids,symbol} in visible" :key="symbol">
+        <h3>{{ symbol }}　{{ label }}</h3>
         <div class="group">
           <button v-for="id in ids" :key="id" class="chip" :data-compound="id"
             :aria-pressed="chosen.includes(id)" :disabled="chosen.includes(id)?chosen.length===1:chosen.length===6" @click="toggle(id)">
@@ -169,6 +184,10 @@ function download() {
   --curve0:#80b7ff;--curve1:#ffae6a;--curve2:#58dcc3;
   --curve3:#dca1ff;--curve4:#ff89aa;--curve5:#ead25a
 }
+.filter {display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:10px;margin:16px 0 10px}
+.selected .chip {color:var(--accent);border-color:var(--accent)}
+.chip:disabled {opacity:.58}
+@media(max-width:560px){.filter{grid-template-columns:1fr}.filter input{font-size:14px}}
 .scale {margin-top:16px;font-size:14px;font-weight:600}
 .comparison {margin-bottom:12px;font-size:14px}
 .comparison select {width:auto}

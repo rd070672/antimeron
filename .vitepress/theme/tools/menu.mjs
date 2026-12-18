@@ -17,7 +17,7 @@ export const groups = [
       { text: 'X線吸収端・蛍光X線', link: '/tools/xray', summary: '周期表から元素を選び、吸収端と蛍光X線のエネルギーを調べます。' },
       { text: 'XPS結合エネルギー検索', link: '/tools/xps', summary: '元素やピーク位置から、軌道と化学状態の候補を調べます。' },
       { text: '元素物性データベース', link: '/tools/elements', summary: '周期表で元素を選び、密度・融点・電気抵抗率などを比較します。' },
-      { text: 'エリンガム図', link: '/tools/ellingham', summary: '炭化物・酸化物・窒化物・ホウ化物の生成ギブズエネルギーを温度ごとに比較します。' }
+      { text: 'エリンガム図', link: '/tools/ellingham', summary: '酸化物・窒化物など5分類の生成ギブズエネルギーを 300～1200 K で比較します。' }
     ]
   },
   {

@@ -1,13 +1,30 @@
 // Gibbs energies per mole of formula units, kJ/mol. JANAF pairs are
 // [T/K, delta-f G] from columns 1 and 7, including the 298.15 K anchor.
+export const maxTemperature=1200
 export const families={
-  C:['炭化物','Fe3C','TiC','SiC','Cr3C2','Cr7C3','Cr23C6','Al4C3','TaC','ZrC'],
-  O:['酸化物','FeO','Fe3O4','Fe2O3','Cr2O3','Al2O3','TiO','Ti2O3','TiO2','ZrO2','Ta2O5','SiO2','CaO','MgO','Cu2O','CuO','CoO','CO','CO2'],
-  N:['窒化物','Fe4N','Fe2N','TiN','CrN','Cr2N','VN','VN0.465','Mn4N','Mn3N2','Mn6N5','MnN','AlN','Si3N4','BN','ZrN'],
-  B:['ホウ化物','FeB','Fe2B','TiB','Ti3B4','TiB2']
+  O:['酸化物','Li2O','Li2O2','BeO','B2O3','CO','CO2','Na2O','Na2O2','NaO2','MgO','Al2O3','SiO2','P4O10','K2O','K2O2','KO2','CaO',
+    'TiO','Ti2O3','Ti3O5','Ti4O7','TiO2','VO','V2O3','VO2','V2O5','Cr2O3','FeO','Fe0.947O','Fe3O4','Fe2O3','CoO','Co3O4','Cu2O','CuO',
+    'SrO','ZrO2','NbO','NbO2','Nb2O5','MoO2','MoO2.750','MoO2.875','MoO2.889','MoO3','BaO','HfO2','Ta2O5',
+    'WO2','WO2.72','WO2.90','WO2.96','WO3','PbO','Pb3O4','PbO2'],
+  N:['窒化物','Li3N','Be3N2','BN','Mg3N2','AlN','Si3N4','P3N5','TiN','VN0.465','VN','Cr2N','CrN',
+    'Mn4N','Mn3N2','Mn6N5','MnN','Fe4N','Fe2N','ZrN'],
+  C:['炭化物','Li2C2','Be2C','B4C','MgC2','Mg2C3','Al4C3','SiC','TiC','Cr3C2','Cr7C3','Cr23C6','Fe3C','ZrC','NbC0.98','TaC'],
+  B:['ホウ化物','MgB2','MgB4','TiB','Ti3B4','TiB2','FeB','Fe2B','ZrB2'],
+  S:['硫化物','BeS','Na2S','Na2S2','MgS','Al2S3','SiS2','K2S','CaS','Fe0.877S','FeS','FeS2','Ni3S2','NiS','Ni3S4','NiS2','SrS','Mo2S3','MoS2','BaS','PbS']
+}
+export const productCount=Object.values(families).reduce((n,group)=>n+group.length-1,0)
+export function filterProducts(term,kind=''){
+  const query=term.normalize('NFKC').replace(/[\s–−-]+/g,'').toLowerCase()
+  return Object.entries(families).flatMap(([symbol,[label,...ids]])=>{
+    if(kind && symbol!==kind)return []
+    const matches=ids.filter(id=>id.toLowerCase().includes(query)||label.includes(query))
+    return matches.length?[{symbol,label,ids:matches}]:[]
+  })
 }
 export const presets={
   '鉄の C・O・N':['Fe3C','FeO','Fe4N','Fe2N'],
+  'Hf・Zr の酸化物':['HfO2','ZrO2','TiO2','Al2O3','SiO2'],
+  '硫化物':['FeS','FeS2','NiS','MoS2'],
   '炭化物':['Fe3C','TiC','SiC','Cr3C2','ZrC'],
   '酸化物':['FeO','Cr2O3','Al2O3','MgO','CO','CO2'],
   '窒化物':['Fe4N','Fe2N','CrN','TiN','AlN'],
@@ -23,7 +40,13 @@ const borides='https://www.imim.pl/files/archiwum/Vol4_2019/06.pdf#page=3'
 const manganese='https://oulurepo.oulu.fi/bitstream/handle/10024/53146/nbnfioulu-202412037033.pdf?sequence=1#page=132'
 // Miettinen & Visuri (2024), Table 50. cbcc Mn + N₂, J per mole of formula units.
 const mn=(a,b,c,d,n=1)=>[900,manganese,t=>(a+t*(b+c*Math.log(t)+d*t))/(1000*n)]
+// Pankratz, Bulletin 672, p. 188. ΔfG° for Hf(s) + O₂(g) → HfO₂(s), kcal/mol at 1 atm.
+// Convert kcal to kJ and ideal-gas O₂ to 1 bar. Neglect pressure corrections for solids.
+const hafnia='https://pages.uoregon.edu/palandri/gastherm/%210_data/%21refs/%211990-pre/Pankratz%20and%20Mrazek%201982%20-%20Thermodynamic%20Properties%20of%20Elements%20and%20Oxides.pdf#page=196'
+const hfRows=[-253.548,-249.053,-244.613,-240.238,-235.912,-231.639,-227.409,-223.220,-219.057,-214.929]
+  .map((g,i)=>[300+100*i,g*4.184])
 const models={
+  HfO2:[maxTemperature,hafnia,t=>interpolate(hfRows,t)+0.008314462618*t*Math.log(1.01325)],
   Mn4N:mn(-118985,173.9562,-19.41763,0.0307283),
   Mn3N2:mn(-395247,620.2885,-50.26978,0.0472275,2), // Mn₆N₄ in the source
   Mn6N5:mn(-470074,767.0955,-59.19433,0.0474883),
@@ -67,16 +90,16 @@ function interpolate(rows,t) {
   return b+(y-b)*(t-a)/(x-a)
 }
 export function reaction(table,id) {
-  const [,m,x,kind,y]=id.match(/^([A-Z][a-z]?)(\d*)([CONB])(\d*(?:\.\d+)?)$/)
-  const [limit,url,model]=models[id]??[2000,'https://janaf.nist.gov/tables/'+table[id][0]+'.html',t=>interpolate(table[id][1],t)]
+  const [,m,x,kind,y]=id.match(/^([A-Z][a-z]?)(\d*(?:\.\d+)?)([CONBS])(\d*(?:\.\d+)?)$/)
+  const [limit,url,model]=models[id]??[Math.min(maxTemperature,table[id][1].at(-1)[0]),'https://janaf.nist.gov/tables/'+table[id][0]+'.html',t=>interpolate(table[id][1],t)]
   const metal=m==='C'?'C（黒鉛）':m
   const molecular=kind==='O'||kind==='N'
-  const reactant=molecular?kind+'₂':kind==='B'?'B（β）':'C（黒鉛）'
+  const reactant=molecular?kind+'₂':kind==='B'?'B（β）':kind==='S'?'S（基準相）':'C（黒鉛）'
   const coeff=molecular?2:1
   const count=Number(y||1)
   const gas=id==='CO'||id==='CO2'
   const product=formula(id)+(gas?' (g)':'')
-  const source=url===manganese?'Miettinen・Visuri':url===borides?'Miettinen ほか'
+  const source=url===hafnia?'Pankratz':url===manganese?'Miettinen・Visuri':url===borides?'Miettinen ほか'
     :url===nitrideSource?'Duta ほか':id==='Fe3C'?'Hallstedt ほか':'JANAF'
   const ratio=count===coeff?'':Number.isInteger(count)&&count%coeff?count+'/'+coeff+' ':count/coeff+' '
   return {id,kind,limit,url,product,source,
@@ -100,7 +123,9 @@ export function compare(rows,basis,temp,reference) {
   })
 }
 export function csv(rows,basis,temp) {
-  const temps=[...new Set([...Array.from({length:171},(_,i)=>300+10*i),temp])].sort((a,b)=>a-b)
+  const temps=Array.from({length:1+(maxTemperature-300)/10},(_,i)=>300+10*i)
+  if(Number.isFinite(temp)&&temp>=300&&temp<=maxTemperature&&!temps.includes(temp))temps.push(temp)
+  temps.sort((a,b)=>a-b)
   const header=['T (K)',...rows.map(r=>r.id+' (kJ/mol '+unit(r.kind,basis)+')')]
   return [header,...temps.map(t=>[t,...rows.map(r=>r.value(t,basis)?.toFixed(4)??'')])]
     .map(r=>r.join(',')).join('\r\n')
