@@ -20,12 +20,12 @@ function toggle(n) {
 <template>
   <DatabasePage>
     <PeriodicTable v-model="z" :elements="map.elements">
-      <select v-model="metric" aria-label="周期表に色で表示する物性" class="metric">
-        <option v-for="[key,label] in properties" :key="key" :value="key">{{ label }}</option>
+      <select v-model="metric" aria-label="周期表に表示する物性" class="metric">
+        <option v-for="[key,label,unit] in properties" :key="key" :value="key">{{ label }}{{ unit ? `（${unit}）` : '' }}</option>
       </select>
       <template #guide>
         <span class="legend">{{ prop[1] }} {{ prop[2] }}　{{ format(map.min) }} <i></i> {{ format(map.max) }}
-          {{ map.log?'（対数目盛）':'' }}　薄い文字は値のない元素です。</span>
+          {{ map.log?'（対数目盛）':'' }}　— は未収録です。詳細な値は下表に表示します。</span>
       </template>
     </PeriodicTable>
     <section class="panel" aria-label="元素物性の比較">

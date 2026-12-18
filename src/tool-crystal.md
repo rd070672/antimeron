@@ -34,11 +34,21 @@ import { data } from '../.vitepress/theme/tools/crystal.data.js'
 
 ## 構造例と出力形式
 
+「代表例」では異なる構造型を優先した。全件検索には化学式（例 Fe3GeTe2）、構造型、空間群番号が使える。[粉末 XRD](/tools/xrd) と [TEM](/tools/tem) も同じ構造例を使う。
+
 「構造例」から金属、半導体、酸化物、窒化物などを選び、手入力に切り替えると格子定数や独立な原子位置を確認できる。格子定数は説明用の近似値である。[半導体の格子定数（APS）](https://7id.xray.aps.anl.gov/calculators/crystal_lattice_parameters.html)、[黒鉛の積層](https://aflow.org/p/W4SC/)、[ウルツ鉱型の座標](https://aflow.org/prototype-encyclopedia/6CGK/)、[Fe₄N の構造](https://doi.org/10.7498/aps.64.156301) を参照した。
 
 画面の回転や境界原子の表示は出力座標に影響しない。入力時の選択的な原子固定条件（Selective dynamics）は保存されない。CIF は対称操作を展開した P1 とし、残った各サイトの占有率を 1 とする。POSCAR は Direct（分率座標）と Cartesian（直交座標、Å）を選択できる。VASP 計算では出力ファイルの元素順に POTCAR を用意する。元素名のない旧形式を読み込んだ場合は、POSCAR も元素名を省き、CIF の出力は行わない。
 
+## 単斜晶・斜方晶と層状構造
+
+[単斜晶 ZrO₂・HfO₂（表 I）](https://doi.org/10.1103/PhysRevB.81.085119) は空間群 14 で酸素が 2 種類の独立位置を占める。斜方晶の [SnSe](https://arxiv.org/pdf/1608.01883#page=4) と [LiFePO₄](https://doi.org/10.1103/PhysRevB.92.024404) はともに空間群 62 で、単位胞の原子数はそれぞれ 8、28 である。[2H 型 MoS₂](https://github.com/OpenChemistry/crystals/blob/master/sulfides/2H-MoS2.cif) では層の重なりを [100] 方向から観察できる。
+
 ## 三元系の構造例と出典
+
+Fe₃GeTe₂ は [Fe 欠損試料の構造精密化（表 2）](https://doi.org/10.1021/acs.cgd.1c00684) の格子定数と原子位置を使い、Fe1（4e）と Fe2（2c）を全占有にした理想組成である。単位胞には Fe1 が 4 個、Fe2 が 2 個ある。例えば Fe2 だけを 20 % 欠損させると、十分な反復数で組成は Fe₂.₈GeTe₂ となる。
+
+[層状 LiCoO₂](https://doi.org/10.1103/PhysRevB.77.075119) と [LiNbO₃](https://pmc.ncbi.nlm.nih.gov/articles/PMC6458495/) は六方軸で表した。[黄銅鉱型 CuFeS₂](https://som.web.cmu.edu/StructuresAppendix.pdf#page=16) は硫黄の位置を理想化している。
 
 [正方晶 BaTiO₃ の格子定数と分率座標（COD 1513252）](https://cmdworkshop.sakura.ne.jp/CMD37/texts_a/Polarization_Calculation.pdf#page=4) を使うと、酸素の独立位置を区別できる。例えば $5\times5\times1$ のセルで O2 の欠損率を 16 % にすると、50 個中 8 個が空孔となる。[立方晶 KTaO₃](https://www.sciencedirect.com/science/article/pii/S0921452607000804) では、面心にある三つの酸素は対称操作で互いに移り合う。
 

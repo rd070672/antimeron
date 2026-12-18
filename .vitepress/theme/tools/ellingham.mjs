@@ -17,7 +17,8 @@ export function filterProducts(term,kind=''){
   const query=term.normalize('NFKC').replace(/[\s–−-]+/g,'').toLowerCase()
   return Object.entries(families).flatMap(([symbol,[label,...ids]])=>{
     if(kind && symbol!==kind)return []
-    const matches=ids.filter(id=>id.toLowerCase().includes(query)||label.includes(query))
+    const matches=ids.filter(id=>id.toLowerCase().includes(query)||label.includes(query)||
+      (/[–−-]/.test(term)&&id.replace(/[\d.]/g,'').toLowerCase()===query))
     return matches.length?[{symbol,label,ids:matches}]:[]
   })
 }

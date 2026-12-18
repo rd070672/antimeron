@@ -48,12 +48,12 @@ function jump(direction: 'up' | 'down') {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: #3451b2;
-  color: #fff;
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-bg);
   box-shadow: var(--vp-shadow-2);
   pointer-events: auto;
 }
-.page-scroll button:hover { background: #3a5ccc; }
+.page-scroll button:hover { background: var(--vp-c-brand-2); }
 .page-scroll button:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
 .up { transform: rotate(180deg); }
 @media (max-width: 639px) {

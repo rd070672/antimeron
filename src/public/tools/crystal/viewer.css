@@ -55,6 +55,9 @@ button:hover,select:hover,input:hover {border-color:var(--blue)}
 }
 #picker::backdrop {background:#050d23a1}
 #picker .heading {position:sticky;top:-14px;padding:6px 0 10px;background:var(--panel)}
+#pickFilters {display:grid;grid-template-columns:2fr 3fr;gap:8px;margin-bottom:10px}
+#pickFilters :is(select,input) {min-width:0;width:100%;font-size:14px;padding:6px}
+#library button[hidden] {display:none}
 #library {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #library button {padding:4px;white-space:normal;line-height:1.25;min-height:46px}
 #library small {display:block;color:var(--sub);font-weight:400;font-size:12px;margin-top:2px}

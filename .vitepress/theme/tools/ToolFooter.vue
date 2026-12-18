@@ -23,6 +23,7 @@ const others = computed(() => {
 
 <style scoped src="./tools.css"></style>
 <style scoped>
+.tool-footer { padding-top: 1.75rem; }
 h2 { margin: 0 0 18px; font-size: 22px; font-weight: 650; line-height: 1.5; text-align: left; }
 h2 a:hover { color: var(--accent); }
 </style>

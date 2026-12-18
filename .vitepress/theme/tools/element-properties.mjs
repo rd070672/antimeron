@@ -28,6 +28,7 @@ export function format(value) {
   return value!==0 && (Math.abs(value)<0.001 || Math.abs(value)>=1e5)?value.toExponential():String(value)
 }
 export function mapProperty(atoms,key) {
+  const [,label,unit]=properties.find(([id])=>id===key)
   const vals=atoms.map(a=>a[key]).filter(Number.isFinite)
   const min=Math.min(...vals), max=Math.max(...vals)
   const log=key==='rho'
@@ -35,7 +36,9 @@ export function mapProperty(atoms,key) {
   const elements=atoms.map(a=>{
     const val=a[key],missing=val==null
     const share=missing?0:(scale(val)-scale(min))/(scale(max)-scale(min))
-    return {...a,missing,caption:missing?'（未収録）':'　'+format(val),
+    const full=format(val)
+    const reading=full.length<=7?full:val.toExponential(2).replace('e+','e')
+    return {...a,missing,reading,caption:'　'+label+(missing?'（未収録）':' '+full+' '+unit),
       tile:missing?'var(--vp-c-bg-soft)':'color-mix(in srgb, var(--accent) '+(4+share*39)+'%, var(--vp-c-bg))'}
   })
   return {min,max,log,elements}

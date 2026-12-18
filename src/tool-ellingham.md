@@ -3,7 +3,7 @@ layout: page
 sidebar: false
 aside: false
 title: エリンガム図
-description: 酸化物・窒化物・炭化物・ホウ化物の生成反応を重ねて描き、指定温度で標準生成ギブズエネルギーとその差を比較します。
+description: 酸化物・窒化物・炭化物・ホウ化物・硫化物の生成反応を重ねて描き、指定温度で標準生成ギブズエネルギーとその差を比較します。
 toolPath: /tools/ellingham
 ---
 
@@ -15,13 +15,13 @@ import Ellingham from '../.vitepress/theme/tools/Ellingham.vue'
 
 ## 基準量と図の読み方
 
-金属 M と軽元素 X から $\mathrm{M}_{x}\mathrm{X}_{y}$ を 1 mol 生成するときの標準生成ギブズエネルギーを $\Delta_{\mathrm{f}}G^\circ$ とする。初期表示では取り込まれる C、O、N、B の原子 1 mol 当たりにそろえる。ホウ化物の基準は β 菱面体晶のホウ素、炭素の標準状態は黒鉛、酸素と窒素はそれぞれ気体の O₂ と N₂ である。
+金属 M と軽元素 X から $\mathrm{M}_{x}\mathrm{X}_{y}$ を 1 mol 生成するときの標準生成ギブズエネルギーを $\Delta_{\mathrm{f}}G^\circ$ とする。初期表示では取り込まれる C、O、N、B、S の原子 1 mol 当たりにそろえる。ホウ化物の基準は β 菱面体晶のホウ素、炭素の標準状態は黒鉛、酸素と窒素はそれぞれ気体の O₂ と N₂ である。
 
 $$
 \Delta G^\circ_{\mathrm{原子基準}}=\frac{\Delta_{\mathrm{f}}G^\circ}{y}
 $$
 
-例えば Fe₄N を 1 mol 作る反応は $4\mathrm{Fe}+\tfrac{1}{2}\mathrm{N}_{2}\rightarrow\mathrm{Fe}_{4}\mathrm{N}$ である。N₂ を 1 mol 消費する基準では反応式全体を 2 倍する。O₂ についても同じ換算を行い、炭化物とホウ化物はそれぞれ黒鉛とホウ素 1 mol 基準を保つ。CO と CO₂ は気体の生成物として、消費した酸素量で換算する。
+例えば Fe₄N を 1 mol 作る反応は $4\mathrm{Fe}+\tfrac{1}{2}\mathrm{N}_{2}\rightarrow\mathrm{Fe}_{4}\mathrm{N}$ である。N₂ を 1 mol 消費する基準では反応式全体を 2 倍する。O₂ についても同じ換算を行い、炭化物・ホウ化物・硫化物では軽元素の原子 1 mol 基準を保つ。硫黄は各温度の [JANAF 基準相](https://janaf.nist.gov/tables/S-001.html) を用い、S₂ ガスを固定の基準としない。CO と CO₂ は気体の生成物として、消費した酸素量で換算する。
 
 例えば 800 K で TiO₂ を基準にすると、ZrO₂ との差は O 原子 1 mol 当たり −73.39 kJ である。反応 TiO₂ + Zr → ZrO₂ + Ti は O を 2 mol 移すので、この差を 2 倍して −146.77 kJ を得る。反応式をそろえずに異なる軽元素の曲線を引き算しても、置換反応のエネルギーにはならない。
 
@@ -33,7 +33,8 @@ $$
 
 ## データと計算条件
 
-- [NIST-JANAF 熱化学表](https://janaf.nist.gov/) の標準圧力は 0.1 MPa である。各物質の表で $\Delta_{\mathrm{f}}G^\circ$ のある温度点を直線で補間し、300～2000 K を表示する。固液両相をつないだ表では融解を含む。相転移付近の折れ曲がりは補間で丸まる。結晶相のみの表には準安定な領域も含む。SiC と Si₃N₄ は α 相を採用した。
+- [NIST-JANAF 熱化学表](https://janaf.nist.gov/) の標準圧力は 0.1 MPa である。各物質の表で $\Delta_{\mathrm{f}}G^\circ$ のある温度点を直線で補間し、300～1200 K のうちデータのある範囲を表示する。固液両相をつないだ表では融解を含む。相転移付近の折れ曲がりは補間で丸まる。結晶相のみの表には準安定な領域も含む。SiC と Si₃N₄ は α 相を採用した。
+- [ZrO₂ は JANAF](https://janaf.nist.gov/tables/O-052.html)、[HfO₂ は Pankratz（1982、p. 188）](https://pages.uoregon.edu/palandri/gastherm/%210_data/%21refs/%211990-pre/Pankratz%20and%20Mrazek%201982%20-%20Thermodynamic%20Properties%20of%20Elements%20and%20Oxides.pdf#page=196) の値を用いる。後者は kcal を 4.184 倍して kJ に換算し、酸素の標準圧力を 1 atm から 1 bar にそろえるため、HfO₂ 1 mol 当たり $+RT\ln(1.01325)$ を加えた。固体の圧力補正は無視した。[VO₂ の原表](https://janaf.nist.gov/tables/O-075.html) は V₂O₄ 基準なので半分にした。
 - [Miettinen・Visuri（2024）の表50](https://oulurepo.oulu.fi/bitstream/handle/10024/53146/nbnfioulu-202412037033.pdf?sequence=1#page=132) から α-Mn と N₂ を基準とする窒化物の評価式を用いた。Mn₃N₂ は表の Mn₆N₄ の値を半分にし、MnN は窒素サイトが埋まった端成分とした。α-Mn の範囲内の 300～900 K に限って表示する。VN₀.₄₆₅ は JANAF の組成をそのまま用いた。
 - [Miettinen ほか（2019）の表2](https://www.imim.pl/files/archiwum/Vol4_2019/06.pdf#page=3) に基づき、鉄・チタンのホウ化物はそれぞれ体心立方の Fe、六方最密の Ti を基準とする 300～1100 K に限った。例えば Fe₂B の化合物 1 mol 当たりの値は $-78.783+0.010398T$ kJ/mol である。
 - [Duta ほかの表1](https://d-nb.info/1365041573/34#page=3) によると、300～900 K で化合物 1 mol 当たりの生成ギブズエネルギーは Fe₄N で $-17.25+0.0586T$、Fe₂N で $-6.23+0.0446T$ である。単位は kJ/mol、温度は K である。[Fe₄N と窒素分圧の関係](https://www.mdpi.com/2079-6412/13/2/257) も参照されたい。

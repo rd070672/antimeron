@@ -19,14 +19,17 @@ const viewer=new Viewer($('view'))
 let matches,active,model,fixed=false,expanded=false
 const faceName=g=>g.surface.material.name+' ('+g.surface.hkl+')'
 const sample=k=>(k==='S'?materials:films).find(m=>m.name===$('mat'+k).value)
-const read=k=>({...sample(k),a:value('a'+k),c:sample(k).c?value('c'+k):undefined})
+const read=k=>({...sample(k),a:value('a'+k),c:sample(k).c?value('c'+k):undefined,
+  ...(sample(k).sites?{b:value('b'+k),beta:value('beta'+k)}:{})})
 const filters=m=>!fixed || m.s.surface.hkl===$('faceS').value
 
 function material(k) {
   const m=sample(k)
   $('a'+k).value=m.a
-  $('cBox'+k).hidden=!m.c
-  $('c'+k).value=m.c??''
+  for(const key of ['b','c','beta']){
+    $(key+'Box'+k).hidden=!m[key]
+    $(key+k).value=m[key]??''
+  }
   const old=$('face'+k).value
   options('face'+k,planes(m).map(h=>[h,'('+h+')']))
   if(planes(m).includes(old))$('face'+k).value=old
@@ -247,7 +250,7 @@ for(const k of ['S','F']){
   }
   $('mat'+k).onchange=()=>{material(k);search()}
   $('face'+k).onchange=()=>{if($('result').hidden)search();else select()}
-  $('a'+k).oninput=$('c'+k).oninput=search
+  for(const key of ['a','b','c','beta'])$(key+k).oninput=search
 }
 $('limit').onchange=search
 $('best').onclick=()=>{if(!$('result').hidden)select(matches.find(filters))}

@@ -30,6 +30,8 @@ function example(formula,density,target,edge){
       </div>
       <div class="bar">
         <button class="action" @click="example('Fe2O3',5.24,'Fe','K')">Fe₂O₃</button>
+        <button class="action" @click="example('ZrO2',5.809,'Zr','K')">ZrO₂</button>
+        <button class="action" @click="example('HfO2',10.11,'Hf','L3')">HfO₂</button>
         <button class="action" @click="example('Fe',7.874,'Fe','K')">Fe 箔</button>
         <button class="action" @click="example('Cu',8.96,'Cu','K')">Cu 箔</button>
         <button class="action" @click="example('Pt',21.45,'Pt','L3')">Pt 箔</button>

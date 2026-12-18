@@ -348,27 +348,53 @@ options($('system'),systems.map((name,i)=>[i,name]))
 options($('arity'),Array.from({length:12},(_,i)=>[i+1,(i+1)+' 元系']))
 function setSampleLabel(i) {
   $('sample').textContent=(i===null?'構造例を選ぶ':samples[i][0])+'　▾'
-  Array.from($('library').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
+  Array.from($('library').children).forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.index)===i)))
 }
-for(const [i,[name]] of samples.entries()) {
+$('sampleTotal').textContent=samples.length
+const featured=['Fe₃GeTe₂','HfO₂','ZrO₂','SnSe','LiFePO₄','CuFeS₂','LiCoO₂','LiNbO₃','MoS₂',
+  'BaTiO₃','Co₂MnSi','Mn₃GaN','NiMnSb','TiO₂','ZnO','NaCl','Fe','Cu','Si','ZnS','Mg','黒鉛 C','CaF₂','CsCl']
+const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,'')
+const choices=samples.map(([name,n,,sites],index)=>{
+  const rank=featured.findIndex(x=>x===name||x===name.split(' ').at(-1))
+  return {name,index,n,rank:rank<0?Infinity:rank,three:new Set(sites.map(row=>row[0])).size===3}
+}).sort((a,b)=>a.rank-b.rank)
+for(const item of choices) {
+  const {name,index:i}=item
   const b=document.createElement('button'),type=document.createElement('small')
   const split=name.lastIndexOf(' ')
   b.textContent=name.slice(split+1)
   type.textContent=name.slice(0,split)
   b.append(type)
+  b.dataset.index=i
+  item.button=b
   b.onclick=()=>{
     $('picker').close()
     sample(i)
   }
   $('library').append(b)
 }
+function updatePicker(){
+  const q=normalize($('pickQuery').value), filter=$('pickGroup').value
+  let count=0
+  for(const {button,name,n,three,rank} of choices){
+    const visible=q?normalize(name).includes(q)||String(n)===q:
+      filter==='main'?isFinite(rank):filter==='low'?n>=3&&n<=74:filter==='three'?three:true
+    button.hidden=!visible
+    if(visible)count++
+  }
+  $('emptyList').hidden=count>0
+}
+$('pickGroup').onchange=()=>{$('pickQuery').value='';updatePicker()}
+$('pickQuery').oninput=()=>{$('pickGroup').value='all';updatePicker()}
 $('sample').onclick=()=>{
+  updatePicker()
   const picker=$('picker')
   // The frame can be taller than the viewport, especially in TEM and XRD.
   picker.showModal()
   const anchor=$('sample').getBoundingClientRect().top+window.scrollY-200
   picker.style.top=Math.max(6,Math.min(anchor,document.body.offsetHeight-picker.offsetHeight-6))+'px'
-  $('library').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
+  picker.scrollTop=0
+  $('closePicker').focus({preventScroll:true})
 }
 $('closePicker').onclick=()=>$('picker').close()
 $('picker').onclick=e=>{

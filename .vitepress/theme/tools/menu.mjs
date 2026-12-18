@@ -27,7 +27,9 @@ export const groups = [
       { text: '粉末XRDシミュレーション', link: '/tools/xrd', summary: '粉末回折パターンを描き、各ピークの面指数と面間隔を調べます。' },
       { text: 'TEM像・電子回折', link: '/tools/tem', summary: '欠損前後の像と回折図形を比較し、原子対分布関数を解析します。' },
       { text: '結晶界面設計', link: '/tools/interface', summary: '基板と薄膜の格子ミスマッチを比較し、接合構造を作ります。' },
+      { text: '薄膜応力・反り計算', link: '/tools/film-stress', summary: '成膜前後の反りから面内応力を推定し、熱処理による変化を調べます。' },
       { text: '混合エンタルピー計算', link: '/tools/mixing', summary: '混合エンタルピーが最小・最大となる合金組成を探します。' },
+      { text: '二元系状態図シミュレーション', link: '/tools/binary-phase', summary: 'Ag–Cu 系や正則溶体の状態図から、平衡相の組成と割合を求めます。' },
       { text: 'XAFS試料厚さ計算', link: '/tools/xafs', summary: '透過法・蛍光法の試料厚さと、BN を含む秤量値を求めます。' },
       { text: '平均自由行程計算', link: '/tools/mean-free-path', summary: '電子・気体分子・スパッタや MBE の成膜粒子の衝突を見積もります。' }
     ]

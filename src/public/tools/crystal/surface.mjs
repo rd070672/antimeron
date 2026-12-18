@@ -1,4 +1,5 @@
-import { add, sub, scale, cart, cross, dot, unit, norm, fraction, basis, cell } from './cell.mjs'
+import { dioxides } from './oxides.mjs'
+import { standard, add, sub, scale, cart, cross, dot, unit, norm, fraction, basis, cell } from './cell.mjs'
 
 // Representative room-temperature lattice constants (Å). See the page for sources.
 export const materials = [
@@ -9,7 +10,7 @@ export const materials = [
   ['Ag','fcc',4.086], ['Au','fcc',4.078], ['Al','fcc',4.050], ['Pt','fcc',3.924],
   ['Pd','fcc',3.890], ['Co','hcp',2.507,4.069], ['Ti','hcp',2.951,4.684],
   ['Mg','hcp',3.209,5.211]
-].map(([name,type,a,c])=>({ name,type,a,c }))
+].map(([name,type,a,c])=>({ name,type,a,c })).concat(dioxides)
 
 // Sort each film group by the atomic number of the metal.
 // Mn and MnN use face-centred tetragonal axes.
@@ -27,7 +28,8 @@ export const filmGroups=[
   ['その他の薄膜',[
     ...['Al','Ti','Pd'].map(lookup),{name:'Ta',type:'bcc',a:3.306},
     lookup('W'),lookup('Pt')
-  ]]
+  ]],
+  ['単斜晶酸化物',dioxides]
 ]
 export const films=filmGroups.flatMap(([,items])=>items)
 
@@ -40,12 +42,19 @@ const wrap=x=>Math.abs(x-Math.round(x))<1e-8 ? 0 : x-Math.floor(x)
 const degrees=180/Math.PI
 const integerRange=n=>Array.from({length:n},(_,i)=>i)
 
-export const planes = m => m.type==='hcp' ? ['001','100','110','101','102'] : m.c ? ['001','100','110','101','111'] : ['001','110','111','211','113']
+export const planes = m => m.sites ? ['001','010','100','110','111'] : m.type==='hcp' ? ['001','100','110','101','102'] : m.c ? ['001','100','110','101','111'] : ['001','110','111','211','113']
 function crystal(m) {
   const {a,c,name,type}=m
   const hex=type==='hcp'
   if (![a,...(c!==undefined?[c]:[])].every(v=>Number.isFinite(v)&&v>=1&&v<=30))
     throw Error('格子定数を 1〜30 Å で指定してください。')
+  if(m.sites){
+    if(!Number.isFinite(m.b)||m.b<1||m.b>30||!Number.isFinite(c)||!Number.isFinite(m.beta)||m.beta<60||m.beta>120)
+      throw Error('格子定数は 1〜30 Å、β は 60〜120° で指定してください。')
+    const base=basis([a,m.b,c,90,m.beta,90])
+    const model=cell(base,m.sites.map(([s,...p])=>({s,p})),standard[13].ops,name)
+    return {p:identity,base,sites:model.atoms.map(({s,p})=>({s,p:cart(base,p)}))}
+  }
   const conventional=basis([a,a,c??a,90,90,hex?120:90])
   const p=type==='bcc' ? body : (hex || name==='SrTiO3' || name==='Fe4N') ? identity : face
   const [s,t]=name.match(/[A-Z][a-z]?/g)

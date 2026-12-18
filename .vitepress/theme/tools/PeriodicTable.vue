@@ -29,12 +29,13 @@ watch(number,revealElement,{flush:'post'})
       <slot />
     </div>
     <div class="scroll" ref="periodic">
-      <div class="periods">
-        <button v-for="a in elements" :key="a.z" :data-z="a.z" :aria-label="a.symbol+' '+a.name"
+      <div class="periods" :class="{readings:atom.reading}">
+        <button v-for="a in elements" :key="a.z" :data-z="a.z" :aria-label="a.symbol+' '+a.name+(a.reading?a.caption:'')"
           :aria-pressed="a.z===number" :title="a.z+' '+a.name+(a.caption || (a.missing?'（未収録）':''))"
           :class="{ mapped: a.tile, missing: a.missing, inner: a.row>7, metal: a.col>=3 && a.col<=12 && a.row<=7 }"
           :style="{gridRow:a.row,gridColumn:a.col,'--tile':a.tile}" @click="number=a.z">
           <small>{{ a.z }}</small>{{ a.symbol }}
+          <span v-if="a.reading" class="reading">{{ a.reading }}</span>
         </button>
         <span class="lanth">57–71</span><span class="act">89–103</span>
         <div class="focus">
@@ -56,6 +57,7 @@ watch(number,revealElement,{flush:'post'})
   padding:20px 24px;
 }
 .periodic .bar { margin-bottom:8px }
+.periodic:has(.readings) .bar select {width:min(100%,285px)}
 .periodic select { width:min(60%,250px); font-weight:600 }
 
 .scroll { overflow-x:auto; padding:4px; margin-inline:-4px }
@@ -69,6 +71,8 @@ watch(number,revealElement,{flush:'post'})
 }
 .periods small,.guide { color:var(--muted); font-weight:400 }
 .periods small { display:block; font-size:11px; margin-bottom:1px }
+.periods.readings {min-width:878px}
+.reading {display:block;margin-top:2px;font-size:11px;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.25}
 .periods .metal { background:var(--vp-c-brand-soft) }
 .periods .inner { background:color-mix(in srgb,var(--vp-c-green-1) 10%,var(--vp-c-bg)) }
 .periods .missing { opacity:.46 }
@@ -94,6 +98,8 @@ watch(number,revealElement,{flush:'post'})
   .periods button { min-height:42px }
   .swipe { display:inline }
   .focus { display:none }
+  .readings .focus { display:flex;gap:10px }
+  .readings .focus strong { font-size:28px }
 }
 @media(max-width:375px) {
   .periodic select { font-size:14px }
