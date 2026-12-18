@@ -55,16 +55,17 @@ const updated = computed(() => frontmatter.value.updatedAt && new Date(frontmatt
   gap: 6px;
   margin-left: auto;
   padding: 0 15px;
-  min-height: 40px;
+  min-height: 30px;
   border: 1px solid #45494e;
   border-radius: 999px;
   background: #0f1012;
   color: #fff;
+  font-size: 12px;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
 }
-.share-x .vpi-social-x { width: 16px; height: 16px; }
+.share-x .vpi-social-x { width: 13px; height: 13px; }
 .article-meta .share-x:hover { background: #2a2d31; color: #fff; }
 .share-x:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
 .article-date + .article-favorite { margin: 8px 0 16px; }

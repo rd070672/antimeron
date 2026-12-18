@@ -24,6 +24,7 @@ export const groups = [
     text: '材料解析・実験設計',
     items: [
       { text: '結晶構造ビューア', link: '/tools/crystal/', summary: 'CIF・POSCAR や手入力から結晶を立体表示し、空孔を配置します。' },
+      { text: '結晶方位・極点図計算', link: '/tools/pole-figure', summary: '結晶面や方向を極点図に重ね、面間隔と二つの面や方向がなす角を求めます。' },
       { text: '粉末XRDシミュレーション', link: '/tools/xrd', summary: '粉末回折パターンを描き、各ピークの面指数と面間隔を調べます。' },
       { text: 'TEM像・電子回折', link: '/tools/tem', summary: '欠損前後の像と回折図形を比較し、原子対分布関数を解析します。' },
       { text: '結晶界面設計', link: '/tools/interface', summary: '基板と薄膜の格子ミスマッチを比較し、接合構造を作ります。' },
@@ -31,6 +32,7 @@ export const groups = [
       { text: '混合エンタルピー計算', link: '/tools/mixing', summary: '混合エンタルピーが最小・最大となる合金組成を探します。' },
       { text: '二元系状態図シミュレーション', link: '/tools/binary-phase', summary: 'Ag–Cu 系や正則溶体の状態図から、平衡相の組成と割合を求めます。' },
       { text: 'XAFS試料厚さ計算', link: '/tools/xafs', summary: '透過法・蛍光法の試料厚さと、BN を含む秤量値を求めます。' },
+      { text: 'Clebsch–Gordan係数計算', link: '/tools/clebsch-gordan', summary: '角運動量の合成係数を求め、XMCD の偏光と吸収端による遷移の違いを調べます。' },
       { text: '平均自由行程計算', link: '/tools/mean-free-path', summary: '電子・気体分子・スパッタや MBE の成膜粒子の衝突を見積もります。' }
     ]
   }
