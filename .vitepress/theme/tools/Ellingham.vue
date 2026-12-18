@@ -86,50 +86,55 @@ function download() {
         </label>
         <span>ΔG°（kJ/mol {{ caption }}）</span>
       </div>
-      <svg ref="graph" class="graph" role="img" :aria-label="caption+'基準の生成ギブズエネルギーと温度の関係'"
-        width="100%" :height="height+52" @pointerdown="inspect" @pointermove="inspect">
-        <g v-for="v in range.ticks" :key="v">
-          <line x1="48" :x2="end" :y1="y(v)" :y2="y(v)" :class="{zero:v===0}" />
-          <text x="41" :y="y(v)+4" text-anchor="end">{{ v }}</text>
-        </g>
-        <g v-for="t in ticks" :key="t">
-          <line :x1="x(t)" :x2="x(t)" y1="12" :y2="height" />
-          <text :x="x(t)" :y="height+19" text-anchor="middle">{{ t }}</text>
-        </g>
-        <text :x="(end+48)/2" :y="height+43" text-anchor="middle">温度（K）</text>
-        <polyline v-for="(r,i) in lines" :key="r.id" :points="paths[i]" fill="none" :stroke="r.color"
-          :stroke-dasharray="r.dash" stroke-width="2.6" stroke-linejoin="round"><title>{{ r.product }}</title></polyline>
-        <line :x1="x(temperature)" :x2="x(temperature)" y1="12" :y2="height" class="cursor"/>
-        <g v-for="r in legend" :key="r.id">
-          <circle v-if="r.g!=null" :cx="x(temperature)" :cy="y(r.g)" r="4.5" :fill="r.color" stroke="var(--vp-c-bg)" stroke-width="1.4" />
-        </g>
-      </svg>
-      <div class="temperature">
-        <label><input type="number" aria-label="温度（K）" min="300" :max="limit" :value="temperature"
-          @change="setT($event.target.valueAsNumber); $event.target.value=temperature"> K</label>
-        <span>{{ (temperature-273.15).toFixed(2) }} °C</span>
-        <input type="range" min="300" :max="limit" step="1" :value="temperature" @input="setT($event.target.valueAsNumber)" aria-label="温度を選択">
-      </div>
-      <p v-if="notice" role="status" class="hint">{{ notice }}</p>
-      <div class="bar comparison">
-        <label>差の基準
-          <select v-model="reference">
-            <option v-for="r in lines" :key="r.id" :value="r.id">{{ r.product }}</option>
-          </select>
-        </label>
-        <span>{{ temperature }} K での ΔG° と基準との差（kJ/mol）</span>
-      </div>
-      <div class="readout" aria-live="polite">
-        <div v-for="r in legend" :key="r.id">
-          <span><svg width="36" height="10" aria-hidden="true"><path d="M0 5H36" stroke-width="3" :stroke="r.color" :stroke-dasharray="r.dash"/></svg>{{ r.product }}</span>
-          <strong>{{ r.g==null?'範囲外':fmt(r.g) }}</strong>
-          <small v-if="r.g==null">上限 {{ r.limit }} K</small>
-          <small v-else-if="r.id===reference">比較の基準</small>
-          <small v-else-if="r.delta!=null">差 {{ r.delta>0?'+':'' }}{{ fmt(r.delta) }}</small>
-          <small v-else>{{ r.kind===refRow.kind?'基準が範囲外':'基準量が異なる' }}</small>
+      <div class="chart-layout">
+        <div class="plot">
+          <svg ref="graph" class="graph" role="img" :aria-label="caption+'基準の生成ギブズエネルギーと温度の関係'"
+            width="100%" :height="height+52" @pointerdown="inspect" @pointermove="inspect">
+            <g v-for="v in range.ticks" :key="v">
+              <line x1="48" :x2="end" :y1="y(v)" :y2="y(v)" :class="{zero:v===0}" />
+              <text x="41" :y="y(v)+4" text-anchor="end">{{ v }}</text>
+            </g>
+            <g v-for="t in ticks" :key="t">
+              <line :x1="x(t)" :x2="x(t)" y1="12" :y2="height" />
+              <text :x="x(t)" :y="height+19" text-anchor="middle">{{ t }}</text>
+            </g>
+            <text :x="(end+48)/2" :y="height+43" text-anchor="middle">温度（K）</text>
+            <polyline v-for="(r,i) in lines" :key="r.id" :points="paths[i]" fill="none" :stroke="r.color"
+              :stroke-dasharray="r.dash" stroke-width="2.6" stroke-linejoin="round"><title>{{ r.product }}</title></polyline>
+            <line :x1="x(temperature)" :x2="x(temperature)" y1="12" :y2="height" class="cursor"/>
+            <g v-for="r in legend" :key="r.id">
+              <circle v-if="r.g!=null" :cx="x(temperature)" :cy="y(r.g)" r="4.5" :fill="r.color" stroke="var(--vp-c-bg)" stroke-width="1.4" />
+            </g>
+          </svg>
+          <div class="temperature">
+            <label><input type="number" aria-label="温度（K）" min="300" :max="limit" :value="temperature"
+              @change="setT($event.target.valueAsNumber); $event.target.value=temperature"> K</label>
+            <span>{{ (temperature-273.15).toFixed(2) }} °C</span>
+            <input type="range" min="300" :max="limit" step="1" :value="temperature" @input="setT($event.target.valueAsNumber)" aria-label="温度を選択">
+          </div>
+          <p v-if="notice" role="status" class="hint">{{ notice }}</p>
+          <div class="bar comparison">
+            <label>差の基準
+              <select v-model="reference">
+                <option v-for="r in lines" :key="r.id" :value="r.id">{{ r.product }}</option>
+              </select>
+            </label>
+            <span>{{ temperature }} K での ΔG° と基準との差（kJ/mol）</span>
+          </div>
+        </div>
+        <div class="readout" aria-live="polite">
+          <div v-for="r in legend" :key="r.id">
+            <span><svg width="36" height="10" aria-hidden="true"><path d="M0 5H36" stroke-width="3" :stroke="r.color" :stroke-dasharray="r.dash"/></svg>{{ r.product }}</span>
+            <strong>{{ r.g==null?'範囲外':fmt(r.g) }}</strong>
+            <small v-if="r.g==null">上限 {{ r.limit }} K</small>
+            <small v-else-if="r.id===reference">比較の基準</small>
+            <small v-else-if="r.delta!=null">差 {{ r.delta>0?'+':'' }}{{ fmt(r.delta) }}</small>
+            <small v-else>{{ r.kind===refRow.kind?'基準が範囲外':'基準量が異なる' }}</small>
+          </div>
         </div>
       </div>
       <p class="hint">グラフを押すかスライダーで温度を選びます。差は同じ軽元素を使う反応について、各値から基準の値を引いて求めます。線の上下だけでは生成相は決まりません。</p>
+      <p v-if="chosen.includes('BN') && chosen.includes('B4C')" class="hint">窒化ホウ素（BN）は窒素、炭化ホウ素（B₄C）は炭素を基準にしています。基準が異なるため、両者の差は表示しません。</p>
       <p v-if="lines.some(r=>r.limit<limit)" class="hint">表示上限は {{ lines.filter(r=>r.limit<limit).map(r=>r.product+' '+r.limit+' K').join('、') }} です。</p>
     </section>
     <section class="panel">
@@ -139,7 +144,7 @@ function download() {
           :aria-label="id+' を選択から外す'" @click="toggle(id)">{{ formula(id) }} ×</button>
       </div>
       <div class="filter">
-        <input v-model="query" type="search" aria-label="生成物を検索" placeholder="元素・化学式で検索　例 Hf、ZrO₂">
+        <input v-model="query" type="search" aria-label="生成物を検索" placeholder="元素・化学式・系で検索　例 Hf、ZrO₂、B-C">
         <select v-model="family" aria-label="生成物の分類">
           <option value="">すべての分類</option>
           <option v-for="(items,symbol) in families" :key="symbol" :value="symbol">{{ items[0] }}</option>
@@ -201,11 +206,20 @@ function download() {
 .temperature {display:flex;align-items:center;flex-wrap:wrap;gap:8px 15px;margin-block:10px 16px;font-size:14px}
 .temperature input[type=number] {width:94px;font-weight:650}
 .temperature input[type=range] {flex:1;min-width:150px;height:32px;accent-color:var(--accent);padding:0;cursor:pointer;appearance:auto}
-.readout {display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:8px}
+.chart-layout {display:grid;grid-template-columns:minmax(0,1fr) clamp(156px,20%,180px);gap:20px}
+.plot {min-width:0}
+.readout {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start}
 .readout div {background:var(--vp-c-bg-soft);border-radius:9px;padding:10px 12px}
 .readout span {display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}
 .readout small {display:block;font-size:13px;color:var(--vp-c-text-2)}
 .readout strong {font-variant-numeric:tabular-nums;font-size:20px;font-weight:600}
+@media(min-width:700px){
+  .readout div {padding:8px 12px;line-height:1.4}
+}
+@media(max-width:699px){
+  .chart-layout {grid-template-columns:minmax(0,1fr);gap:0}
+  .readout {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media(max-width:560px){
   .readout {grid-template-columns:repeat(2,minmax(0,1fr))}
   .readout div {padding:8px}

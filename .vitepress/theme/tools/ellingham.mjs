@@ -14,17 +14,20 @@ export const families={
 }
 export const productCount=Object.values(families).reduce((n,group)=>n+group.length-1,0)
 export function filterProducts(term,kind=''){
-  const query=term.normalize('NFKC').replace(/[\s–−-]+/g,'').toLowerCase()
+  const query=term.normalize('NFKC').replace(/\s+/g,'').toLowerCase()
+  const pair=query.match(/^([a-z]{1,2})[-‐‑–—−ー]([a-z])$/)
   return Object.entries(families).flatMap(([symbol,[label,...ids]])=>{
     if(kind && symbol!==kind)return []
-    const matches=ids.filter(id=>id.toLowerCase().includes(query)||label.includes(query)||
-      (/[–−-]/.test(term)&&id.replace(/[\d.]/g,'').toLowerCase()===query))
+    const matches=ids.filter(id=>pair
+      ? id.replace(/[\d.]/g,'').toLowerCase()===pair[1]+pair[2]
+      : id.toLowerCase().includes(query)||label.includes(query))
     return matches.length?[{symbol,label,ids:matches}]:[]
   })
 }
 export const presets={
   '鉄の C・O・N':['Fe3C','FeO','Fe4N','Fe2N'],
   'Hf・Zr の酸化物':['HfO2','ZrO2','TiO2','Al2O3','SiO2'],
+  'B–N・B–C':['BN','B4C'],
   '硫化物':['FeS','FeS2','NiS','MoS2'],
   '炭化物':['Fe3C','TiC','SiC','Cr3C2','ZrC'],
   '酸化物':['FeO','Cr2O3','Al2O3','MgO','CO','CO2'],
