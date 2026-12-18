@@ -230,7 +230,7 @@
 }
 
 /* メニューが長くなる幅では検索をアイコンで表示する。 */
-@media (min-width: 768px) and (max-width: 1299px) {
+@media (min-width: 768px) and (max-width: 1359px) {
   .VPNavBar .DocSearch-Button .DocSearch-Button-Placeholder,
   .VPNavBar .DocSearch-Button .DocSearch-Button-Keys {
     display: none;
@@ -245,15 +245,15 @@
   }
 }
 
-@media (min-width: 768px) and (max-width: 859px),
-       (min-width: 960px) and (max-width: 1019px) {
+@media (min-width: 768px) and (max-width: 919px),
+       (min-width: 960px) and (max-width: 1099px) {
   .VPNavBar .content-body .appearance::before,
   .VPNavBar .content-body .social-links::before { display: none; }
   .VPNavBar .VPNavBarSocialLinks.social-links { margin-left: 6px; }
   .VPNavBar .VPNavBarMenu .VPNavBarMenuLink { padding-inline: 4px; }
 }
 
-@media (min-width: 768px) and (max-width: 1139px) {
+@media (min-width: 768px) and (max-width: 1199px) {
   .VPNavBar .VPNavBarSearch {
     padding-left: 12px;
   }
@@ -263,12 +263,18 @@
     padding-inline: 5px;
     font-size: 13px;
   }
+
+  .VPNavBar .VPNavBarMenu .VPFlyout:not(:last-child) > .button .text {
+    font-size: inherit;
+  }
 }
 
-/* Tools を含む全項目と SNS リンクを狭いタブレット幅でも一列に収める。 */
-@media (min-width: 768px) and (max-width: 819px) {
+/* サイドバーが現れる 960px 付近でもヘッダーの右端まで一列に収める。 */
+@media (min-width: 768px) and (max-width: 859px),
+       (min-width: 960px) and (max-width: 1019px) {
   .VPNavBar .wrapper { padding-inline: 12px; }
   .VPNavBar .VPNavBarSearch { padding-left: 8px; }
+  .VPNavBar .VPNavBarSocialLinks .VPSocialLink { width: 32px; }
   .VPNavBar .VPNavBarMenu .VPNavBarMenuLink,
   .VPNavBar .VPNavBarMenu .VPFlyout > .button {
     font-size: 12px;
