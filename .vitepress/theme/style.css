@@ -44,10 +44,17 @@
   --vp-c-default-3: var(--vp-c-gray-3);
   --vp-c-default-soft: var(--vp-c-gray-soft);
 
-  --vp-c-brand-1: var(--vp-c-indigo-1);
-  --vp-c-brand-2: var(--vp-c-indigo-2);
-  --vp-c-brand-3: var(--vp-c-indigo-3);
-  --vp-c-brand-soft: var(--vp-c-indigo-soft);
+  /* 画像の上とダークモードでは淡い藤色、白地では同系色の濃い紫。 */
+  --wiki-lavender: #bfafdf;
+  --wiki-lavender-hover: #d5c7ef;
+  --wiki-lavender-pressed: #ae99d1;
+  --wiki-ink: #211a32;
+  --vp-c-brand-1: #66508b;
+  --vp-c-brand-2: #513a78;
+  --vp-c-brand-3: #705695;
+  --vp-c-brand-soft: rgb(112 86 149 / 11%);
+  --vp-c-divider: #e4deec;
+  --vp-c-border: #c7bdd6;
 
   --vp-c-tip-1: var(--vp-c-brand-1);
   --vp-c-tip-2: var(--vp-c-brand-2);
@@ -70,24 +77,22 @@
  * -------------------------------------------------------------------------- */
 
 :root {
-  --vp-button-brand-border: transparent;
-  --vp-button-brand-text: var(--vp-c-white);
-  --vp-button-brand-bg: var(--vp-c-brand-3);
-  --vp-button-brand-hover-border: transparent;
-  --vp-button-brand-hover-text: var(--vp-c-white);
+  --vp-button-brand-text: var(--vp-c-bg);
+  --vp-button-brand-bg: var(--vp-c-brand-1);
+  --vp-button-brand-hover-text: var(--vp-c-bg);
   --vp-button-brand-hover-bg: var(--vp-c-brand-2);
-  --vp-button-brand-active-border: transparent;
-  --vp-button-brand-active-text: var(--vp-c-white);
-  --vp-button-brand-active-bg: var(--vp-c-brand-1);
+  --vp-button-brand-active-text: var(--vp-c-bg);
+  --vp-button-brand-active-bg: #443066;
 }
 
-/**
- * Component: Home
- * -------------------------------------------------------------------------- */
-
-:root {
-  /* 「参加登録」ボタンの背景色 */
-  --vp-home-hero-name-background: #3451b2;
+.dark {
+  --vp-c-brand-1: var(--wiki-lavender);
+  --vp-c-brand-2: var(--wiki-lavender-hover);
+  --vp-c-brand-3: #74599b;
+  --vp-c-brand-soft: rgb(180 155 219 / 15%);
+  --vp-c-divider: #3b3546;
+  --vp-c-border: #554b65;
+  --vp-button-brand-active-bg: var(--wiki-lavender-pressed);
 }
 
 @media (min-width: 640px) {
@@ -121,14 +126,25 @@
   --docsearch-primary-color: var(--vp-c-brand-1) !important;
 }
 
-/* 「このサイトについて」と「最新記事」の下線は同じアクセント色を使う。 */
+/* 背景画像は両モードとも暗いので、3つのリンクを同じ配色にする。 */
 .VPHomeHero {
-  --vp-button-brand-bg: var(--vp-c-brand-1);
-  --vp-button-brand-text: var(--vp-c-bg);
-  --vp-button-brand-hover-bg: color-mix(in srgb, var(--vp-c-brand-1) 90%, var(--vp-c-text-1));
-  --vp-button-brand-hover-text: var(--vp-c-bg);
-  --vp-button-brand-active-bg: color-mix(in srgb, var(--vp-c-brand-1) 80%, var(--vp-c-text-1));
-  --vp-button-brand-active-text: var(--vp-c-bg);
+  --vp-button-brand-bg: var(--wiki-lavender);
+  --vp-button-brand-hover-bg: var(--wiki-lavender-hover);
+  --vp-button-brand-active-bg: var(--wiki-lavender-pressed);
+  --vp-button-alt-bg: var(--vp-button-brand-bg);
+  --vp-button-alt-hover-bg: var(--vp-button-brand-hover-bg);
+  --vp-button-alt-active-bg: var(--vp-button-brand-active-bg);
+  --vp-button-brand-text: var(--wiki-ink);
+  --vp-button-brand-hover-text: var(--wiki-ink);
+  --vp-button-brand-active-text: var(--wiki-ink);
+  --vp-button-alt-text: var(--wiki-ink);
+  --vp-button-alt-hover-text: var(--wiki-ink);
+  --vp-button-alt-active-text: var(--wiki-ink);
+}
+
+.VPHomeHero .VPButton:focus-visible {
+  outline: 2px solid #f6f2ff;
+  outline-offset: 3px;
 }
 
 /* トップページの検索と目次 */
@@ -407,146 +423,40 @@
   content: ' ';
 }
 
-/* 横幅が1080px以上の時 */
-@media (min-width: 1080px) {
-  :root {
-    /* index.mdのheroのnameのテキスト色 */
-    --vp-home-hero-name-background: #3451b2;
-    /* --vp-home-hero-name-color: transparent;
-    --vp-home-hero-name-background: -webkit-linear-gradient(45deg, #007CDC, #058BB3, #3451b2); */
-  }
-  /* index.htmlのhero内のtextの色 */
-  .VPHero.VPHomeHero .heading {
-    color: var(--vp-c-text-1);
-  }
-  /* index.htmlのhero内のtaglineについて */
-  .VPHero.VPHomeHero .tagline {
-    /* テキスト色 */
-    color: var(--vp-c-text-2);
-    /* フォントの太さを変更 */
-    /* font-weight: bold; */
-    /* フォントを変えたい際にはfont-familyで指定 */
-  }
+/* 写真に重なる文字とメニュー。メニューを開いたときは標準の文字色に戻る。 */
+.VPHero.VPHomeHero .heading,
+.VPHero.VPHomeHero .tagline,
+.VPNavBar.home.top:not(.screen-open) :is(.VPNavBarTitle .title, .VPNavBarMenuLink, .VPFlyout > .button, .VPSocialLink, .VPNavBarHamburger) {
+  color: #f6f4fb;
 }
 
-/* 横幅が1080px未満の時 */
-@media (max-width: 1080px) {
-  :root {
-    /* index.mdのheroのnameのテキスト色 */
-    --vp-home-hero-name-color: transparent;
-    /* transparentのとき、背景色を透過 */
-    --vp-home-hero-name-background: -webkit-linear-gradient(45deg, #7AD3EC, #C0ECE1);
-  }
-  /* index.htmlのhero内のtextの色 */
-  .VPHero.VPHomeHero .heading {
-    color: var(--vp-c-gray-1);
-  }
-  /* index.htmlのhero内のtaglineについて */
-  .VPHero.VPHomeHero .tagline {
-    /* テキスト色 */
-    color: var(--vp-c-gray-2);
-    /* フォントの太さを変更 */
-    /* font-weight: bold; */
-    /* フォントを変えたい際にはfont-familyで指定 */
-  }
+.VPNavBar.home.top:not(.screen-open) .VPFlyout > .button .text,
+.VPNavBar.home.top:not(.screen-open) .VPNavBarMenuLink.vp-external-link-icon::after {
+  color: inherit;
 }
 
-/* 横幅が1080px以上の時 */
-@media (min-width: 1080px) {
-  .dark:root {
-    --vp-home-hero-name-color: transparent;
-    --vp-home-hero-name-background: -webkit-linear-gradient(45deg, #7AD3EC, #C0ECE1);
-  }
+.VPNavBar.home.top:not(.screen-open) .VPNavBarHamburger .container > span {
+  background-color: currentColor;
 }
 
-/* ダークモードの時のtext, taglineの色を一括で変更 */
-.dark .VPHero.VPHomeHero .heading span.name.clip,
-.dark .VPHero.VPHomeHero .heading,
-.dark .VPHero.VPHomeHero .tagline {
-  color: var(--vp-c-text-1);
+.VPNavBar.home.top:not(.screen-open) :is(.VPNavBarMenuLink.active, .VPNavBarMenuLink:hover, .VPFlyout > .button:hover, .VPSocialLink:hover) {
+  color: var(--wiki-lavender-hover);
 }
 
-/* ライトモードの時のfeaturesの背景 */
+.VPNavBar.home.top:not(.screen-open) :is(.VPNavBarAppearance, .VPNavBarSocialLinks)::before {
+  background-color: var(--wiki-lavender);
+}
+
 .home-hero-background .VPFeature {
-  background-color: rgba(246, 246, 247, 0.93);
+  background-color: rgb(248 247 251 / 95%);
 }
 
-/* ダークモードの時のfeaturesの背景 */
 .dark .home-hero-background .VPFeature {
-  background-color: rgba(27, 27, 31, 0.93);
+  background-color: rgb(29 27 36 / 95%);
 }
 
-.VPNavBar.home.top .title,
-.VPNavBar.home.top .VPLink.link.VPNavBarMenuLink ,
-.VPNavBar.home.top .VPFlyout .button .text,
-.VPNavBar.home.top .VPLink.link.vp-external-link-icon.VPNavBarMenuLink::after,
-.VPNavBar.home.top .vpi-more-horizontal.icon,
-.VPNavBar.home.top .VPNavBarHamburger.hamburger {
-  /* ライトモードの上部メニューの色 */
-  color: var(--vp-c-gray-2);
-  /* fontの太さ */
-  /* font-weight: bold; */
-}
-
-/* ヘッダーに並ぶSNSアイコンも他の項目と同じ色にする。 */
-@media (min-width: 768px) {
-  .VPNavBar.home.top .VPSocialLinks .VPNavBarSocialLinks .social-links,
-  .VPNavBar.home.top .VPSocialLink {
-    color: var(--vp-c-gray-2);
-  }
-}
-
-.dark .VPNavBar.home.top .title,
-.dark .VPNavBar.home.top .VPLink.link.VPNavBarMenuLink ,
-.dark .VPNavBar.home.top .VPFlyout .button .text,
-.dark .VPNavBar.home.top .VPLink.link.vp-external-link-icon.VPNavBarMenuLink::after,
-.dark .VPNavBar.home.top .vpi-more-horizontal.icon,
-.dark .VPNavBar.home.top .VPNavBarHamburger.hamburger,
-.dark .VPNavBar.home.top .VPSocialLinks .VPNavBarSocialLinks .social-links,
-.dark .VPNavBar.home.top .VPSocialLink {
-  /* ダークモードの上部メニューの色 */
-  color: #dfdfd6;
-}
-
-.VPNavBar.home.top.screen-open .title,
-.VPNavBar.home.top.screen-open .VPLink.link.VPNavBarMenuLink ,
-.VPNavBar.home.top.screen-open .VPFlyout .button .text,
-.VPNavBar.home.top.screen-open .VPLink.link.vp-external-link-icon.VPNavBarMenuLink::after,
-.VPNavBar.home.top.screen-open .vpi-more-horizontal.icon,
-.VPNavBar.home.top.screen-open .VPNavBarHamburger.hamburger,
-.VPNavBar.home.top.screen-open .VPSocialLinks .VPNavBarSocialLinks .social-links,
-.VPNavBar.home.top.screen-open .VPSocialLink {
-  color: var(--vp-c-text-1);
-}
-
-.VPNavBar.home.top .VPNavBarAppearance::before,
-.VPNavBar.home.top .VPSocialLinks.VPNavBarSocialLinks.social-links::before {
-  background-color: #dfdfd6;
-}
-
-.dark .VPNavBar.home.top .VPNavBarAppearance::before,
-.dark .VPNavBar.home.top .VPSocialLinks.VPNavBarSocialLinks.social-links::before {
-  background-color: #dfdfd6;
-}
-
-.VPNavBar.home.top.screen-open .VPNavBarAppearance::before,
-.VPNavBar.home.top.screen-open .VPSocialLinks.VPNavBarSocialLinks.social-links::before {
-  color: red;
-}
-
-/* ライトモードでも hero の title / description を白にする */
-html:not(.dark) .VPHero.VPHomeHero .heading span.name,
-html:not(.dark) .VPHero.VPHomeHero .heading span.name.clip,
-html:not(.dark) .VPHero.VPHomeHero .heading,
-html:not(.dark) .VPHero.VPHomeHero .tagline {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff;
-}
-
-/* name に設定されている背景色・グラデーションを無効化 */
-html:not(.dark) {
-  --vp-home-hero-name-color: #fff;
-  --vp-home-hero-name-background: none;
+.home-hero-background .VPFeature:not(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--vp-c-brand-1) 24%, transparent);
 }
 
 /* 冒頭と本文中の関連記事は、枠全体から移動できるようにする。 */

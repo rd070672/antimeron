@@ -79,8 +79,7 @@ const updated = computed(() => frontmatter.value.updatedAt && new Date(frontmatt
   font-size: 14px;
 }
 .article-favorite a {
-  color: #007580;
+  color: var(--vp-c-brand-1);
   font-weight: 600;
 }
-:global(.dark .article-favorite a) { color: #61dbe8; }
 </style>

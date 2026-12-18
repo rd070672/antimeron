@@ -23,7 +23,7 @@ function jump(direction: 'up' | 'down') {
   <div v-if="enabled" class="page-scroll" role="group" aria-label="ページ内の移動">
     <button v-for="{ direction, label } in controls" :key="direction" type="button"
       :aria-label="label" :title="label" @click="jump(direction)">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
         :class="direction">
         <path d="M12 4v16m-7-7 7 7 7-7" />
@@ -39,27 +39,33 @@ function jump(direction: 'up' | 'down') {
   bottom: calc(20px + env(safe-area-inset-bottom));
   z-index: 10;
   display: grid;
-  gap: 10px;
+  gap: 8px;
   pointer-events: none;
 }
 .page-scroll button {
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid currentColor;
   border-radius: 50%;
-  background: var(--vp-c-brand-1);
-  color: var(--vp-c-bg);
-  box-shadow: var(--vp-shadow-2);
+  background: #202026;
+  color: var(--wiki-lavender);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 16%);
   pointer-events: auto;
 }
-.page-scroll button:hover { background: var(--vp-c-brand-2); }
+.page-scroll button:hover {
+  background: #2d2937;
+  color: var(--wiki-lavender-hover);
+}
 .page-scroll button:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
 .up { transform: rotate(180deg); }
 @media (max-width: 639px) {
-  .page-scroll { right: calc(8px + env(safe-area-inset-right)); gap: 8px; }
-  .page-scroll button { width: 44px; height: 44px; }
-  .page-scroll svg { width: 24px; height: 24px; }
+  .page-scroll { right: calc(8px + env(safe-area-inset-right)); }
+  .page-scroll button { position: relative; width: 40px; height: 40px; }
+  /* 見た目を小さくしてもタップ領域は44pxを保つ。 */
+  .page-scroll button::before { content: ''; position: absolute; inset: -3px; }
+  .page-scroll svg { width: 20px; height: 20px; }
 }
 @media print {
   .page-scroll { display: none; }
